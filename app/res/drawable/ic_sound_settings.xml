@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Equalizer sliders: opens the ASiKS sound settings (com.asiks.carsound). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="40dp"
+    android:height="40dp"
+    android:viewportWidth="960"
+    android:viewportHeight="960">
+    <path
+        android:fillColor="?oemColorOnSurface"
+        android:pathData="M200,800L200,560L120,560L120,480L360,480L360,560L280,560L280,800L200,800ZM200,400L200,160L280,160L280,400L200,400ZM360,320L360,240L440,240L440,160L520,160L520,240L600,240L600,320L360,320ZM440,800L440,400L520,400L520,800L440,800ZM680,800L680,720L600,720L600,640L840,640L840,720L760,720L760,800L680,800ZM680,560L680,160L760,160L760,560L680,560Z"/>
+</vector>

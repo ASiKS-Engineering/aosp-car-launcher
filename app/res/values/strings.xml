@@ -64,6 +64,8 @@
     <!-- Fullscreen media card strings -->
     <string name="media_card_queue_header_title">Queue</string>
     <string name="media_card_history_header_title">Media Source</string>
+    <!-- Content description of the media card button that opens the sound settings [CHAR LIMIT=40] -->
+    <string name="sound_settings_button_description">Sound settings</string>
 
     <!-- MapTos strings -->
     <string name="map_tos_review_button_text">Maps is disabled. Terms of service not accepted</string>

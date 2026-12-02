@@ -23,11 +23,14 @@ import static com.android.car.media.common.ui.PlaybackCardControllerUtilities.up
 
 import static java.lang.Integer.max;
 
+import android.content.ActivityNotFoundException;
+import android.content.Intent;
 import android.content.res.Resources;
 import android.graphics.drawable.Drawable;
 import android.net.Uri;
 import android.os.Handler;
 import android.os.Looper;
+import android.util.Log;
 import android.view.GestureDetector;
 import android.view.MotionEvent;
 import android.view.View;
@@ -211,6 +214,33 @@ public class MediaCardController extends PlaybackCardController implements
                 mCloseGestureDetector.onTouchEvent(event));
 
         mHandler = new Handler(Looper.getMainLooper());
+
+        setupSoundSettingsButton();
+    }
+
+    private static final String TAG = "MediaCardController";
+
+    /** Intent action of the sound settings app (packages/apps/CarSoundSettings). */
+    private static final String ACTION_SOUND_SETTINGS = "com.asiks.carsound.action.SOUND_SETTINGS";
+
+    private void setupSoundSettingsButton() {
+        View button = mView.findViewById(R.id.sound_settings_button);
+        if (button == null) {
+            return;
+        }
+        Intent intent = new Intent(ACTION_SOUND_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        // Hide the button on builds without the sound settings app.
+        if (intent.resolveActivity(mView.getContext().getPackageManager()) == null) {
+            button.setVisibility(View.GONE);
+            return;
+        }
+        button.setOnClickListener(v -> {
+            try {
+                v.getContext().startActivity(intent);
+            } catch (ActivityNotFoundException e) {
+                Log.w(TAG, "Sound settings not available", e);
+            }
+        });
     }
 
     @Override

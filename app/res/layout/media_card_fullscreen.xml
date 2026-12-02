@@ -259,6 +259,16 @@
                 android:src="@drawable/ic_history"
                 android:layout_weight="1"
                 style="@style/MediaCardPanelButtonStyle"/>
+            <!-- Opens the sound settings app (equalizer, tone, balance, volumes). -->
+            <ImageButton
+                android:id="@+id/sound_settings_button"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/media_card_bottom_panel_button_size"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_sound_settings"
+                android:contentDescription="@string/sound_settings_button_description"
+                android:layout_weight="1"
+                style="@style/MediaCardPanelButtonStyle"/>
         </LinearLayout>
     </androidx.constraintlayout.motion.widget.MotionLayout>
 </androidx.cardview.widget.CardView>
