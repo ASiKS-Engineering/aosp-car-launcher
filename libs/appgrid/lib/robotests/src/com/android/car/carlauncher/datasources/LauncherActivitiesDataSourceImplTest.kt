@@ -28,6 +28,7 @@ import android.content.pm.ServiceInfo
 import android.net.Uri
 import android.os.UserHandle
 import com.android.car.carlauncher.datasources.LauncherActivitiesDataSourceImpl.Companion.CAR_APP_MEDIA_CATEGORY
+import com.google.common.truth.Truth.assertThat
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.cancelChildren
 import kotlinx.coroutines.flow.collect
@@ -37,8 +38,6 @@ import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runTest
-import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNotNull
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.ArgumentMatchers.anyInt
@@ -132,7 +131,7 @@ class LauncherActivitiesDataSourceImplTest {
     fun testGetAllLauncherActivities() = scope.runTest {
         val listOfApps = dataSource.getAllLauncherActivities()
 
-        assertEquals(listOfApps.size, 2)
+        assertThat(listOfApps).hasSize(2)
     }
 
     @OptIn(ExperimentalCoroutinesApi::class)
@@ -165,11 +164,13 @@ class LauncherActivitiesDataSourceImplTest {
         coroutineContext.cancelChildren()
 
         // BroadcastReceiver must been set after the producer call is trigger.
-        assertNotNull(broadcastReceiverCallback)
+        assertThat(broadcastReceiverCallback).isNotNull()
         // Producer block sends an empty package immediately to the collector.
-        assertEquals(flows[0], "")
-        assertEquals(flows[1], BROADCAST_EXPECTED_PACKAGE_NAME_1)
-        assertEquals(flows[2], BROADCAST_EXPECTED_PACKAGE_NAME_2)
+        assertThat(flows).containsExactly(
+            "",
+            BROADCAST_EXPECTED_PACKAGE_NAME_1,
+            BROADCAST_EXPECTED_PACKAGE_NAME_2
+        ).inOrder()
     }
 
     @OptIn(ExperimentalCoroutinesApi::class)
@@ -186,7 +187,7 @@ class LauncherActivitiesDataSourceImplTest {
         advanceUntilIdle()
 
         // close all child coroutines, this should close the scope.
-        assertNotNull(broadcastReceiverCallback)
+        assertThat(broadcastReceiverCallback).isNotNull()
         broadcastReceiverCallback?.let {
             verify(unregisterReceiverFun).invoke(it)
         }
@@ -197,11 +198,9 @@ class LauncherActivitiesDataSourceImplTest {
         val outputCalActivityInfoList =
             dataSource.getAllCalMediaLauncherActivities()
 
-        assertEquals(outputCalActivityInfoList.size, 1)
-        assertEquals(
-            outputCalActivityInfoList[0].componentName.packageName,
-            CAR_APP_SERVICE_MEDIA
-        )
+        assertThat(outputCalActivityInfoList).hasSize(1)
+        assertThat(outputCalActivityInfoList[0].componentName.packageName)
+            .isEqualTo(CAR_APP_SERVICE_MEDIA)
     }
 
     companion object {

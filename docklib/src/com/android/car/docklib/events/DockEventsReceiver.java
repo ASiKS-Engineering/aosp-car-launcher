@@ -20,6 +20,7 @@ import static android.content.Context.RECEIVER_EXPORTED;
 
 import static com.android.car.dockutil.events.DockCompatUtils.isDockSupportedOnDisplay;
 import static com.android.car.dockutil.events.DockEventSenderHelper.EXTRA_COMPONENT;
+import static com.android.car.dockutil.events.DockEventSenderHelper.EXTRA_DRAG_SESSION_TOKEN;
 
 import android.content.BroadcastReceiver;
 import android.content.ComponentName;
@@ -54,9 +55,19 @@ public class DockEventsReceiver extends BroadcastReceiver {
             return;
         }
         DockEvent event = DockEvent.toDockEvent(intent.getAction());
+        if (event == null) {
+            return;
+        }
+
+        if (event == DockEvent.DRAG_START) {
+            String token = intent.getStringExtra(EXTRA_DRAG_SESSION_TOKEN);
+            mDockController.setDragSessionToken(token);
+            return;
+        }
+
         ComponentName component = intent.getParcelableExtra(EXTRA_COMPONENT, ComponentName.class);
 
-        if (event == null || component == null) {
+        if (component == null) {
             return;
         }
 
@@ -74,6 +85,8 @@ public class DockEventsReceiver extends BroadcastReceiver {
                 break;
             case UNPIN:
                 mDockController.appUnpinned(component);
+                break;
+            default:
                 break;
         }
     }
@@ -94,6 +107,7 @@ public class DockEventsReceiver extends BroadcastReceiver {
         intentFilter.addAction(DockEvent.LAUNCH.toString());
         intentFilter.addAction(DockEvent.PIN.toString());
         intentFilter.addAction(DockEvent.UNPIN.toString());
+        intentFilter.addAction(DockEvent.DRAG_START.toString());
         DockEventsReceiver receiver = new DockEventsReceiver(dockController);
         context.registerReceiver(receiver, intentFilter,
                 DockPermission.DOCK_SENDER_PERMISSION.toString(),

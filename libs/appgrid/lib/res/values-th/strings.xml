@@ -27,4 +27,12 @@
     <string name="banner_title_text" msgid="8827498256184464356">"หากต้องการใช้แอปที่ปิดใช้โดยข้อกำหนดในการให้บริการของผู้ใช้ ให้ยอมรับข้อกำหนดดังกล่าว"</string>
     <string name="banner_review_button_text" msgid="369410598918950148">"ตรวจสอบ"</string>
     <string name="banner_dismiss_button_text" msgid="5389352614429069562">"ไว้ทีหลัง"</string>
+    <string name="search_hint" msgid="4751920446006586826">"ค้นหา"</string>
+    <string name="category_all" msgid="1135822086581481554">"ทั้งหมด"</string>
+    <string name="category_media" msgid="3469976756290834952">"สื่อและเสียง"</string>
+    <string name="category_navigation" msgid="2355628569815818384">"การนำทาง"</string>
+    <string name="category_communication" msgid="4728997594188486016">"การสื่อสาร"</string>
+    <string name="category_games" msgid="4469408921693105027">"เกม"</string>
+    <string name="category_marketplace" msgid="6132889900158811768">"App Store"</string>
+    <string name="store_button_text" msgid="7479174262874069539">"แอปอื่นๆ"</string>
 </resources>

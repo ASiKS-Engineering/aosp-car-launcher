@@ -26,7 +26,7 @@ import static androidx.test.espresso.matcher.ViewMatchers.withId;
 import static androidx.test.espresso.matcher.ViewMatchers.withText;
 
 import static org.hamcrest.Matchers.not;
-import static org.junit.Assert.*;
+import static com.google.common.truth.Truth.assertThat;
 import static org.mockito.Mockito.when;
 
 import android.app.Activity;
@@ -79,7 +79,7 @@ public class CalmModeFragmentTest {
 
         onView(withId(R.id.calm_mode_container)).perform(click());
 
-        assertTrue(mActivity.isFinishing());
+        assertThat(mActivity.isFinishing()).isTrue();
     }
 
     @Test

@@ -19,6 +19,8 @@
     xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="app_title" msgid="1056886619192068947">"车载启动器"</string>
     <string name="default_media_song_title" msgid="7837564242036091946"></string>
+    <string name="flexible_control_bar_default_song_title" msgid="8418213456162382595">"可以播放了"</string>
+    <string name="flexible_control_bar_default_song_subtitle" msgid="4224524831042946699">"开始播放音乐或播客"</string>
     <string name="tap_for_more_info_text" msgid="4240146824238692769">"点按卡片即可了解详情"</string>
     <string name="tap_to_launch_text" msgid="7150379866796152196">"点按卡片即可启动"</string>
     <string name="ongoing_call_duration_text_separator" msgid="2140398350095052096">" • "</string>
@@ -39,4 +41,35 @@
     <string name="media_card_history_header_title" msgid="8337396297165848931">"媒体来源"</string>
     <string name="map_tos_review_button_text" msgid="5609545803755287215">"地图已停用。尚未接受《服务条款》"</string>
     <string name="map_tos_review_button_distraction_optimized_text" msgid="2126379934796527013">"地图已停用。请在停止驾车后查看。"</string>
+    <string name="widget_picker_title" msgid="449760790234863837">"微件"</string>
+    <string name="create_widget" msgid="521424301255186323">"创建"</string>
+    <string name="widget_preview_description" msgid="1245141919493692088">"微件预览"</string>
+    <string name="widget_picker_filter_icon_description" msgid="916424504187237034">"过滤器图标"</string>
+    <string name="control_bar_debug_title" msgid="1983342149631149548">"响应式控制条实验室"</string>
+    <string name="control_bar_debug_dialer_mode" msgid="2592078052162531629">"拨号器模式"</string>
+    <string name="control_bar_debug_width_format" msgid="3677494656412751007">"宽度：%1$ddp"</string>
+    <string name="control_bar_debug_height_format" msgid="9127482513434615159">"高度：%1$ddp"</string>
+    <string name="control_bar_placeholder_title" msgid="3771517691829747052">"控制条"</string>
+    <string name="control_bar_placeholder_initializing" msgid="3930228378213473142">"正在初始化尺寸…"</string>
+    <string name="tap_to_bind_widget" msgid="6339432516381674376">"点按即可授予权限"</string>
+    <string name="tap_to_configure_widget" msgid="7732960293631557803">"点按即可配置微件"</string>
+    <string name="widget_placeholder_title" msgid="7030843795824473042">"需完成微件设置"</string>
+    <string name="widget_placeholder_icon_desc" msgid="5320842276456659">"“需完成微件设置”图标"</string>
+    <string name="add_widget_text" msgid="6861805428911461060">"添加微件"</string>
+    <string name="remove_widget" msgid="7886903849106228471">"移除微件"</string>
+    <string name="dismiss_overlay" msgid="2473522464175509842">"关闭叠加层"</string>
+    <string name="widget_pinning_dialog_title" msgid="7256971582375604707">"要让此微件固定显示在主屏幕上吗？"</string>
+    <string name="widget_pinning_dialog_text" msgid="7372355677721662170">"要将“%1$s”（来自“%2$s”）添加到主屏幕吗？"</string>
+    <string name="widget_pinning_dialog_add" msgid="750634224951152936">"添加"</string>
+    <string name="widget_pinning_dialog_cancel" msgid="7415777682495171860">"取消"</string>
+    <string name="control_bar_dialer_hang_up_description" msgid="2862076586341802125">"结束通话"</string>
+    <string name="control_bar_dialer_mute_description" msgid="4812690125599987437">"静音"</string>
+    <string name="control_bar_dialer_dialpad_description" msgid="6554188486999918028">"拨号键盘"</string>
+    <string name="resize_handle_top_description" msgid="878715141608159610">"拖动顶边调整微件大小"</string>
+    <string name="resize_handle_bottom_description" msgid="1655017142848000808">"拖动底边调整微件大小"</string>
+    <string name="resize_handle_left_description" msgid="5467548843959068861">"拖动左边调整微件大小"</string>
+    <string name="resize_handle_right_description" msgid="7063193051094484674">"拖动右边调整微件大小"</string>
+    <string name="widget_category_vehicle" msgid="6258861640891711340">"车辆"</string>
+    <string name="widget_tire_pressure_unit" msgid="6566405343063238917">"PSI"</string>
+    <string name="widget_tire_pressure_error" msgid="7322595776960918692">"无法与车辆通信"</string>
 </resources>

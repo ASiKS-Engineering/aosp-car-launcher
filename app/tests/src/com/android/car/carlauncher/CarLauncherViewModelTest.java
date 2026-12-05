@@ -20,7 +20,6 @@ import static com.google.common.truth.Truth.assertThat;
 
 import static org.junit.Assume.assumeFalse;
 
-import android.app.Activity;
 import android.app.Instrumentation;
 import android.car.app.RemoteCarTaskView;
 import android.car.test.mocks.AbstractExtendedMockitoTestCase;
@@ -29,6 +28,7 @@ import android.content.Intent;
 import android.content.pm.PackageManager;
 
 import androidx.core.app.ActivityCompat;
+import androidx.fragment.app.FragmentActivity;
 import androidx.test.ext.junit.rules.ActivityScenarioRule;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 import androidx.test.platform.app.InstrumentationRegistry;
@@ -128,7 +128,7 @@ public final class CarLauncherViewModelTest extends AbstractExtendedMockitoTestC
     }
 
 
-    public static class TestActivity extends Activity {
+    public static class TestActivity extends FragmentActivity {
         private static final int FINISH_TIMEOUT_MS = 1000;
         private final CountDownLatch mDestroyed = new CountDownLatch(1);
 

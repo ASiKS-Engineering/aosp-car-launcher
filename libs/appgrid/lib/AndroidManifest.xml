@@ -54,7 +54,8 @@
             android:theme="@style/ActionDialogTheme"
             android:excludeFromRecents="true"
             android:exported="true"
-            android:launchMode="singleInstance">
+            android:launchMode="singleInstance"
+            android:featureFlag="!com.android.car.carlauncher.enable_prism_appgrid_features">
             <intent-filter>
                 <action android:name="com.android.settings.action.EXTRA_SETTINGS"/>
                 <category android:name="android.intent.category.DEFAULT"/>

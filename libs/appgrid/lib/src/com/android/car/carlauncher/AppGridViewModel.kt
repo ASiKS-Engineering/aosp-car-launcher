@@ -16,6 +16,7 @@
 
 package com.android.car.carlauncher
 
+import android.annotation.FlaggedApi
 import android.app.Application
 import android.os.Bundle
 import android.os.SystemClock
@@ -28,6 +29,7 @@ import androidx.preference.PreferenceManager
 import androidx.savedstate.SavedStateRegistryOwner
 import com.android.car.carlauncher.AppGridFragment.AppTypes.Companion.APP_TYPE_LAUNCHABLES
 import com.android.car.carlauncher.AppGridFragment.Mode
+import com.android.car.carlauncher.datasources.Category
 import com.android.car.carlauncher.repositories.AppGridRepository
 import java.time.Clock
 import java.util.concurrent.TimeUnit
@@ -68,27 +70,54 @@ class AppGridViewModel(
         .shareIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIME_OUT_FLOW_SUBSCRIPTION), 1)
 
     /**
+     * A Kotlin Flow containing the list of categories obtained from the repository.
+     */
+    @FlaggedApi(Flags.FLAG_ENABLE_PRISM_APPGRID_FEATURES)
+    val categories: Flow<List<Category>> = appGridRepository.getCategories()
+        .shareIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIME_OUT_FLOW_SUBSCRIPTION), 1)
+
+    @FlaggedApi(Flags.FLAG_ENABLE_PRISM_APPGRID_FEATURES)
+    val selectedCategory = MutableStateFlow<Category>(Category.All)
+
+    @FlaggedApi(Flags.FLAG_ENABLE_PRISM_APPGRID_FEATURES)
+    val searchQuery = MutableStateFlow<String>("")
+
+    /**
      * A MutableStateFlow indicating the current application display mode in the app grid.
      */
     private val appMode: MutableStateFlow<Mode> = MutableStateFlow(Mode.ALL_APPS)
 
     /**
-     * Provides a Flow of application lists (AppItem). The returned Flow dynamically switches
-     * between the complete app list (`allAppsItemList`) and a filtered list
-     * of media apps (`mediaOnlyList`) based on the current `appMode`.
+     * Provides a Flow of application lists (AppItem).
+     * In Prism Mode, the returned Flow dynamically filters by the currently selected category
+     * and the search query maintained in the ViewModel. Otherwise, it uses the legacy
+     * mode-based transforms.
      *
      * @return A Flow of AppItem lists
      */
     @OptIn(ExperimentalCoroutinesApi::class)
     fun getAppList(): Flow<List<AppItem>> {
+        if (Flags.enablePrismAppgridFeatures()) {
+            return appGridRepository.getAppList(selectedCategory, searchQuery)
+        }
         return appMode.transformLatest {
-            val sourceList = if (it.appTypes and APP_TYPE_LAUNCHABLES == 1) {
+            val sourceList = if ((it.appTypes and APP_TYPE_LAUNCHABLES) != 0) {
                 allAppsItemList
             } else {
                 mediaOnlyList
             }
             emitAll(sourceList)
         }.distinctUntilChanged()
+    }
+
+    @FlaggedApi(Flags.FLAG_ENABLE_PRISM_APPGRID_FEATURES)
+    fun selectCategory(category: Category) {
+        selectedCategory.value = category
+    }
+
+    @FlaggedApi(Flags.FLAG_ENABLE_PRISM_APPGRID_FEATURES)
+    fun updateSearchQuery(query: String) {
+        searchQuery.value = query
     }
 
     /**
@@ -181,6 +210,14 @@ class AppGridViewModel(
      */
     fun updateMode(mode: Mode) {
         appMode.value = mode
+        if (Flags.enablePrismAppgridFeatures()) {
+            selectedCategory.value =
+                if ((mode.appTypes and APP_TYPE_LAUNCHABLES) != 0) {
+                    Category.All
+                } else {
+                    Category.Media
+                }
+        }
     }
 
     companion object {

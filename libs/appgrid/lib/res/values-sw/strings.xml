@@ -27,4 +27,12 @@
     <string name="banner_title_text" msgid="8827498256184464356">"Ili utumie programu zilizozimwa kutokana na sheria na masharti ya mtumiaji, kubali Sheria na Masharti ya Mtumiaji"</string>
     <string name="banner_review_button_text" msgid="369410598918950148">"Kagua"</string>
     <string name="banner_dismiss_button_text" msgid="5389352614429069562">"Si Sasa"</string>
+    <string name="search_hint" msgid="4751920446006586826">"Tafuta"</string>
+    <string name="category_all" msgid="1135822086581481554">"Zote"</string>
+    <string name="category_media" msgid="3469976756290834952">"Maudhui na Sauti"</string>
+    <string name="category_navigation" msgid="2355628569815818384">"Usogezaji"</string>
+    <string name="category_communication" msgid="4728997594188486016">"Mawasiliano"</string>
+    <string name="category_games" msgid="4469408921693105027">"Michezo"</string>
+    <string name="category_marketplace" msgid="6132889900158811768">"Duka la Programu"</string>
+    <string name="store_button_text" msgid="7479174262874069539">"Programu Zaidi"</string>
 </resources>

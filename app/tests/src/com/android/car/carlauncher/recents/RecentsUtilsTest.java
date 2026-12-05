@@ -16,8 +16,8 @@
 
 package com.android.car.carlauncher.recents;
 
-import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertTrue;
+import static com.google.common.truth.Truth.assertThat;
+
 import static org.mockito.Mockito.when;
 
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -45,7 +45,7 @@ public class RecentsUtilsTest {
         when(mLinearLayoutManager.getReverseLayout()).thenReturn(true);
         when(mRecyclerView.isLayoutRtl()).thenReturn(true);
 
-        assertFalse(RecentsUtils.areItemsRightToLeft(mRecyclerView));
+        assertThat(RecentsUtils.areItemsRightToLeft(mRecyclerView)).isFalse();
     }
 
     @Test
@@ -53,7 +53,7 @@ public class RecentsUtilsTest {
         when(mLinearLayoutManager.getReverseLayout()).thenReturn(false);
         when(mRecyclerView.isLayoutRtl()).thenReturn(true);
 
-        assertTrue(RecentsUtils.areItemsRightToLeft(mRecyclerView));
+        assertThat(RecentsUtils.areItemsRightToLeft(mRecyclerView)).isTrue();
     }
 
     @Test
@@ -61,7 +61,7 @@ public class RecentsUtilsTest {
         when(mLinearLayoutManager.getReverseLayout()).thenReturn(true);
         when(mRecyclerView.isLayoutRtl()).thenReturn(false);
 
-        assertTrue(RecentsUtils.areItemsRightToLeft(mRecyclerView));
+        assertThat(RecentsUtils.areItemsRightToLeft(mRecyclerView)).isTrue();
     }
 
     @Test
@@ -69,6 +69,6 @@ public class RecentsUtilsTest {
         when(mLinearLayoutManager.getReverseLayout()).thenReturn(false);
         when(mRecyclerView.isLayoutRtl()).thenReturn(false);
 
-        assertFalse(RecentsUtils.areItemsRightToLeft(mRecyclerView));
+        assertThat(RecentsUtils.areItemsRightToLeft(mRecyclerView)).isFalse();
     }
 }

@@ -22,14 +22,23 @@ import android.widget.FrameLayout
 import androidx.recyclerview.widget.RecyclerView
 import com.android.car.docklib.R
 
-class DockView
-@JvmOverloads
-constructor(
-    context: Context,
-    attrs: AttributeSet? = null,
-    defStyleAttr: Int = 0,
-    defStyleRes: Int = 0
-) : FrameLayout(context, attrs, defStyleAttr, defStyleRes) {
+class DockView : FrameLayout {
+    val numApps: Int
+
+    @JvmOverloads
+    constructor(
+        context: Context,
+        attrs: AttributeSet? = null,
+        defStyleAttr: Int = 0,
+        defStyleRes: Int = 0
+    ) : super(context, attrs, defStyleAttr, defStyleRes) {
+        val typedArray = context.obtainStyledAttributes(attrs, R.styleable.DockView)
+        numApps = typedArray.getInteger(
+            R.styleable.DockView_numApps,
+            resources.getInteger(R.integer.config_numDockApps)
+        )
+        typedArray.recycle()
+    }
 
     private val recyclerView: RecyclerView
 

@@ -50,8 +50,8 @@ import java.util.Set;
  */
 public class CarRecentsActivity extends AppCompatActivity implements
         RecentTasksViewModel.RecentTasksChangeListener {
-    public static final String OPEN_RECENT_TASK_ACTION =
-            "com.android.car.carlauncher.recents.OPEN_RECENT_TASK_ACTION";
+    public static final String CLOSE_RECENT_TASK_ACTION =
+            "com.android.car.carlauncher.recents.CLOSE_RECENT_TASK_ACTION";
     private static final RecentsStatsLogHelper sStatsLogHelper =
             RecentsStatsLogHelper.getInstance();
     private RecentsRecyclerView mRecentsRecyclerView;
@@ -62,7 +62,6 @@ public class CarRecentsActivity extends AppCompatActivity implements
     private Animator mClearAllAnimator;
     private NonDODisabledTaskProvider mNonDODisabledTaskProvider;
     private Set<String> mPackagesToHideFromRecents;
-    private boolean mLaunchMostRecentTaskOnDismiss;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -81,8 +80,6 @@ public class CarRecentsActivity extends AppCompatActivity implements
         mNonDODisabledTaskProvider = new NonDODisabledTaskProvider(this);
         mRecentTasksViewModel.setDisabledTaskProvider(mNonDODisabledTaskProvider);
         WindowMetrics windowMetrics = this.getWindowManager().getCurrentWindowMetrics();
-        mLaunchMostRecentTaskOnDismiss = getResources().getBoolean(
-                R.bool.config_launch_most_recent_task_on_recents_dismiss);
         mRecentTasksViewModel.init(
                 /* displayId= */ getDisplay().getDisplayId(),
                 /* windowWidth= */ windowMetrics.getBounds().width(),
@@ -150,7 +147,7 @@ public class CarRecentsActivity extends AppCompatActivity implements
     @Override
     protected void onResume() {
         super.onResume();
-        if (handleOpenRecentTaskAction()) {
+        if (handleCloseRecentTaskAction()) {
             return;
         }
         mRecentTasksViewModel.fetchRecentTaskList();
@@ -209,13 +206,11 @@ public class CarRecentsActivity extends AppCompatActivity implements
     }
 
     /**
-     * Handle OPEN_RECENT_TASK_ACTION if part of the current intent action.
+     * Handle CLOSE_RECENT_TASK_ACTION if part of the current intent action.
      */
-    protected boolean handleOpenRecentTaskAction() {
-        if (OPEN_RECENT_TASK_ACTION.equals(getIntent().getAction())) {
-            if (mLaunchMostRecentTaskOnDismiss) {
-                mRecentTasksViewModel.openMostRecentTask();
-            }
+    protected boolean handleCloseRecentTaskAction() {
+        if (CLOSE_RECENT_TASK_ACTION.equals(getIntent().getAction())) {
+            finish();
             return true;
         }
         return false;

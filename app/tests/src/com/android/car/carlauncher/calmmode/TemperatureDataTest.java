@@ -16,7 +16,7 @@
 
 package com.android.car.carlauncher.calmmode;
 
-import static org.junit.Assert.assertEquals;
+import static com.google.common.truth.Truth.assertThat;
 
 import android.car.test.mocks.AbstractExtendedMockitoTestCase;
 import android.icu.util.MeasureUnit;
@@ -43,8 +43,8 @@ public class TemperatureDataTest extends AbstractExtendedMockitoTestCase {
 
         TemperatureData temp = new TemperatureData.Builder().setValueCelsius(testValue).build();
 
-        assertEquals(MeasureUnit.CELSIUS, temp.getUnit());
-        assertEquals(testValue, temp.getValue(), TEMP_CONVERSION_DELTA);
+        assertThat(temp.getUnit()).isEqualTo(MeasureUnit.CELSIUS);
+        assertThat(temp.getValue()).isWithin(TEMP_CONVERSION_DELTA).of(testValue);
     }
 
     @Test
@@ -53,8 +53,8 @@ public class TemperatureDataTest extends AbstractExtendedMockitoTestCase {
 
         TemperatureData temp = new TemperatureData.Builder().setValueFahrenheit(testValue).build();
 
-        assertEquals(testValue, TEMP_CONVERSION_DELTA, temp.getValue());
-        assertEquals(MeasureUnit.FAHRENHEIT, temp.getUnit());
+        assertThat(temp.getValue()).isWithin(TEMP_CONVERSION_DELTA).of(testValue);
+        assertThat(temp.getUnit()).isEqualTo(MeasureUnit.FAHRENHEIT);
     }
 
     @Test
@@ -63,8 +63,8 @@ public class TemperatureDataTest extends AbstractExtendedMockitoTestCase {
 
         TemperatureData temp = new TemperatureData.Builder().build();
 
-        assertEquals(tempZero, temp.getValue(), TEMP_CONVERSION_DELTA);
-        assertEquals(MeasureUnit.CELSIUS, temp.getUnit());
+        assertThat(temp.getValue()).isWithin(TEMP_CONVERSION_DELTA).of(tempZero);
+        assertThat(temp.getUnit()).isEqualTo(MeasureUnit.CELSIUS);
     }
 
     @Test
@@ -75,8 +75,8 @@ public class TemperatureDataTest extends AbstractExtendedMockitoTestCase {
         TemperatureData temp = new TemperatureData.Builder().setValueCelsius(tempCVal).build();
         temp.convertToFahrenheit();
 
-        assertEquals(tempFExpected, temp.getValue(), TEMP_CONVERSION_DELTA);
-        assertEquals(MeasureUnit.FAHRENHEIT, temp.getUnit());
+        assertThat(temp.getValue()).isWithin(TEMP_CONVERSION_DELTA).of(tempFExpected);
+        assertThat(temp.getUnit()).isEqualTo(MeasureUnit.FAHRENHEIT);
     }
 
     @Test
@@ -87,8 +87,8 @@ public class TemperatureDataTest extends AbstractExtendedMockitoTestCase {
         TemperatureData temp = new TemperatureData.Builder().setValueCelsius(tempCVal).build();
         temp.convertToFahrenheit();
 
-        assertEquals(tempFExpected, temp.getValue(), TEMP_CONVERSION_DELTA);
-        assertEquals(temp.getUnit(), MeasureUnit.FAHRENHEIT);
+        assertThat(temp.getValue()).isWithin(TEMP_CONVERSION_DELTA).of(tempFExpected);
+        assertThat(temp.getUnit()).isEqualTo(MeasureUnit.FAHRENHEIT);
     }
 
 
@@ -101,8 +101,8 @@ public class TemperatureDataTest extends AbstractExtendedMockitoTestCase {
                 new TemperatureData.Builder().setValueCelsius(tempCVal).build();
         temp.convertToFahrenheit();
 
-        assertEquals(MeasureUnit.FAHRENHEIT, temp.getUnit());
-        assertEquals(tempFExpected, temp.getValue(), TEMP_CONVERSION_DELTA);
+        assertThat(temp.getUnit()).isEqualTo(MeasureUnit.FAHRENHEIT);
+        assertThat(temp.getValue()).isWithin(TEMP_CONVERSION_DELTA).of(tempFExpected);
     }
 
     @Test
@@ -113,8 +113,8 @@ public class TemperatureDataTest extends AbstractExtendedMockitoTestCase {
                 new TemperatureData.Builder().setValueCelsius(tempCVal).build();
         temp.convertToCelsius();
 
-        assertEquals(MeasureUnit.CELSIUS, temp.getUnit());
-        assertEquals(tempCVal, temp.getValue(), TEMP_CONVERSION_DELTA);
+        assertThat(temp.getUnit()).isEqualTo(MeasureUnit.CELSIUS);
+        assertThat(temp.getValue()).isWithin(TEMP_CONVERSION_DELTA).of(tempCVal);
     }
 
     @Test
@@ -126,8 +126,8 @@ public class TemperatureDataTest extends AbstractExtendedMockitoTestCase {
                 new TemperatureData.Builder().setValueFahrenheit(tempFVal).build();
         temp.convertToCelsius();
 
-        assertEquals(MeasureUnit.CELSIUS, temp.getUnit());
-        assertEquals(tempCExpected, temp.getValue(), TEMP_CONVERSION_DELTA);
+        assertThat(temp.getUnit()).isEqualTo(MeasureUnit.CELSIUS);
+        assertThat(temp.getValue()).isWithin(TEMP_CONVERSION_DELTA).of(tempCExpected);
     }
 
     @Test
@@ -139,8 +139,8 @@ public class TemperatureDataTest extends AbstractExtendedMockitoTestCase {
                 new TemperatureData.Builder().setValueFahrenheit(tempF).build();
         temp.convertToCelsius();
 
-        assertEquals(MeasureUnit.CELSIUS, temp.getUnit());
-        assertEquals(tempCExpected, temp.getValue(), TEMP_CONVERSION_DELTA);
+        assertThat(temp.getUnit()).isEqualTo(MeasureUnit.CELSIUS);
+        assertThat(temp.getValue()).isWithin(TEMP_CONVERSION_DELTA).of(tempCExpected);
     }
 
     @Test
@@ -151,8 +151,8 @@ public class TemperatureDataTest extends AbstractExtendedMockitoTestCase {
                 new TemperatureData.Builder().setValueFahrenheit(tempF).build();
         temp.convertToFahrenheit();
 
-        assertEquals(MeasureUnit.FAHRENHEIT, temp.getUnit());
-        assertEquals(tempF, temp.getValue(), TEMP_CONVERSION_DELTA);
+        assertThat(temp.getUnit()).isEqualTo(MeasureUnit.FAHRENHEIT);
+        assertThat(temp.getValue()).isWithin(TEMP_CONVERSION_DELTA).of(tempF);
     }
 
     @Test
@@ -164,7 +164,7 @@ public class TemperatureDataTest extends AbstractExtendedMockitoTestCase {
         String tempCActual = TemperatureData.buildTemperatureString(tempC, TEST_LOCALE_US,
                 /* showUnit = */ true);
 
-        assertEquals(tempCExpected, tempCActual);
+        assertThat(tempCActual).isEqualTo(tempCExpected);
     }
 
     @Test
@@ -176,7 +176,7 @@ public class TemperatureDataTest extends AbstractExtendedMockitoTestCase {
         String tempCActual = TemperatureData.buildTemperatureString(tempC, TEST_LOCALE_US,
                 /* showUnit = */ false);
 
-        assertEquals(tempCExpected, tempCActual);
+        assertThat(tempCActual).isEqualTo(tempCExpected);
     }
 
     @Test
@@ -188,7 +188,7 @@ public class TemperatureDataTest extends AbstractExtendedMockitoTestCase {
         String tempFActual = TemperatureData.buildTemperatureString(tempF, TEST_LOCALE_US,
                 /* showUnit = */ true);
 
-        assertEquals(tempFExpected, tempFActual);
+        assertThat(tempFActual).isEqualTo(tempFExpected);
     }
 
     @Test
@@ -200,7 +200,7 @@ public class TemperatureDataTest extends AbstractExtendedMockitoTestCase {
         String tempFActual = TemperatureData.buildTemperatureString(tempF, TEST_LOCALE_US,
                 /* showUnit = */ false);
 
-        assertEquals(tempFExpected, tempFActual);
+        assertThat(tempFActual).isEqualTo(tempFExpected);
     }
 
     @Test
@@ -212,7 +212,7 @@ public class TemperatureDataTest extends AbstractExtendedMockitoTestCase {
         String tempCActual = TemperatureData.buildTemperatureString(tempC, TEST_LOCALE_US,
                 /* showUnit = */ true);
 
-        assertEquals(tempCExpected, tempCActual);
+        assertThat(tempCActual).isEqualTo(tempCExpected);
     }
 
     @Test
@@ -224,7 +224,7 @@ public class TemperatureDataTest extends AbstractExtendedMockitoTestCase {
         String tempCActual = TemperatureData.buildTemperatureString(tempC, TEST_LOCALE_US,
                 /* showUnit = */ false);
 
-        assertEquals(tempCExpected, tempCActual);
+        assertThat(tempCActual).isEqualTo(tempCExpected);
     }
 
     @Test
@@ -236,7 +236,7 @@ public class TemperatureDataTest extends AbstractExtendedMockitoTestCase {
         String tempFActual = TemperatureData.buildTemperatureString(tempF, TEST_LOCALE_US,
                 /* showUnit = */ true);
 
-        assertEquals(tempFExpected, tempFActual);
+        assertThat(tempFActual).isEqualTo(tempFExpected);
     }
 
     @Test
@@ -248,7 +248,7 @@ public class TemperatureDataTest extends AbstractExtendedMockitoTestCase {
         String tempFActual = TemperatureData.buildTemperatureString(tempF, TEST_LOCALE_US,
                 /* showUnit = */ false);
 
-        assertEquals(tempFExpected, tempFActual);
+        assertThat(tempFActual).isEqualTo(tempFExpected);
     }
 
     @Test
@@ -260,7 +260,7 @@ public class TemperatureDataTest extends AbstractExtendedMockitoTestCase {
         String tempCActual = TemperatureData.buildTemperatureString(tempC, TEST_LOCALE_US,
                 /* showUnit = */ true);
 
-        assertEquals(tempCExpected, tempCActual);
+        assertThat(tempCActual).isEqualTo(tempCExpected);
     }
 
     @Test
@@ -272,7 +272,7 @@ public class TemperatureDataTest extends AbstractExtendedMockitoTestCase {
         String tempCActual = TemperatureData.buildTemperatureString(tempF, TEST_LOCALE_US,
                 /* showUnit = */ true);
 
-        assertEquals(tempFExpected, tempCActual);
+        assertThat(tempCActual).isEqualTo(tempFExpected);
     }
 
     @Test
@@ -282,7 +282,7 @@ public class TemperatureDataTest extends AbstractExtendedMockitoTestCase {
 
         float tempFActual = TemperatureData.convertCelsiusToFahrenheit(tempCVal);
 
-        assertEquals(tempFExpected, tempFActual, TEMP_CONVERSION_DELTA);
+        assertThat(tempFActual).isWithin(TEMP_CONVERSION_DELTA).of(tempFExpected);
     }
 
     @Test
@@ -292,7 +292,7 @@ public class TemperatureDataTest extends AbstractExtendedMockitoTestCase {
 
         float tempFActual = TemperatureData.convertCelsiusToFahrenheit(tempCVal);
 
-        assertEquals(tempFExpected, tempFActual, TEMP_CONVERSION_DELTA);
+        assertThat(tempFActual).isWithin(TEMP_CONVERSION_DELTA).of(tempFExpected);
     }
 
     @Test
@@ -302,7 +302,7 @@ public class TemperatureDataTest extends AbstractExtendedMockitoTestCase {
 
         float tempFActual = TemperatureData.convertCelsiusToFahrenheit(tempCVal);
 
-        assertEquals(tempFExpected, tempFActual, TEMP_CONVERSION_DELTA);
+        assertThat(tempFActual).isWithin(TEMP_CONVERSION_DELTA).of(tempFExpected);
     }
 
     @Test
@@ -312,7 +312,7 @@ public class TemperatureDataTest extends AbstractExtendedMockitoTestCase {
 
         float tempFActual = TemperatureData.convertCelsiusToFahrenheit(tempCVal);
 
-        assertEquals(tempFExpected, tempFActual, TEMP_CONVERSION_DELTA);
+        assertThat(tempFActual).isWithin(TEMP_CONVERSION_DELTA).of(tempFExpected);
     }
 
     @Test
@@ -322,7 +322,7 @@ public class TemperatureDataTest extends AbstractExtendedMockitoTestCase {
 
         float tempFActual = TemperatureData.convertCelsiusToFahrenheit(tempCVal);
 
-        assertEquals(tempFExpected, tempFActual, TEMP_CONVERSION_DELTA);
+        assertThat(tempFActual).isWithin(TEMP_CONVERSION_DELTA).of(tempFExpected);
     }
 
     @Test
@@ -332,7 +332,7 @@ public class TemperatureDataTest extends AbstractExtendedMockitoTestCase {
 
         float tempCActual = TemperatureData.convertFahrenheitToCelsius(tempFVal);
 
-        assertEquals(tempCExpected, tempCActual, TEMP_CONVERSION_DELTA);
+        assertThat(tempCActual).isWithin(TEMP_CONVERSION_DELTA).of(tempCExpected);
     }
 
     @Test
@@ -342,7 +342,7 @@ public class TemperatureDataTest extends AbstractExtendedMockitoTestCase {
 
         float tempCActual = TemperatureData.convertFahrenheitToCelsius(tempFVal);
 
-        assertEquals(tempCExpected, tempCActual, TEMP_CONVERSION_DELTA);
+        assertThat(tempCActual).isWithin(TEMP_CONVERSION_DELTA).of(tempCExpected);
     }
 
     @Test
@@ -352,7 +352,7 @@ public class TemperatureDataTest extends AbstractExtendedMockitoTestCase {
 
         float tempCActual = TemperatureData.convertFahrenheitToCelsius(tempFVal);
 
-        assertEquals(tempCExpected, tempCActual, TEMP_CONVERSION_DELTA);
+        assertThat(tempCActual).isWithin(TEMP_CONVERSION_DELTA).of(tempCExpected);
     }
 
     @Test
@@ -362,7 +362,7 @@ public class TemperatureDataTest extends AbstractExtendedMockitoTestCase {
 
         float tempCActual = TemperatureData.convertFahrenheitToCelsius(tempFVal);
 
-        assertEquals(tempCExpected, tempCActual, TEMP_CONVERSION_DELTA);
+        assertThat(tempCActual).isWithin(TEMP_CONVERSION_DELTA).of(tempCExpected);
     }
 
     @Test
@@ -372,6 +372,6 @@ public class TemperatureDataTest extends AbstractExtendedMockitoTestCase {
 
         float tempCActual = TemperatureData.convertFahrenheitToCelsius(tempFVal);
 
-        assertEquals(tempCExpected, tempCActual, TEMP_CONVERSION_DELTA);
+        assertThat(tempCActual).isWithin(TEMP_CONVERSION_DELTA).of(tempCExpected);
     }
 }

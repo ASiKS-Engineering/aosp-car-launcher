@@ -32,6 +32,15 @@ limitations under the License.
     <integer name="media_card_panel_handlebar_fade_duration">200</integer>
 
     <!-- Control bar media card panel animation duration in ms -->
-    <integer name="control_bar_side_panel_animation_duration">500</integer>
+    <integer name="control_bar_side_panel_animation_duration">300</integer>
     <integer name="control_bar_media_card_overflow_animation_duration">200</integer>
+
+    <!-- Number of columns for the widget picker -->
+    <integer name="widget_picker_columns">2</integer>
+
+    <!-- Control bar overflow panel grid dimensions -->
+    <integer name="control_bar_overflow_portrait_columns">3</integer>
+    <integer name="control_bar_overflow_portrait_max_rows">3</integer>
+    <integer name="control_bar_overflow_landscape_rows">3</integer>
+    <integer name="control_bar_overflow_landscape_max_columns">3</integer>
 </resources>

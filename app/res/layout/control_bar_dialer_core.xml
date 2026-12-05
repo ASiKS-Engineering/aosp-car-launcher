@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Copyright (C) 2026 The Android Open Source Project
+
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+-->
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- Text Block (Caller info 3-row bundle) -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/caller_text_block"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/control_bar_dialer_edge_margin"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/buttons_container"
+        app:layout_constraintVertical_bias="0.0"
+        app:layout_constraintVertical_chainStyle="spread_inside">
+
+        <!-- Caller Name -->
+        <TextView
+            android:id="@+id/caller_name"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/control_bar_dialer_edge_margin"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textColor="?oemColorOnSurface"
+            android:textAppearance="?attr/oemTextAppearanceHeadlineMedium"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/app_icon_space" />
+
+        <!-- Phone Number / Status -->
+        <TextView
+            android:id="@+id/phone_number"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/control_bar_dialer_edge_margin"
+            android:layout_marginTop="@dimen/control_bar_dialer_phone_number_margin_top"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textColor="?oemColorOnSurfaceVariant"
+            android:textAppearance="?attr/oemTextAppearanceBodyMedium"
+            app:layout_constraintTop_toBottomOf="@id/caller_name"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/app_icon_space" />
+
+        <!-- Active Call Duration -->
+        <Chronometer
+            android:id="@+id/call_duration"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/control_bar_dialer_chronometer_margin_top"
+            android:textColor="?oemColorOnSurfaceVariant"
+            android:textAppearance="?attr/oemTextAppearanceBodyMedium"
+            app:layout_constraintTop_toBottomOf="@id/phone_number"
+            app:layout_constraintStart_toStartOf="parent" />
+
+        <!-- Space placeholder matching app_icon size at top-right -->
+        <Space
+            android:id="@+id/app_icon_space"
+            android:layout_width="@dimen/control_bar_dialer_app_icon_size"
+            android:layout_height="@dimen/control_bar_dialer_app_icon_size"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- Bottom Action Buttons Row -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/buttons_container"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toBottomOf="@id/caller_text_block"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <!-- Hang Up Button (Dynamic Pill) -->
+        <ImageButton
+            android:id="@+id/button_hang_up"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/control_bar_dialer_hang_up_button_height"
+            app:layout_constraintHorizontal_weight="1"
+            app:layout_constraintWidth_default="spread"
+            app:layout_constraintWidth_min="@dimen/control_bar_dialer_hang_up_min_width"
+            app:layout_constraintWidth_max="@dimen/control_bar_dialer_hang_up_max_width"
+            android:background="@drawable/bg_call_end"
+            android:src="@drawable/ic_call_end"
+            android:scaleType="center"
+            android:contentDescription="@string/control_bar_dialer_hang_up_description"
+            app:layout_constraintHorizontal_chainStyle="packed"
+            app:layout_constraintHorizontal_bias="0.0"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/button_mute"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent" />
+
+        <!-- Mute Button -->
+        <ImageButton
+            android:id="@+id/button_mute"
+            android:layout_width="@dimen/control_bar_dialer_secondary_button_size"
+            android:layout_height="@dimen/control_bar_dialer_secondary_button_size"
+            android:layout_marginStart="@dimen/control_bar_dialer_secondary_button_margin_start"
+            android:background="@drawable/bg_dialer_button"
+            android:src="@drawable/ic_mic_on"
+            android:scaleType="center"
+            android:contentDescription="@string/control_bar_dialer_mute_description"
+            app:layout_constraintStart_toEndOf="@id/button_hang_up"
+            app:layout_constraintEnd_toStartOf="@id/button_dialpad"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent" />
+
+        <!-- Dialpad Button -->
+        <ImageButton
+            android:id="@+id/button_dialpad"
+            android:layout_width="@dimen/control_bar_dialer_secondary_button_size"
+            android:layout_height="@dimen/control_bar_dialer_secondary_button_size"
+            android:layout_marginStart="@dimen/control_bar_dialer_secondary_button_margin_start"
+            android:background="@drawable/bg_dialer_button"
+            android:src="@drawable/ic_dialpad"
+            android:scaleType="center"
+            android:contentDescription="@string/control_bar_dialer_dialpad_description"
+            app:layout_constraintStart_toEndOf="@id/button_mute"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

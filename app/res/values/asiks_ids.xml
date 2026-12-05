@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ASiKS: top_card was removed from the launcher layouts, but r2 code (HomeCardManager) still
+     compares against R.id.top_card. Declare the id so the module keeps compiling. -->
+<resources>
+    <item type="id" name="top_card" />
+</resources>

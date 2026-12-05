@@ -19,6 +19,8 @@
     xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="app_title" msgid="1056886619192068947">"Spouštěč v autě"</string>
     <string name="default_media_song_title" msgid="7837564242036091946"></string>
+    <string name="flexible_control_bar_default_song_title" msgid="8418213456162382595">"Připraveno k přehrání"</string>
+    <string name="flexible_control_bar_default_song_subtitle" msgid="4224524831042946699">"Pusťte si hudbu nebo podcasty"</string>
     <string name="tap_for_more_info_text" msgid="4240146824238692769">"Klepnutím na kartu zobrazíte další informace"</string>
     <string name="tap_to_launch_text" msgid="7150379866796152196">"Klepnutím na kartu spustíte"</string>
     <string name="ongoing_call_duration_text_separator" msgid="2140398350095052096">" • "</string>
@@ -39,4 +41,35 @@
     <string name="media_card_history_header_title" msgid="8337396297165848931">"Zdroj médií"</string>
     <string name="map_tos_review_button_text" msgid="5609545803755287215">"Mapy jsou deaktivovány. Nepřijali jste smluvní podmínky."</string>
     <string name="map_tos_review_button_distraction_optimized_text" msgid="2126379934796527013">"Mapy jsou deaktivovány. Zkontrolujte to, až zastavíte."</string>
+    <string name="widget_picker_title" msgid="449760790234863837">"Widgety"</string>
+    <string name="create_widget" msgid="521424301255186323">"Vytvořit"</string>
+    <string name="widget_preview_description" msgid="1245141919493692088">"Náhled widgetu"</string>
+    <string name="widget_picker_filter_icon_description" msgid="916424504187237034">"Ikona filtru"</string>
+    <string name="control_bar_debug_title" msgid="1983342149631149548">"Hřiště s responzivním ovládacím panelem"</string>
+    <string name="control_bar_debug_dialer_mode" msgid="2592078052162531629">"Režim vytáčení"</string>
+    <string name="control_bar_debug_width_format" msgid="3677494656412751007">"Šířka: %1$ddp"</string>
+    <string name="control_bar_debug_height_format" msgid="9127482513434615159">"Výška: %1$ddp"</string>
+    <string name="control_bar_placeholder_title" msgid="3771517691829747052">"Ovládací panel"</string>
+    <string name="control_bar_placeholder_initializing" msgid="3930228378213473142">"Inicializace velikosti…"</string>
+    <string name="tap_to_bind_widget" msgid="6339432516381674376">"Klepnutím udělíte oprávnění"</string>
+    <string name="tap_to_configure_widget" msgid="7732960293631557803">"Klepnutím nakonfigurujete widget"</string>
+    <string name="widget_placeholder_title" msgid="7030843795824473042">"Je vyžadováno nastavení widgetu"</string>
+    <string name="widget_placeholder_icon_desc" msgid="5320842276456659">"Ikona vyžadovaného nastavení widgetu"</string>
+    <string name="add_widget_text" msgid="6861805428911461060">"Přidat widget"</string>
+    <string name="remove_widget" msgid="7886903849106228471">"Odstranit widget"</string>
+    <string name="dismiss_overlay" msgid="2473522464175509842">"Zavřít překryvnou vrstvu"</string>
+    <string name="widget_pinning_dialog_title" msgid="7256971582375604707">"Připnout widget na plochu?"</string>
+    <string name="widget_pinning_dialog_text" msgid="7372355677721662170">"Chcete na plochu přidat widget %1$s (z aplikace %2$s)?"</string>
+    <string name="widget_pinning_dialog_add" msgid="750634224951152936">"Přidat"</string>
+    <string name="widget_pinning_dialog_cancel" msgid="7415777682495171860">"Zrušit"</string>
+    <string name="control_bar_dialer_hang_up_description" msgid="2862076586341802125">"Ukončit hovor"</string>
+    <string name="control_bar_dialer_mute_description" msgid="4812690125599987437">"Ztlumit"</string>
+    <string name="control_bar_dialer_dialpad_description" msgid="6554188486999918028">"Klávesnice"</string>
+    <string name="resize_handle_top_description" msgid="878715141608159610">"Změnit velikost widgetu nahoře"</string>
+    <string name="resize_handle_bottom_description" msgid="1655017142848000808">"Změnit velikost widgetu dole"</string>
+    <string name="resize_handle_left_description" msgid="5467548843959068861">"Změnit velikost widgetu vlevo"</string>
+    <string name="resize_handle_right_description" msgid="7063193051094484674">"Změnit velikost widgetu vpravo"</string>
+    <string name="widget_category_vehicle" msgid="6258861640891711340">"Vozidlo"</string>
+    <string name="widget_tire_pressure_unit" msgid="6566405343063238917">"PSI"</string>
+    <string name="widget_tire_pressure_error" msgid="7322595776960918692">"Nelze komunikovat s autem"</string>
 </resources>

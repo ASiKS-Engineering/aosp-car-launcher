@@ -21,11 +21,13 @@
     android:orientation="vertical"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="?attr/oemColorSurfaceContainerHigh"
     android:gravity="center">
     <FrameLayout
         android:id="@+id/apps_grid_background_container"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
+        android:paddingBottom="24dp"
         android:gravity="center">
         <com.android.car.carlauncher.Banner
             app:first_button_text="@string/banner_review_button_text"
@@ -57,5 +59,14 @@
                     android:layout_height="@dimen/page_indicator_height"/>
             </FrameLayout>
         </LinearLayout>
+        <!-- Bottom Fade Gradient Overlay -->
+        <View
+            android:id="@+id/bottom_gradient_overlay"
+            android:layout_width="match_parent"
+            android:layout_height="96dp"
+            android:layout_gravity="bottom"
+            android:background="@drawable/app_grid_bottom_fade_gradient"
+            android:clickable="false"
+            android:focusable="false" />
     </FrameLayout>
 </com.android.car.ui.FocusArea>

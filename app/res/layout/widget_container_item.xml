@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Copyright (C) 2026 The Android Open Source Project
+
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+  -->
+<!-- TODO(b/532549701): Fix the sizing of the overlay window to match the widget -->
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    style="@style/WidgetListItemAttributes"
+    android:clipChildren="false">
+
+    <FrameLayout
+        android:id="@+id/widget_container"
+        style="@style/WidgetContainerItem"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <FrameLayout
+        android:id="@+id/widget_overlay"
+        android:visibility="gone"
+        style="@style/WidgetOverlay"
+        android:clipChildren="false"
+        app:layout_constraintTop_toTopOf="@id/widget_container"
+        app:layout_constraintBottom_toBottomOf="@id/widget_container"
+        app:layout_constraintStart_toStartOf="@id/widget_container"
+        app:layout_constraintEnd_toEndOf="@id/widget_container">
+
+        <LinearLayout
+            style="@style/WidgetOverlayLinearLayout"
+            android:orientation="horizontal">
+
+            <ImageButton
+                android:id="@+id/widget_remove_button"
+                style="@style/WidgetRemoveButton"
+                android:contentDescription="@string/remove_widget" />
+
+            <ImageButton
+                android:id="@+id/widget_add_button"
+                style="@style/WidgetAddWidgetButton"
+                android:contentDescription="@string/add_widget_text" />
+        </LinearLayout>
+
+        <include layout="@layout/widget_resize_handles" />
+    </FrameLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

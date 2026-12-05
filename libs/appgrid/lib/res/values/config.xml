@@ -21,6 +21,8 @@
     <string name="config_msg_mirroring_service_pkg_name" translatable="false">
         com.android.car.multidisplay.controlcenter
     </string>
+    <!-- The package name for the app store/marketplace shortcut -->
+    <string name="config_marketplace_pkg_name" translatable="false"></string>
     <string name="config_msg_mirroring_service_class_name" translatable="false">
         com.android.car.multidisplay.controlcenter.service.ControlCenterService
     </string>

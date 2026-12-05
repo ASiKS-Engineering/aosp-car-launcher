@@ -16,9 +16,7 @@
 
 package com.android.car.carlauncher.calmmode;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertNotNull;
-import static org.junit.Assert.assertNull;
+import static com.google.common.truth.Truth.assertThat;
 import static org.mockito.Mockito.when;
 
 import android.car.cluster.navigation.NavigationState;
@@ -78,16 +76,17 @@ public class NavigationStateDataTest extends AbstractExtendedMockitoTestCase {
                         .setDistanceUnit(NavigationState.Distance.Unit.MILES)
                         .build();
 
-        assertNotNull(navStateData);
-        assertEquals(TIME_TO_DEST, navStateData.getTimeToDestination());
-        assertEquals(DISTANCE_TO_DEST, navStateData.getDistanceToDestination(), TEST_FLOAT_DELTA);
-        assertEquals(MeasureUnit.MILE, navStateData.getDistanceUnit());
+        assertThat(navStateData).isNotNull();
+        assertThat(navStateData.getTimeToDestination()).isEqualTo(TIME_TO_DEST);
+        assertThat(navStateData.getDistanceToDestination())
+                .isWithin(TEST_FLOAT_DELTA)
+                .of(DISTANCE_TO_DEST);
+        assertThat(navStateData.getDistanceUnit()).isEqualTo(MeasureUnit.MILE);
     }
 
     @Test
     public void testBuildTripStatusString_nullNavState_returnsNull() {
-        assertNull(NavigationStateData.buildTripStatusString(null, LOCALE_US,
-                SEPARATOR));
+        assertThat(NavigationStateData.buildTripStatusString(null, LOCALE_US, SEPARATOR)).isNull();
     }
 
     @Test
@@ -96,7 +95,7 @@ public class NavigationStateDataTest extends AbstractExtendedMockitoTestCase {
         final String tripStatusActual =
                 NavigationStateData.buildTripStatusString(mNavigationStateDataImperial, null,
                         SEPARATOR);
-        assertNull(tripStatusActual);
+        assertThat(tripStatusActual).isNull();
     }
 
     @Test
@@ -105,7 +104,7 @@ public class NavigationStateDataTest extends AbstractExtendedMockitoTestCase {
         final String tripStatusActual =
                 NavigationStateData.buildTripStatusString(mNavigationStateDataImperial, LOCALE_US,
                         SEPARATOR);
-        assertNull(tripStatusActual);
+        assertThat(tripStatusActual).isNull();
     }
 
     @Test
@@ -115,7 +114,7 @@ public class NavigationStateDataTest extends AbstractExtendedMockitoTestCase {
         final String tripStatusActual =
                 NavigationStateData.buildTripStatusString(mNavigationStateDataImperial, LOCALE_US,
                         SEPARATOR);
-        assertEquals(tripStatusExpected, tripStatusActual);
+        assertThat(tripStatusActual).isEqualTo(tripStatusExpected);
     }
 
     @Test
@@ -125,6 +124,6 @@ public class NavigationStateDataTest extends AbstractExtendedMockitoTestCase {
         final String tripStatusActual =
                 NavigationStateData.buildTripStatusString(mNavigationStateDataMetric, LOCALE_US,
                         SEPARATOR);
-        assertEquals(tripStatusExpected, tripStatusActual);
+        assertThat(tripStatusActual).isEqualTo(tripStatusExpected);
     }
 }

@@ -27,4 +27,12 @@
     <string name="banner_title_text" msgid="8827498256184464356">"በተጠቃሚ የአገልግሎት ውል የተሰናከሉ መተግበሪያዎችን ለመጠቀም በተጠቃሚ የአገልግሎት ውሉ ይስማሙ"</string>
     <string name="banner_review_button_text" msgid="369410598918950148">"ግምገማ"</string>
     <string name="banner_dismiss_button_text" msgid="5389352614429069562">"አሁን አይደለም"</string>
+    <string name="search_hint" msgid="4751920446006586826">"ፍለጋ"</string>
+    <string name="category_all" msgid="1135822086581481554">"ሁሉም"</string>
+    <string name="category_media" msgid="3469976756290834952">"ሚዲያ እና ኦዲዮ"</string>
+    <string name="category_navigation" msgid="2355628569815818384">"አሰሳ"</string>
+    <string name="category_communication" msgid="4728997594188486016">"ግንኙነት"</string>
+    <string name="category_games" msgid="4469408921693105027">"ጨዋታዎች"</string>
+    <string name="category_marketplace" msgid="6132889900158811768">"የመተግበሪያ መደብር"</string>
+    <string name="store_button_text" msgid="7479174262874069539">"ተጨማሪ መተግበሪያዎች"</string>
 </resources>

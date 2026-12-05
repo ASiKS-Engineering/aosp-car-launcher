@@ -31,7 +31,6 @@ import androidx.lifecycle.AndroidViewModel;
 import androidx.lifecycle.Observer;
 
 import com.android.car.apps.common.imaging.ImageBinder;
-import com.android.car.carlauncher.Flags;
 import com.android.car.carlauncher.MediaSessionUtils;
 import com.android.car.carlauncher.R;
 import com.android.car.carlauncher.homescreen.HomeCardInterface;
@@ -137,23 +136,12 @@ public class MediaViewModel extends AndroidViewModel implements AudioModel {
     @Override
     public void onCreate(@NonNull Context context) {
         // Initialize media data with media session sources or mbt sources
-        if (Flags.mediaSessionCard()) {
-            MediaModels mediaModels = MediaSessionUtils.getMediaModels(context);
-            if (mSourceViewModel == null) {
-                mSourceViewModel = mediaModels.getMediaSourceViewModel();
-            }
-            if (mPlaybackViewModel == null) {
-                mPlaybackViewModel = mediaModels.getPlaybackViewModel();
-            }
-        } else {
-            if (mSourceViewModel == null) {
-                mSourceViewModel = MediaSourceViewModel.get(getApplication(),
-                        MEDIA_SOURCE_MODE_PLAYBACK);
-            }
-            if (mPlaybackViewModel == null) {
-                mPlaybackViewModel = PlaybackViewModel.get(getApplication(),
-                        MEDIA_SOURCE_MODE_PLAYBACK);
-            }
+        MediaModels mediaModels = MediaSessionUtils.getMediaModels(context);
+        if (mSourceViewModel == null) {
+            mSourceViewModel = mediaModels.getMediaSourceViewModel();
+        }
+        if (mPlaybackViewModel == null) {
+            mPlaybackViewModel = mediaModels.getPlaybackViewModel();
         }
 
         mContext = context;

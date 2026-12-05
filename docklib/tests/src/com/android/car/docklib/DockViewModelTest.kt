@@ -166,13 +166,19 @@ class DockViewModelTest {
 
     @Test
     fun addDynamicItem_appInDock_itemsNotChanged() {
-        val existingComponent = createNewComponent(pkg = "da0", clazz = "da0")
-        for (i in 0..<MAX_ITEMS) {
-            model.internalItems[i] = TestUtils.createAppItem(
-                    app = "da$i",
-                    type = DockAppItem.Type.DYNAMIC
-            )
-        }
+        val tasks = createTestRunningTaskInfoList(pkgPrefix = "da", classPrefix = "da")
+        doReturn(tasks).whenever(model).getRunningTasks()
+        model.internalItems.clear()
+        val existingComponent = ComponentName("da1", "da1")
+
+        model.addDynamicItem(existingComponent)
+
+        assertThat(items.map { it.component }).containsExactly(
+            ComponentName("da1", "da1"),
+            ComponentName("da2", "da2"),
+            ComponentName("da3", "da3"),
+            ComponentName("da4", "da4")
+        )
 
         model.addDynamicItem(existingComponent)
 
@@ -182,20 +188,60 @@ class DockViewModelTest {
 
     @Test
     fun addDynamicItem_appInDock_recencyRefreshed() {
-        val existingComponent = createNewComponent(pkg = "da0", clazz = "da0")
+        val tasks = createTestRunningTaskInfoList(pkgPrefix = "da", classPrefix = "da")
+        doReturn(tasks).whenever(model).getRunningTasks()
+        model.internalItems.clear()
+        val existingComponent = ComponentName("da1", "da1")
         val newComponent = createNewComponent(pkg = "newpkg", clazz = "newclass")
-        for (i in 0..<MAX_ITEMS) {
-            model.internalItems[i] = TestUtils.createAppItem(
-                    app = "da$i",
-                    type = DockAppItem.Type.DYNAMIC
-            )
-        }
 
+        model.addDynamicItem(existingComponent)
         model.addDynamicItem(existingComponent)
         model.addDynamicItem(newComponent)
 
         assertThat(items.size).isEqualTo(MAX_ITEMS)
         assertThat(items[1].component).isEqualTo(newComponent)
+    }
+
+    @Test
+    fun addDynamicItem_appInDock_UUIDPreserved() {
+        val tasks = createTestRunningTaskInfoList(pkgPrefix = "da", classPrefix = "da")
+        doReturn(tasks).whenever(model).getRunningTasks()
+        model.internalItems.clear()
+        val existingComponent = ComponentName("da1", "da1")
+
+        model.addDynamicItem(existingComponent)
+
+        val initialItem = items.firstOrNull { it.component == existingComponent }
+        assertThat(initialItem).isNotNull()
+        val existingId = initialItem!!.id
+
+        model.addDynamicItem(existingComponent)
+
+        val dockItem = items.firstOrNull { it.component == existingComponent }
+        assertThat(dockItem).isNotNull()
+        assertThat(dockItem?.id).isEqualTo(existingId)
+    }
+
+    @Test
+    fun addDynamicItem_appWithSamePackageInDock_UUIDPreserved() {
+        val tasks = createTestRunningTaskInfoList(pkgPrefix = "da", classPrefix = "da")
+        doReturn(tasks).whenever(model).getRunningTasks()
+        model.internalItems.clear()
+        val existingComponent = ComponentName("da1", "da1")
+
+        model.addDynamicItem(existingComponent)
+
+        val initialItem = items.firstOrNull { it.component == existingComponent }
+        assertThat(initialItem).isNotNull()
+        val existingId = initialItem!!.id
+
+        val newComponent = createNewComponent(pkg = "da1", clazz = "da1_new")
+
+        model.addDynamicItem(newComponent)
+
+        val dockItem = items.firstOrNull { it.component == newComponent }
+        assertThat(dockItem).isNotNull()
+        assertThat(dockItem?.id).isEqualTo(existingId)
     }
 
     @Test
@@ -246,6 +292,19 @@ class DockViewModelTest {
 
         items.forEach {
             assertThat(it.component).isNotEqualTo(newComponent)
+        }
+    }
+
+    @Test
+    fun pinItem_nonLauncherComponent_itemNotPinned() {
+        val nonLauncherComponent = ComponentName(
+            "untrusted.attacker.app",
+            "untrusted.attacker.InternalActivity"
+        )
+        model.pinItem(nonLauncherComponent, indexToPin = 0)
+
+        items.forEach {
+            assertThat(it.component).isNotEqualTo(nonLauncherComponent)
         }
     }
 
@@ -573,19 +632,82 @@ class DockViewModelTest {
         }
     }
 
+    @Test
+    fun pinItem_componentNotLauncherOrMedia_notPinned() {
+        val nonLauncherComponent = createNewComponent("non_launcher_pkg", "non_launcher_class")
+        val realLauncherActivities = mutableSetOf<ComponentName>()
+        model = createSpyDockViewModel(launcherActivities = realLauncherActivities)
+
+        model.pinItem(nonLauncherComponent, indexToPin = 0)
+
+        assertThat(model.internalItems[0]?.component).isNotEqualTo(nonLauncherComponent)
+    }
+
+    @Test
+    fun pinItem_componentIsExcluded_notPinned() {
+        val excludedComponent = createNewComponent("excluded_pkg", "excluded_class")
+        val realLauncherActivities = mutableSetOf(excludedComponent)
+        model = createSpyDockViewModel(
+            launcherActivities = realLauncherActivities,
+            excludedComponents = setOf(excludedComponent)
+        )
+
+        model.pinItem(excludedComponent, indexToPin = 0)
+
+        assertThat(model.internalItems[0]?.component).isNotEqualTo(excludedComponent)
+    }
+
+    @Test
+    fun pinItem_componentIsLauncher_pinned() {
+        val launcherComponent = createNewComponent("launcher_pkg", "launcher_class")
+        val realLauncherActivities = mutableSetOf(launcherComponent)
+        model = createSpyDockViewModel(launcherActivities = realLauncherActivities)
+
+        model.pinItem(launcherComponent, indexToPin = 0)
+
+        assertThat(model.internalItems[0]?.component).isEqualTo(launcherComponent)
+        assertThat(model.internalItems[0]?.type).isEqualTo(DockAppItem.Type.STATIC)
+    }
+
+    @Test
+    fun pinItem_componentIsMedia_pinned() {
+        val mediaComponent = createNewComponent("media_pkg", "media_class", isService = true)
+        val resolveInfo = android.content.pm.ResolveInfo().apply {
+            serviceInfo = createMockServiceInfo(mediaComponent).apply {
+                packageName = mediaComponent.packageName
+            }
+        }
+        whenever(
+            packageManagerMock.queryIntentServices(
+                any<Intent>(),
+                any<PackageManager.ResolveInfoFlags>()
+            )
+        ).thenReturn(listOf(resolveInfo))
+
+        model = createSpyDockViewModel(launcherActivities = mutableSetOf())
+
+        model.pinItem(mediaComponent, indexToPin = 0)
+
+        assertThat(model.internalItems[0]?.component).isEqualTo(mediaComponent)
+        assertThat(model.internalItems[0]?.type).isEqualTo(DockAppItem.Type.STATIC)
+    }
+
     private fun createSpyDockViewModel(
-            shouldSetCarPackageManager: Boolean = true,
-            launcherActivities: MutableSet<ComponentName> = createTestComponentList(
-                    pkgPrefix = "LAUNCHER_PKG",
-                    classPrefix = "LAUNCHER_CLASS"
-            ).toMutableSet(),
-            defaultPinnedItems: List<ComponentName> = createTestComponentList(
-                    pkgPrefix = "DEFAULT_PKG",
-                    classPrefix = "DEFAULT_CLASS"
-            ),
-            excludedComponents: Set<ComponentName> = setOf(),
+        shouldSetCarPackageManager: Boolean = true,
+        launcherActivities: MutableSet<ComponentName> = AllowAllSet(
+            createTestComponentList(
+                pkgPrefix = "LAUNCHER_PKG",
+                classPrefix = "LAUNCHER_CLASS"
+            )
+        ),
+        defaultPinnedItems: List<ComponentName> = createTestComponentList(
+            pkgPrefix = "DEFAULT_PKG",
+            classPrefix = "DEFAULT_CLASS"
+        ),
+        excludedComponents: Set<ComponentName> = setOf(),
     ): DockViewModel {
-        return spy(DockViewModel(
+        return spy(
+            DockViewModel(
                 maxItemsInDock = MAX_ITEMS,
                 context = contextMock,
                 packageManager = packageManagerMock,
@@ -598,7 +720,8 @@ class DockViewModelTest {
                 iconFactory = iconFactoryMock,
                 dockProtoDataController = dataController,
                 observer = { items = it },
-        ))
+            )
+        )
     }
 
     private fun createTestRunningTaskInfoList(
@@ -680,4 +803,8 @@ class DockViewModelTest {
         si.name = "${component.packageName}-${component.className}"
         return si
     }
+}
+
+class AllowAllSet<T>(initialElements: Collection<T>) : HashSet<T>(initialElements) {
+    override fun contains(element: T): Boolean = true
 }

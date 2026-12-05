@@ -19,6 +19,8 @@
     xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="app_title" msgid="1056886619192068947">"कार लन्चर"</string>
     <string name="default_media_song_title" msgid="7837564242036091946"></string>
+    <string name="flexible_control_bar_default_song_title" msgid="8418213456162382595">"अब प्ले गर्न मिल्छ"</string>
+    <string name="flexible_control_bar_default_song_subtitle" msgid="4224524831042946699">"सङ्गीत वा पोडकास्टहरू प्ले गर्न थाल्नुहोस्"</string>
     <string name="tap_for_more_info_text" msgid="4240146824238692769">"थप जानकारी प्राप्त गर्न कार्डमा ट्याप गर्नुहोस्"</string>
     <string name="tap_to_launch_text" msgid="7150379866796152196">"लन्च गर्न कार्डमा ट्याप गर्नुहोस्"</string>
     <string name="ongoing_call_duration_text_separator" msgid="2140398350095052096">" • "</string>
@@ -39,4 +41,35 @@
     <string name="media_card_history_header_title" msgid="8337396297165848931">"मिडियाको स्रोत"</string>
     <string name="map_tos_review_button_text" msgid="5609545803755287215">"नक्सा अफ गरिएको छ। सेवाका सर्तहरू स्वीकार गरिएको छैन"</string>
     <string name="map_tos_review_button_distraction_optimized_text" msgid="2126379934796527013">"नक्सा अफ गरिएको छ। सवारी चलाईसकेपछि समीक्षा गर्नुहोस्।"</string>
+    <string name="widget_picker_title" msgid="449760790234863837">"विजेटहरू"</string>
+    <string name="create_widget" msgid="521424301255186323">"बनाउनुहोस्"</string>
+    <string name="widget_preview_description" msgid="1245141919493692088">"विजेटको प्रिभ्यू"</string>
+    <string name="widget_picker_filter_icon_description" msgid="916424504187237034">"फिल्टर जनाउने आइकन"</string>
+    <string name="control_bar_debug_title" msgid="1983342149631149548">"रेस्पोन्सिभ कन्ट्रोल बारको प्लेग्राउन्ड"</string>
+    <string name="control_bar_debug_dialer_mode" msgid="2592078052162531629">"डायलर मोड"</string>
+    <string name="control_bar_debug_width_format" msgid="3677494656412751007">"चौडाइ: %1$ddp"</string>
+    <string name="control_bar_debug_height_format" msgid="9127482513434615159">"उचाइ: %1$ddp"</string>
+    <string name="control_bar_placeholder_title" msgid="3771517691829747052">"कन्ट्रोल बार"</string>
+    <string name="control_bar_placeholder_initializing" msgid="3930228378213473142">"आकार मिलाउन सुरु गरिँदै छ..."</string>
+    <string name="tap_to_bind_widget" msgid="6339432516381674376">"अनुमति दिन ट्याप गर्नुहोस्"</string>
+    <string name="tap_to_configure_widget" msgid="7732960293631557803">"विजेट कन्फिगर गर्न ट्याप गर्नुहोस्"</string>
+    <string name="widget_placeholder_title" msgid="7030843795824473042">"विजेट सेटअप गर्नु पर्ने हुन्छ"</string>
+    <string name="widget_placeholder_icon_desc" msgid="5320842276456659">"विजेट सेटअप गर्नु पर्ने जनाउने आइकन"</string>
+    <string name="add_widget_text" msgid="6861805428911461060">"विजेट हाल्नुहोस्"</string>
+    <string name="remove_widget" msgid="7886903849106228471">"विजेट हटाउनुहोस्"</string>
+    <string name="dismiss_overlay" msgid="2473522464175509842">"ओभरले बन्द गर्नुहोस्"</string>
+    <string name="widget_pinning_dialog_title" msgid="7256971582375604707">"होम स्क्रिनमा विजेट पिन गर्ने हो?"</string>
+    <string name="widget_pinning_dialog_text" msgid="7372355677721662170">"तपाईं आफ्नो होम स्क्रिनमा %1$s (%2$s बाट) हाल्न चाहनुहुन्छ?"</string>
+    <string name="widget_pinning_dialog_add" msgid="750634224951152936">"हाल्नुहोस्"</string>
+    <string name="widget_pinning_dialog_cancel" msgid="7415777682495171860">"रद्द गर्नुहोस्"</string>
+    <string name="control_bar_dialer_hang_up_description" msgid="2862076586341802125">"कल काट्नुहोस्"</string>
+    <string name="control_bar_dialer_mute_description" msgid="4812690125599987437">"म्युट गर्नुहोस्"</string>
+    <string name="control_bar_dialer_dialpad_description" msgid="6554188486999918028">"किप्याड"</string>
+    <string name="resize_handle_top_description" msgid="878715141608159610">"विजेटको सिरानको भागको आकार बदल्नुहोस्"</string>
+    <string name="resize_handle_bottom_description" msgid="1655017142848000808">"विजेटको पुछारको भागको आकार बदल्नुहोस्"</string>
+    <string name="resize_handle_left_description" msgid="5467548843959068861">"विजेटको बायाँतिरको भागको आकार बदल्नुहोस्"</string>
+    <string name="resize_handle_right_description" msgid="7063193051094484674">"विजेटको दायाँतिरको भागको आकार बदल्नुहोस्"</string>
+    <string name="widget_category_vehicle" msgid="6258861640891711340">"सवारी साधन"</string>
+    <string name="widget_tire_pressure_unit" msgid="6566405343063238917">"PSI"</string>
+    <string name="widget_tire_pressure_error" msgid="7322595776960918692">"कारसँग कनेक्ट गर्न सकिएन"</string>
 </resources>

@@ -29,8 +29,7 @@ import android.os.Messenger
 import com.android.car.carlauncher.R
 import com.android.car.carlauncher.datasources.ControlCenterMirroringDataSource.MirroringPackageData
 import com.android.car.carlauncher.datasources.ControlCenterMirroringDataSourceImpl.MirroringServiceConnection
-import junit.framework.TestCase.assertEquals
-import junit.framework.TestCase.assertNotNull
+import com.google.common.truth.Truth.assertThat
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.cancelChildren
 import kotlinx.coroutines.flow.collect
@@ -73,6 +72,7 @@ class ControlCenterMirroringDataSourceImplTest {
 
     private val packageManager: PackageManager = mock {
         on { resolveService(any(), anyInt()) } doReturn ResolveInfo()
+        on { checkSignatures(any<String>(), any<String>()) } doReturn PackageManager.SIGNATURE_MATCH
     }
 
     @OptIn(ExperimentalCoroutinesApi::class)
@@ -84,6 +84,7 @@ class ControlCenterMirroringDataSourceImplTest {
             bindService,
             unbindService,
             packageManager,
+            CONTEXT_PACKAGE_NAME,
             bgDispatcher
         )
 
@@ -95,17 +96,17 @@ class ControlCenterMirroringDataSourceImplTest {
 
         val intentCaptor = ArgumentCaptor.forClass(Intent::class.java)
         verify(packageManager).resolveService(intentCaptor.capture(), anyInt())
-        assertEquals(
-            ComponentName(
-                resources.getString(R.string.config_msg_mirroring_service_pkg_name),
-                resources.getString(R.string.config_msg_mirroring_service_class_name)
-            ),
-            intentCaptor.value.component
-        )
-        assertEquals(bindServiceIntent, intentCaptor.value)
-        assertNotNull(bindServiceConnection)
-        assertNotNull(bindServiceConnection?.mClientMessenger)
-        assertEquals(expectedBindServiceFlags, bindServiceFlags)
+        assertThat(intentCaptor.value.component)
+            .isEqualTo(
+                ComponentName(
+                    resources.getString(R.string.config_msg_mirroring_service_pkg_name),
+                    resources.getString(R.string.config_msg_mirroring_service_class_name)
+                )
+            )
+        assertThat(bindServiceIntent).isEqualTo(intentCaptor.value)
+        assertThat(bindServiceConnection).isNotNull()
+        assertThat(bindServiceConnection?.mClientMessenger).isNotNull()
+        assertThat(bindServiceFlags).isEqualTo(expectedBindServiceFlags)
     }
 
     @OptIn(ExperimentalCoroutinesApi::class)
@@ -116,6 +117,7 @@ class ControlCenterMirroringDataSourceImplTest {
             bindService,
             unbindService,
             packageManager,
+            CONTEXT_PACKAGE_NAME,
             bgDispatcher
         )
         val flows = mutableListOf<MirroringPackageData>()
@@ -126,8 +128,8 @@ class ControlCenterMirroringDataSourceImplTest {
         advanceUntilIdle()
         coroutineContext.cancelChildren()
 
-        assertEquals(1, flows.size)
-        assertEquals(MirroringPackageData.NO_MIRRORING, flows[0])
+        assertThat(flows).hasSize(1)
+        assertThat(flows[0]).isEqualTo(MirroringPackageData.NO_MIRRORING)
     }
 
     @OptIn(ExperimentalCoroutinesApi::class)
@@ -139,6 +141,7 @@ class ControlCenterMirroringDataSourceImplTest {
             bindService,
             unbindService,
             packageManager,
+            CONTEXT_PACKAGE_NAME,
             bgDispatcher
         )
         val flows = mutableListOf<MirroringPackageData>()
@@ -154,13 +157,12 @@ class ControlCenterMirroringDataSourceImplTest {
         advanceUntilIdle()
         coroutineContext.cancelChildren()
 
-        assertEquals(2, flows.size)
-        assertEquals(MirroringPackageData.NO_MIRRORING, flows[0]) // Initial no mirroring packet
-        assertEquals(mirroringPackageName, flows[1].packageName)
-        assert(
-            Intent.parseUri(mirroringRedirectUri, Intent.URI_INTENT_SCHEME)
-                .filterEquals(flows[1].launchIntent)
-        )
+        assertThat(flows).hasSize(2)
+        assertThat(flows[0]).isEqualTo(MirroringPackageData.NO_MIRRORING) // Initial no mirroring packet
+        assertThat(flows[1].packageName).isEqualTo(mirroringPackageName)
+        val expectedIntent = Intent.parseUri(mirroringRedirectUri, Intent.URI_INTENT_SCHEME)
+            .setPackage(resources.getString(R.string.config_msg_mirroring_service_pkg_name))
+        assertThat(expectedIntent.filterEquals(flows[1].launchIntent)).isTrue()
     }
 
     @OptIn(ExperimentalCoroutinesApi::class)
@@ -173,6 +175,7 @@ class ControlCenterMirroringDataSourceImplTest {
             bindService,
             unbindService,
             packageManager,
+            CONTEXT_PACKAGE_NAME,
             bgDispatcher
         )
         val flows = mutableListOf<MirroringPackageData>()
@@ -188,9 +191,9 @@ class ControlCenterMirroringDataSourceImplTest {
         advanceUntilIdle()
         coroutineContext.cancelChildren()
 
-        assertEquals(2, flows.size)
-        assertEquals(MirroringPackageData.NO_MIRRORING, flows[0]) // Initial no mirroring packet
-        assertEquals(MirroringPackageData.NO_MIRRORING, flows[1]) // Service no mirroring packet
+        assertThat(flows).hasSize(2)
+        assertThat(flows[0]).isEqualTo(MirroringPackageData.NO_MIRRORING) // Initial no mirroring packet
+        assertThat(flows[1]).isEqualTo(MirroringPackageData.NO_MIRRORING) // Service no mirroring packet
     }
 
     @OptIn(ExperimentalCoroutinesApi::class)
@@ -212,6 +215,7 @@ class ControlCenterMirroringDataSourceImplTest {
             bindService,
             unbindService,
             packageManager,
+            CONTEXT_PACKAGE_NAME,
             bgDispatcher
         )
 
@@ -225,18 +229,117 @@ class ControlCenterMirroringDataSourceImplTest {
         advanceUntilIdle()
         ShadowLooper.runUiThreadTasks()
 
-        assertNotNull(actualUnRegisterMsg)
-        assertEquals(expectedUnRegisterMsg.what, actualUnRegisterMsg!!.what)
-        assertNotNull(bindServiceConnection)
+        assertThat(actualUnRegisterMsg).isNotNull()
+        assertThat(actualUnRegisterMsg!!.what).isEqualTo(expectedUnRegisterMsg.what)
+        assertThat(bindServiceConnection).isNotNull()
         verify(unbindService).invoke(bindServiceConnection!!)
+    }
+
+    @OptIn(ExperimentalCoroutinesApi::class)
+    @Test
+    fun getAppMirroringSession_mismatchedSignature_doesNotBind() = scope.runTest {
+        val mismatchedPackageManager: PackageManager = mock {
+            on { resolveService(any(), anyInt()) } doReturn ResolveInfo()
+            on { checkSignatures(any<String>(), any<String>()) } doReturn
+                PackageManager.SIGNATURE_NO_MATCH
+        }
+        val controlCenterMirroringDataSource = ControlCenterMirroringDataSourceImpl(
+            resources,
+            bindService,
+            unbindService,
+            mismatchedPackageManager,
+            CONTEXT_PACKAGE_NAME,
+            bgDispatcher
+        )
+
+        launch(StandardTestDispatcher(testScheduler)) {
+            controlCenterMirroringDataSource.getAppMirroringSession().collect()
+        }
+        advanceUntilIdle()
+        coroutineContext.cancelChildren()
+
+        // bindService should NOT have been called (bindServiceIntent remains null)
+        assertThat(bindServiceIntent).isNull()
+    }
+
+    @OptIn(ExperimentalCoroutinesApi::class)
+    @Test
+    fun getAppMirroringSession_maliciousIntent_blocked() = scope.runTest {
+        val maliciousUri = "intent:#Intent;component=com.android.settings/.FactoryResetActivity;end"
+        val msg = createClientMessage(redirectUri = maliciousUri)
+        val controlCenterMirroringDataSource = ControlCenterMirroringDataSourceImpl(
+            resources,
+            bindService,
+            unbindService,
+            packageManager,
+            CONTEXT_PACKAGE_NAME,
+            bgDispatcher
+        )
+        val flows = mutableListOf<MirroringPackageData>()
+
+        launch(StandardTestDispatcher(testScheduler)) {
+            controlCenterMirroringDataSource.getAppMirroringSession().toList(flows)
+        }
+        advanceUntilIdle()
+        // Fake sending Mirroring messages to receiver
+        val clientMessenger = bindServiceConnection?.mClientMessenger
+        clientMessenger?.send(msg)
+        ShadowLooper.runUiThreadTasks()
+        advanceUntilIdle()
+        coroutineContext.cancelChildren()
+
+        // With the fix, the malicious intent should be blocked.
+        assertThat(flows).hasSize(1)
+        assertThat(flows[0]).isEqualTo(MirroringPackageData.NO_MIRRORING)
+    }
+
+    @OptIn(ExperimentalCoroutinesApi::class)
+    @Test
+    fun getAppMirroringSession_validIntent_sanitized() = scope.runTest {
+        val mirroringServicePkgName = resources.getString(
+            R.string.config_msg_mirroring_service_pkg_name
+        )
+        val validUri = "intent:#Intent;" +
+            "component=$mirroringServicePkgName/.MirroringActivity;S.extra=val;end"
+        val msg = createClientMessage(redirectUri = validUri)
+        val controlCenterMirroringDataSource = ControlCenterMirroringDataSourceImpl(
+            resources,
+            bindService,
+            unbindService,
+            packageManager,
+            CONTEXT_PACKAGE_NAME,
+            bgDispatcher
+        )
+        val flows = mutableListOf<MirroringPackageData>()
+
+        launch(StandardTestDispatcher(testScheduler)) {
+            controlCenterMirroringDataSource.getAppMirroringSession().toList(flows)
+        }
+        advanceUntilIdle()
+        // Fake sending Mirroring messages to receiver
+        val clientMessenger = bindServiceConnection?.mClientMessenger
+        clientMessenger?.send(msg)
+        ShadowLooper.runUiThreadTasks()
+        advanceUntilIdle()
+        coroutineContext.cancelChildren()
+
+        assertThat(flows).hasSize(2)
+        val receivedIntent = flows[1].launchIntent
+        assertThat(receivedIntent.`package`).isEqualTo(mirroringServicePkgName)
+        assertThat(receivedIntent.component?.packageName).isEqualTo(mirroringServicePkgName)
+        assertThat(receivedIntent.getStringExtra("extra")).isEqualTo("val")
     }
 
     /**
      * @param packageName name of the package under mirroring session,
      *  If Empty it signifies [MirroringPackageData.NO_MIRRORING].
+     * @param redirectUri the redirect uri of the mirroring activity.
      * @return [Message] to send to the Client to report mirroring session.
      */
-    private fun createClientMessage(packageName: String = mirroringPackageName): Message {
+    private fun createClientMessage(
+        packageName: String = mirroringPackageName,
+        redirectUri: String = mirroringRedirectUri
+    ): Message {
         val sendMirroringPackageCode =
             resources.getInteger(R.integer.config_msg_send_mirroring_pkg_code)
         val packageNameKey = resources.getString(R.string.config_msg_mirroring_pkg_name_key)
@@ -248,12 +351,13 @@ class ControlCenterMirroringDataSourceImplTest {
         msg.what = sendMirroringPackageCode
         msg.obj = Bundle().apply {
             putString(packageNameKey, packageName)
-            putString(redirectUriKey, mirroringRedirectUri)
+            putString(redirectUriKey, redirectUri)
         }
         return msg
     }
 
     companion object {
+        const val CONTEXT_PACKAGE_NAME = "contextPackageName"
         const val mirroringPackageName = "TestPackageName"
         const val mirroringRedirectUri = "intent:#Intent;action=android.test.MIRRORING_TEST;end"
     }

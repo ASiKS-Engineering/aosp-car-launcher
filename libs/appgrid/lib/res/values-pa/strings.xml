@@ -27,4 +27,12 @@
     <string name="banner_title_text" msgid="8827498256184464356">"ਵਰਤੋਂਕਾਰ ਦੇ ਸੇਵਾ ਦੇ ਨਿਯਮਾਂ ਅਧੀਨ ਬੰਦ ਕੀਤੀਆਂ ਐਪਾਂ ਨੂੰ ਵਰਤਣ ਲਈ, ਵਰਤੋਂਕਾਰ ਦੇ ਸੇਵਾ ਦੇ ਨਿਯਮਾਂ ਨਾਲ ਸਹਿਮਤ ਹੋਵੋ"</string>
     <string name="banner_review_button_text" msgid="369410598918950148">"ਸਮੀਖਿਆ"</string>
     <string name="banner_dismiss_button_text" msgid="5389352614429069562">"ਹਾਲੇ ਨਹੀਂ"</string>
+    <string name="search_hint" msgid="4751920446006586826">"ਖੋਜੋ"</string>
+    <string name="category_all" msgid="1135822086581481554">"ਸਭ"</string>
+    <string name="category_media" msgid="3469976756290834952">"ਮੀਡੀਆ ਅਤੇ ਆਡੀਓ"</string>
+    <string name="category_navigation" msgid="2355628569815818384">"ਨੈਵੀਗੇਸ਼ਨ"</string>
+    <string name="category_communication" msgid="4728997594188486016">"ਸੰਚਾਰ"</string>
+    <string name="category_games" msgid="4469408921693105027">"ਗੇਮਾਂ"</string>
+    <string name="category_marketplace" msgid="6132889900158811768">"ਐਪ ਸਟੋਰ"</string>
+    <string name="store_button_text" msgid="7479174262874069539">"ਹੋਰ ਐਪਾਂ"</string>
 </resources>

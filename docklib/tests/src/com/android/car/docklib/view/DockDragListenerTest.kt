@@ -18,6 +18,7 @@ import com.android.car.docklib.R
 import com.android.car.docklib.view.DockDragListener.Companion.APP_ITEM_DRAG_TAG
 import com.google.common.truth.Truth.assertThat
 import java.util.function.Consumer
+import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.ArgumentMatchers.anyFloat
@@ -71,9 +72,16 @@ class DockDragListenerTest {
         ).flattenToString()
     }
 
+    @Before
+    fun setUp() {
+        DockDragListener.activeSessionToken = "test-token"
+        whenever(clipDescriptionMock.label) doReturn "$APP_ITEM_DRAG_TAG:test-token"
+        whenever(dragEventMock.clipDescription) doReturn clipDescriptionMock
+    }
+
     @Test
     fun onDrag_ACTION_DRAG_STARTED_clipDescriptionNameInvalid_returnFalse() {
-        val invalidDragTag = "$APP_ITEM_DRAG_TAG-gibberish"
+        val invalidDragTag = "invalid-tag"
         whenever(dragEventMock.action) doReturn ACTION_DRAG_STARTED
         whenever(clipDescriptionMock.label) doReturn invalidDragTag
         whenever(dragEventMock.clipDescription) doReturn clipDescriptionMock
@@ -85,7 +93,7 @@ class DockDragListenerTest {
 
     @Test
     fun onDrag_ACTION_DRAG_STARTED_clipDescriptionNameValid_returnTrue() {
-        val validDragTag = APP_ITEM_DRAG_TAG
+        val validDragTag = "$APP_ITEM_DRAG_TAG:test-token-123"
         whenever(dragEventMock.action) doReturn ACTION_DRAG_STARTED
         whenever(clipDescriptionMock.label) doReturn validDragTag
         whenever(dragEventMock.clipDescription) doReturn clipDescriptionMock
@@ -93,6 +101,32 @@ class DockDragListenerTest {
         val ret = dockDragListener.onDrag(viewMock, dragEventMock)
 
         assertThat(ret).isTrue()
+    }
+
+    @Test
+    fun onDrag_ACTION_DROP_noActiveSessionToken_returnsFalse() {
+        DockDragListener.activeSessionToken = null
+        whenever(dragEventMock.action) doReturn ACTION_DROP
+        whenever(clipDescriptionMock.label) doReturn "$APP_ITEM_DRAG_TAG:some-token"
+        whenever(dragEventMock.clipDescription) doReturn clipDescriptionMock
+
+        val ret = dockDragListener.onDrag(viewMock, dragEventMock)
+
+        assertThat(ret).isFalse()
+        verify(callbackMock).resetView()
+    }
+
+    @Test
+    fun onDrag_ACTION_DROP_spoofedToken_returnsFalse() {
+        DockDragListener.activeSessionToken = "legitimate-active-token-999"
+        whenever(dragEventMock.action) doReturn ACTION_DROP
+        whenever(clipDescriptionMock.label) doReturn "$APP_ITEM_DRAG_TAG:malicious-forged-token"
+        whenever(dragEventMock.clipDescription) doReturn clipDescriptionMock
+
+        val ret = dockDragListener.onDrag(viewMock, dragEventMock)
+
+        assertThat(ret).isFalse()
+        verify(callbackMock).resetView()
     }
 
     @Test

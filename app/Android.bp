@@ -17,18 +17,17 @@ package {
     default_applicable_licenses: ["Android-Apache-2.0"],
 }
 
-genrule {
-    name: "statslog-carlauncher-java-gen",
-    tools: ["stats-log-api-gen"],
-    cmd: "$(location stats-log-api-gen) --java $(out) --module carlauncher" +
-        " --javaPackage com.android.car.carlauncher --javaClass CarLauncherStatsLog",
-    out: ["com/android/car/carlauncher/CarLauncherStatsLog.java"],
+java_stats_log_library {
+    name: "statslog-carlauncher",
+    module_name: "carlauncher",
+    package_name: "com.android.car.carlauncher",
+    class_name: "CarLauncherStatsLog",
+    sdk_version: "system_current",
 }
 
 carlauncher_srcs = [
     "src/**/*.java",
     "src/**/*.kt",
-    ":statslog-carlauncher-java-gen",
 ]
 
 android_library {
@@ -44,6 +43,7 @@ android_library {
         "androidx-constraintlayout_constraintlayout-solver",
         "androidx-constraintlayout_constraintlayout",
         "androidx.lifecycle_lifecycle-extensions",
+        "androidx.core_core-telecom",
         "car-media-common-no-overlayable",
         "car-qc-lib",
         "car-ui-lib-no-overlayable",
@@ -54,6 +54,9 @@ android_library {
         "SystemUISharedLib",
         "android.car.cluster.navigation",
         "oem-token-lib",
+        "statslog-carlauncher",
+        "androidx.compose.runtime_runtime",
+        "androidx.compose.remote_remote-creation-compose",
     ],
 
     libs: [
@@ -63,9 +66,16 @@ android_library {
 
     enforce_uses_libs: false,
 
+    kotlincflags: [
+        "-opt-in=androidx.core.telecom.util.ExperimentalAppActions",
+    ],
+
     manifest: "AndroidManifest.xml",
     // TODO(b/319708040): re-enable use_resource_processor
     use_resource_processor: false,
+    flags_packages: [
+        "car_launcher_flags",
+    ],
 }
 
 android_app {
@@ -77,7 +87,10 @@ android_app {
 
     platform_apis: true,
 
-    required: ["allowed_privapp_com.android.car.carlauncher"],
+    required: [
+        "allowed_privapp_com.android.car.carlauncher",
+        "allowed_default_com.android.car.carlauncher",
+    ],
 
     certificate: "platform",
 
@@ -101,6 +114,10 @@ android_app {
 
     enforce_uses_libs: false,
 
+    kotlincflags: [
+        "-opt-in=androidx.core.telecom.util.ExperimentalAppActions",
+    ],
+
     optimize: {
         enabled: false,
     },
@@ -110,6 +127,9 @@ android_app {
     },
     // TODO(b/319708040): re-enable use_resource_processor
     use_resource_processor: false,
+    flags_packages: [
+        "car_launcher_flags",
+    ],
 }
 
 aconfig_declarations {

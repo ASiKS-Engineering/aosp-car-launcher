@@ -27,4 +27,12 @@
     <string name="banner_title_text" msgid="8827498256184464356">"ୟୁଜର TOS ଅକ୍ଷମ କରାଯାଇଥିବା ଆପ୍ସକୁ ବ୍ୟବହାର କରିବା ପାଇଁ ୟୁଜର TOSରେ ସମ୍ମତ ହୁଅନ୍ତୁ"</string>
     <string name="banner_review_button_text" msgid="369410598918950148">"ରିଭ୍ୟୁ"</string>
     <string name="banner_dismiss_button_text" msgid="5389352614429069562">"ବର୍ତ୍ତମାନ ନୁହେଁ"</string>
+    <string name="search_hint" msgid="4751920446006586826">"ସର୍ଚ୍ଚ କରନ୍ତୁ"</string>
+    <string name="category_all" msgid="1135822086581481554">"ସମସ୍ତ"</string>
+    <string name="category_media" msgid="3469976756290834952">"ମିଡିଆ ଏବଂ ଅଡିଓ"</string>
+    <string name="category_navigation" msgid="2355628569815818384">"ନାଭିଗେସନ"</string>
+    <string name="category_communication" msgid="4728997594188486016">"କମ୍ୟୁନିକେସନ"</string>
+    <string name="category_games" msgid="4469408921693105027">"ଗେମ୍ସ"</string>
+    <string name="category_marketplace" msgid="6132889900158811768">"App Store"</string>
+    <string name="store_button_text" msgid="7479174262874069539">"ଅଧିକ ଆପ୍ସ"</string>
 </resources>

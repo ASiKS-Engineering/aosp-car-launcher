@@ -29,8 +29,7 @@ import com.android.car.carlauncher.datasources.restricted.TosDataSourceImpl.Comp
 import com.android.car.carlauncher.datasources.restricted.TosDataSourceImpl.Companion.TOS_DISABLED_APPS_SEPARATOR
 import com.android.car.carlauncher.datasources.restricted.TosDataSourceImpl.Companion.TOS_NOT_ACCEPTED
 import com.android.car.carlauncher.datasources.restricted.TosDataSourceImpl.Companion.TOS_UNINITIALIZED
-import junit.framework.TestCase.assertEquals
-import junit.framework.TestCase.assertTrue
+import com.google.common.truth.Truth.assertThat
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.cancelChildren
 import kotlinx.coroutines.flow.collect
@@ -107,9 +106,9 @@ class TosAppsDataSourceImplTest {
         ShadowLooper.runUiThreadTasks()
         advanceUntilIdle()
 
-        assertEquals(1, flows.size)
-        assertEquals(false, flows[0].shouldBlockTosApps)
-        assertTrue(flows[0].restrictedApps.isEmpty())
+        assertThat(flows).hasSize(1)
+        assertThat(flows[0].shouldBlockTosApps).isFalse()
+        assertThat(flows[0].restrictedApps).isEmpty()
     }
 
     @OptIn(ExperimentalCoroutinesApi::class)
@@ -131,9 +130,9 @@ class TosAppsDataSourceImplTest {
         advanceUntilIdle()
         coroutineContext.cancelChildren()
 
-        assertEquals(1, flows.size)
-        assertEquals(false, flows[0].shouldBlockTosApps)
-        assertTrue(flows[0].restrictedApps.isEmpty())
+        assertThat(flows).hasSize(1)
+        assertThat(flows[0].shouldBlockTosApps).isFalse()
+        assertThat(flows[0].restrictedApps).isEmpty()
     }
 
     @OptIn(ExperimentalCoroutinesApi::class)
@@ -162,16 +161,13 @@ class TosAppsDataSourceImplTest {
         advanceUntilIdle()
         coroutineContext.cancelChildren()
 
-        assertEquals(1, flows.size)
-        assertEquals(true, flows[0].shouldBlockTosApps)
+        assertThat(flows).hasSize(1)
+        assertThat(flows[0].shouldBlockTosApps).isTrue()
         val actualTosDisabledApps = flows[0].restrictedApps.map { it.activityInfo.packageName }
-        assertEquals(
-            listOf(
-                EXPECTED_MATCH_TOS_DISABLED_PACKAGE_NAME_1,
-                EXPECTED_MATCH_TOS_DISABLED_PACKAGE_NAME_2
-            ),
-            actualTosDisabledApps
-        )
+        assertThat(actualTosDisabledApps).containsExactly(
+            EXPECTED_MATCH_TOS_DISABLED_PACKAGE_NAME_1,
+            EXPECTED_MATCH_TOS_DISABLED_PACKAGE_NAME_2
+        ).inOrder()
     }
 
     @OptIn(ExperimentalCoroutinesApi::class)
@@ -207,15 +203,15 @@ class TosAppsDataSourceImplTest {
         advanceUntilIdle()
         coroutineContext.cancelChildren()
 
-        assertEquals(2, flows.size)
+        assertThat(flows).hasSize(2)
         // Initially shouldBlockTosApps is expected to be true.
-        assertEquals(true, flows[0].shouldBlockTosApps)
+        assertThat(flows[0].shouldBlockTosApps).isTrue()
         // After change in TOS state to Accepted shouldBlockTosApps is expected to be false.
-        assertEquals(false, flows[1].shouldBlockTosApps)
+        assertThat(flows[1].shouldBlockTosApps).isFalse()
         val actualChangedTosDisabledApps = flows[1].restrictedApps.map {
             it.activityInfo.packageName
         }
-        assertTrue(actualChangedTosDisabledApps.isEmpty())
+        assertThat(actualChangedTosDisabledApps).isEmpty()
         verify(contentResolverSpy).unregisterContentObserver(any())
     }
 
@@ -256,25 +252,22 @@ class TosAppsDataSourceImplTest {
         coroutineContext.cancelChildren()
 
         // Three updates: 1-UnInitialized, 2-NotAccepted, 3-BlockedAppsChanged.
-        assertEquals(3, flows.size)
+        assertThat(flows).hasSize(3)
         // Initially shouldBlockTosApps is expected to be false in NotInitialized state.
-        assertEquals(false, flows[0].shouldBlockTosApps)
-        assertTrue(flows[0].restrictedApps.isEmpty())
+        assertThat(flows[0].shouldBlockTosApps).isFalse()
+        assertThat(flows[0].restrictedApps).isEmpty()
         // After change in TOS state to NotAccepted shouldBlockTosApps is expected to be true.
-        assertEquals(true, flows[1].shouldBlockTosApps)
+        assertThat(flows[1].shouldBlockTosApps).isTrue()
         // Since the list of blocked apps is also updated we will received another update.
-        assertEquals(true, flows[2].shouldBlockTosApps)
+        assertThat(flows[2].shouldBlockTosApps).isTrue()
         val actualChangedTosDisabledApps = flows[2].restrictedApps.map {
             it.activityInfo.packageName
         }
         // Updates the list of blocked apps.
-        assertEquals(
-            listOf(
-                EXPECTED_MATCH_TOS_DISABLED_PACKAGE_NAME_1,
-                EXPECTED_MATCH_TOS_DISABLED_PACKAGE_NAME_2
-            ),
-            actualChangedTosDisabledApps
-        )
+        assertThat(actualChangedTosDisabledApps).containsExactly(
+            EXPECTED_MATCH_TOS_DISABLED_PACKAGE_NAME_1,
+            EXPECTED_MATCH_TOS_DISABLED_PACKAGE_NAME_2
+        ).inOrder()
         // We should not unregister the contentObservers.
         verify(contentResolverSpy, never()).unregisterContentObserver(any())
     }
@@ -303,6 +296,51 @@ class TosAppsDataSourceImplTest {
             .registerContentObserver(any(), any(), observerCapture.capture())
         // After scope it closed it unregisters the content observer.
         verify(contentResolverSpy).unregisterContentObserver(observerCapture.value)
+    }
+
+    @OptIn(ExperimentalCoroutinesApi::class)
+    @Test
+    fun testGetTosState_disabledComponentInRestrictedPackage_isFilteredOut() = scope.runTest {
+        val disabledComponent =
+            ComponentName(EXPECTED_MATCH_TOS_DISABLED_PACKAGE_NAME_1, "DisabledAlias")
+        val disabledResolveInfo = getResolveInfo(disabledComponent).apply {
+            activityInfo.enabled = false
+        }
+        val customPackageManager: PackageManager = mock {
+            on {
+                queryIntentActivities(
+                    any(), any<PackageManager.ResolveInfoFlags>()
+                )
+            } doReturn listOf(
+                getResolveInfo(INSTALLED_COMPONENT_NAME_1),
+                disabledResolveInfo,
+                getResolveInfo(INSTALLED_COMPONENT_NAME_3),
+            )
+        }
+        Settings.Secure.putString(
+            contentResolver,
+            KEY_USER_TOS_ACCEPTED,
+            TOS_NOT_ACCEPTED
+        )
+        Settings.Secure.putString(
+            contentResolver,
+            CarSettings.Secure.KEY_UNACCEPTED_TOS_DISABLED_APPS,
+            "$EXPECTED_MATCH_TOS_DISABLED_PACKAGE_NAME_1$TOS_DISABLED_APPS_SEPARATOR" +
+                EXPECTED_MATCH_TOS_DISABLED_PACKAGE_NAME_2
+        )
+        val tosDataSource = TosDataSourceImpl(contentResolver, customPackageManager, bgDispatcher)
+        val flows = mutableListOf<TosState>()
+
+        launch(StandardTestDispatcher(testScheduler)) {
+            tosDataSource.getTosState().toList(flows)
+        }
+        advanceUntilIdle()
+        coroutineContext.cancelChildren()
+
+        assertThat(flows).hasSize(1)
+        val actualClassNames = flows[0].restrictedApps.map { it.activityInfo.name }
+        assertThat(actualClassNames).containsExactly("ExampleClass1", "ExampleClass3")
+        assertThat(actualClassNames).doesNotContain("DisabledAlias")
     }
 
     companion object {

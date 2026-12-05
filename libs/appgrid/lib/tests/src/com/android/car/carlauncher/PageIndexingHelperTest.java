@@ -18,7 +18,7 @@ package com.android.car.carlauncher;
 
 import static com.android.car.carlauncher.AppGridConstants.PageOrientation;
 
-import static org.junit.Assert.assertEquals;
+import static com.google.common.truth.Truth.assertThat;
 
 import android.view.View;
 
@@ -161,11 +161,13 @@ public class PageIndexingHelperTest {
         // check forward mapping from grid position generated from
         // gridPosition = viewHolder.getAbsoluteAdapterPosition()
         for (int i = 0; i < gridPositions.length; i++) {
-            assertEquals(testUtils.gridPositionToAdaptorIndex(gridPositions[i]), adapterIndexes[i]);
+            assertThat(testUtils.gridPositionToAdaptorIndex(gridPositions[i]))
+                    .isEqualTo(adapterIndexes[i]);
         }
         // check inverse mapping from adapter index
         for (int i = 0; i < adapterIndexes.length; i++) {
-            assertEquals(testUtils.adaptorIndexToGridPosition(adapterIndexes[i]), gridPositions[i]);
+            assertThat(testUtils.adaptorIndexToGridPosition(adapterIndexes[i]))
+                    .isEqualTo(gridPositions[i]);
         }
     }
 
@@ -181,11 +183,11 @@ public class PageIndexingHelperTest {
         };
         for (int i = 0; i < gridPositions.length; i++) {
             // round to left most index on page
-            assertEquals(helperLtr.roundToFirstIndexOnPage(gridPositions[i]), 0);
-            assertEquals(helperRtl.roundToFirstIndexOnPage(gridPositions[i]), 0);
+            assertThat(helperLtr.roundToFirstIndexOnPage(gridPositions[i])).isEqualTo(0);
+            assertThat(helperRtl.roundToFirstIndexOnPage(gridPositions[i])).isEqualTo(0);
             // round to right most index
-            assertEquals(helperLtr.roundToLastIndexOnPage(gridPositions[i]), 7);
-            assertEquals(helperRtl.roundToLastIndexOnPage(gridPositions[i]), 7);
+            assertThat(helperLtr.roundToLastIndexOnPage(gridPositions[i])).isEqualTo(7);
+            assertThat(helperRtl.roundToLastIndexOnPage(gridPositions[i])).isEqualTo(7);
         }
     }
 
@@ -206,19 +208,19 @@ public class PageIndexingHelperTest {
         };
         for (int i = 0; i < 15; i++) {
             // round to left most index on page
-            assertEquals(helperLtr.roundToFirstIndexOnPage(gridPositions[i]), 0);
-            assertEquals(helperRtl.roundToFirstIndexOnPage(gridPositions[i]), 0);
+            assertThat(helperLtr.roundToFirstIndexOnPage(gridPositions[i])).isEqualTo(0);
+            assertThat(helperRtl.roundToFirstIndexOnPage(gridPositions[i])).isEqualTo(0);
             // round to right most index
-            assertEquals(helperLtr.roundToLastIndexOnPage(gridPositions[i]), 14);
-            assertEquals(helperRtl.roundToLastIndexOnPage(gridPositions[i]), 14);
+            assertThat(helperLtr.roundToLastIndexOnPage(gridPositions[i])).isEqualTo(14);
+            assertThat(helperRtl.roundToLastIndexOnPage(gridPositions[i])).isEqualTo(14);
         }
         for (int i = 15; i < gridPositions.length; i++) {
             // round to left most index on page
-            assertEquals(helperLtr.roundToFirstIndexOnPage(gridPositions[i]), 15);
-            assertEquals(helperRtl.roundToFirstIndexOnPage(gridPositions[i]), 15);
+            assertThat(helperLtr.roundToFirstIndexOnPage(gridPositions[i])).isEqualTo(15);
+            assertThat(helperRtl.roundToFirstIndexOnPage(gridPositions[i])).isEqualTo(15);
             // round to right most index
-            assertEquals(helperLtr.roundToLastIndexOnPage(gridPositions[i]), 29);
-            assertEquals(helperRtl.roundToLastIndexOnPage(gridPositions[i]), 29);
+            assertThat(helperLtr.roundToLastIndexOnPage(gridPositions[i])).isEqualTo(29);
+            assertThat(helperRtl.roundToLastIndexOnPage(gridPositions[i])).isEqualTo(29);
         }
     }
 
@@ -237,27 +239,27 @@ public class PageIndexingHelperTest {
         };
         for (int i = 0; i < 6; i++) {
             // round to left most index on page
-            assertEquals(helperLtr.roundToFirstIndexOnPage(gridPositions[i]), 0);
-            assertEquals(helperRtl.roundToFirstIndexOnPage(gridPositions[i]), 0);
+            assertThat(helperLtr.roundToFirstIndexOnPage(gridPositions[i])).isEqualTo(0);
+            assertThat(helperRtl.roundToFirstIndexOnPage(gridPositions[i])).isEqualTo(0);
             // round to right most index
-            assertEquals(helperLtr.roundToLastIndexOnPage(gridPositions[i]), 5);
-            assertEquals(helperRtl.roundToLastIndexOnPage(gridPositions[i]), 5);
+            assertThat(helperLtr.roundToLastIndexOnPage(gridPositions[i])).isEqualTo(5);
+            assertThat(helperRtl.roundToLastIndexOnPage(gridPositions[i])).isEqualTo(5);
         }
         for (int i = 6; i < 11; i++) {
             // round to left most index on page
-            assertEquals(helperLtr.roundToFirstIndexOnPage(gridPositions[i]), 6);
-            assertEquals(helperRtl.roundToFirstIndexOnPage(gridPositions[i]), 6);
+            assertThat(helperLtr.roundToFirstIndexOnPage(gridPositions[i])).isEqualTo(6);
+            assertThat(helperRtl.roundToFirstIndexOnPage(gridPositions[i])).isEqualTo(6);
             // round to right most index
-            assertEquals(helperLtr.roundToLastIndexOnPage(gridPositions[i]), 11);
-            assertEquals(helperRtl.roundToLastIndexOnPage(gridPositions[i]), 11);
+            assertThat(helperLtr.roundToLastIndexOnPage(gridPositions[i])).isEqualTo(11);
+            assertThat(helperRtl.roundToLastIndexOnPage(gridPositions[i])).isEqualTo(11);
         }
         for (int i = 12; i < 17; i++) {
             // round to left most index on page
-            assertEquals(helperLtr.roundToFirstIndexOnPage(gridPositions[i]), 12);
-            assertEquals(helperRtl.roundToFirstIndexOnPage(gridPositions[i]), 12);
+            assertThat(helperLtr.roundToFirstIndexOnPage(gridPositions[i])).isEqualTo(12);
+            assertThat(helperRtl.roundToFirstIndexOnPage(gridPositions[i])).isEqualTo(12);
             // round to right most index
-            assertEquals(helperLtr.roundToLastIndexOnPage(gridPositions[i]), 17);
-            assertEquals(helperRtl.roundToLastIndexOnPage(gridPositions[i]), 17);
+            assertThat(helperLtr.roundToLastIndexOnPage(gridPositions[i])).isEqualTo(17);
+            assertThat(helperRtl.roundToLastIndexOnPage(gridPositions[i])).isEqualTo(17);
         }
     }
 

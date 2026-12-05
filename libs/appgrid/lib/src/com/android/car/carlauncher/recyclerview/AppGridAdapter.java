@@ -168,8 +168,28 @@ public class AppGridAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
             return new RecentAppsRowViewHolder(view, mContext);
         } else {
             View view = mInflater.inflate(R.layout.app_item, parent, /* attachToRoot= */ false);
+            boolean isVertical = mContext.getResources().getBoolean(
+                    R.bool.use_vertical_app_grid);
+            boolean enablePageSnapping = mContext.getResources().getBoolean(
+                    R.bool.config_enable_page_snapping);
+            int itemHeight = (isVertical && !enablePageSnapping)
+                    ? ViewGroup.LayoutParams.WRAP_CONTENT : mAppItemHeight;
+            int itemWidth = (!isVertical && !enablePageSnapping)
+                    ? ViewGroup.LayoutParams.WRAP_CONTENT : mAppItemWidth;
+
+            if (!enablePageSnapping) {
+                int paddingVal = mContext.getResources().getDimensionPixelSize(
+                        R.dimen.app_touch_target_padding);
+                if (isVertical) {
+                    view.setPadding(/* left= */ 0, /* top= */ paddingVal,
+                            /* right= */ 0, /* bottom= */ paddingVal);
+                } else {
+                    view.setPadding(/* left= */ paddingVal, /* top= */ 0,
+                            /* right= */ paddingVal, /* bottom= */ 0);
+                }
+            }
             LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(
-                    mAppItemWidth, mAppItemHeight);
+                    itemWidth, itemHeight);
             view.setLayoutParams(layoutParams);
             return new AppItemViewHolder(view, mContext, mDragCallback, mSnapCallback);
         }
@@ -178,9 +198,13 @@ public class AppGridAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
     @Override
     public void onBindViewHolder(RecyclerView.ViewHolder holder, int position) {
         AppItemViewHolder viewHolder = (AppItemViewHolder) holder;
-        LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(
-                mAppItemWidth, mAppItemHeight);
-        holder.itemView.setLayoutParams(layoutParams);
+        boolean enablePageSnapping = mContext.getResources().getBoolean(
+                R.bool.config_enable_page_snapping);
+        if (enablePageSnapping) {
+            LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(
+                    mAppItemWidth, mAppItemHeight);
+            holder.itemView.setLayoutParams(layoutParams);
+        }
 
         AppItemViewHolder.BindInfo bindInfo = new AppItemViewHolder.BindInfo(
                 mIsDistractionOptimizationRequired, mPageBound, mAppGridMode);

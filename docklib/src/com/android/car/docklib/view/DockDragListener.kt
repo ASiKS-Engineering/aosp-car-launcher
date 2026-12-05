@@ -49,6 +49,9 @@ open class DockDragListener(
         @VisibleForTesting
         const val APP_ITEM_DRAG_TAG = "com.android.car.launcher.APP_ITEM_DRAG_TAG"
 
+        @Volatile
+        var activeSessionToken: String? = null
+
         @VisibleForTesting
         const val PVH_POSITION_X = "PVH_POSITION_X"
 
@@ -75,8 +78,15 @@ open class DockDragListener(
 
     override fun onDrag(view: View, dragEvent: DragEvent): Boolean {
         when (dragEvent.action) {
-            DragEvent.ACTION_DRAG_STARTED ->
-                return APP_ITEM_DRAG_TAG.contentEquals(dragEvent.clipDescription?.label)
+            DragEvent.ACTION_DRAG_STARTED -> {
+                val label = dragEvent.clipDescription?.label
+                return label?.startsWith(APP_ITEM_DRAG_TAG) == true
+            }
+
+            DragEvent.ACTION_DRAG_ENDED -> {
+                activeSessionToken = null
+                return true
+            }
 
             DragEvent.ACTION_DRAG_ENTERED -> {
                 callback.exciteView()
@@ -89,6 +99,14 @@ open class DockDragListener(
             }
 
             DragEvent.ACTION_DROP -> {
+                val token = activeSessionToken
+                val expectedLabel = "$APP_ITEM_DRAG_TAG:$token"
+                if (token == null || dragEvent.clipDescription?.label != expectedLabel) {
+                    if (DEBUG) Log.d(TAG, "Invalid drag token or label")
+                    callback.resetView()
+                    return false
+                }
+
                 val item: ClipData.Item
                 try {
                     item = dragEvent.clipData.getItemAt(0)

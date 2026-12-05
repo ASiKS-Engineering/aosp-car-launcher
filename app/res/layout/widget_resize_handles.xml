@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright (C) 2026 The Android Open Source Project
+
+    Licensed under the Apache License, Version 2.0 (the "License");
+    you may not use this file except in compliance with the License.
+    You may obtain a copy of the License at
+
+         http://www.apache.org/licenses/LICENSE-2.0
+
+    Unless required by applicable law or agreed to in writing, software
+    distributed under the License is distributed on an "AS IS" BASIS,
+    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+    See the License for the specific language governing permissions and
+    limitations under the License.
+-->
+<merge xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Top Handle -->
+    <FrameLayout
+        android:id="@+id/resize_handle_top"
+        android:visibility="gone"
+        android:layout_width="@dimen/widget_resize_handle_length"
+        android:layout_height="@dimen/widget_resize_handle_thickness"
+        android:layout_gravity="top|center_horizontal"
+        android:layout_marginTop="@dimen/widget_resize_handle_margin"
+        android:clickable="true"
+        android:focusable="true"
+        android:contentDescription="@string/resize_handle_top_description">
+        <ImageView
+            android:layout_width="@dimen/widget_resize_handle_icon_size"
+            android:layout_height="@dimen/widget_resize_handle_icon_size"
+            android:layout_gravity="center"
+            android:src="@drawable/widget_resize_ellipse"
+            android:importantForAccessibility="no" />
+    </FrameLayout>
+
+    <!-- Bottom Handle -->
+    <FrameLayout
+        android:id="@+id/resize_handle_bottom"
+        android:visibility="gone"
+        android:layout_width="@dimen/widget_resize_handle_length"
+        android:layout_height="@dimen/widget_resize_handle_thickness"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_marginBottom="@dimen/widget_resize_handle_margin"
+        android:clickable="true"
+        android:focusable="true"
+        android:contentDescription="@string/resize_handle_bottom_description">
+        <ImageView
+            android:layout_width="@dimen/widget_resize_handle_icon_size"
+            android:layout_height="@dimen/widget_resize_handle_icon_size"
+            android:layout_gravity="center"
+            android:src="@drawable/widget_resize_ellipse"
+            android:importantForAccessibility="no" />
+    </FrameLayout>
+
+    <!-- Left Handle -->
+    <FrameLayout
+        android:id="@+id/resize_handle_left"
+        android:visibility="gone"
+        android:layout_width="@dimen/widget_resize_handle_thickness"
+        android:layout_height="@dimen/widget_resize_handle_length"
+        android:layout_gravity="start|center_vertical"
+        android:layout_marginStart="@dimen/widget_resize_handle_margin"
+        android:clickable="true"
+        android:focusable="true"
+        android:contentDescription="@string/resize_handle_left_description">
+        <ImageView
+            android:layout_width="@dimen/widget_resize_handle_icon_size"
+            android:layout_height="@dimen/widget_resize_handle_icon_size"
+            android:layout_gravity="center"
+            android:src="@drawable/widget_resize_ellipse"
+            android:importantForAccessibility="no" />
+    </FrameLayout>
+
+    <!-- Right Handle -->
+    <FrameLayout
+        android:id="@+id/resize_handle_right"
+        android:visibility="gone"
+        android:layout_width="@dimen/widget_resize_handle_thickness"
+        android:layout_height="@dimen/widget_resize_handle_length"
+        android:layout_gravity="end|center_vertical"
+        android:layout_marginEnd="@dimen/widget_resize_handle_margin"
+        android:clickable="true"
+        android:focusable="true"
+        android:contentDescription="@string/resize_handle_right_description">
+        <ImageView
+            android:layout_width="@dimen/widget_resize_handle_icon_size"
+            android:layout_height="@dimen/widget_resize_handle_icon_size"
+            android:layout_gravity="center"
+            android:src="@drawable/widget_resize_ellipse"
+            android:importantForAccessibility="no" />
+    </FrameLayout>
+</merge>

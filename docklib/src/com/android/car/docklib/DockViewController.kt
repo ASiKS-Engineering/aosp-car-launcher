@@ -35,13 +35,13 @@ import android.os.RemoteException
 import android.os.UserHandle
 import android.util.Log
 import androidx.core.content.getSystemService
-import com.android.car.carlauncher.Flags
 import com.android.car.docklib.data.DockProtoDataController
 import com.android.car.docklib.events.DockEventsReceiver
 import com.android.car.docklib.events.DockPackageChangeReceiver
 import com.android.car.docklib.media.MediaUtils
 import com.android.car.docklib.task.DockTaskStackChangeListener
 import com.android.car.docklib.view.DockAdapter
+import com.android.car.docklib.view.DockDragListener
 import com.android.car.docklib.view.DockView
 import com.android.car.dockutil.events.DockCompatUtils.isDockSupportedOnDisplay
 import com.android.launcher3.icons.IconFactory
@@ -68,7 +68,7 @@ open class DockViewController(
         private val DEBUG = Build.isDebuggable()
     }
 
-    private val numItems = dockView.context.resources.getInteger(R.integer.config_numDockApps)
+    private val numItems = dockView.numApps
     private val car: Car
     private val dockViewWeakReference: WeakReference<DockView>
     private val dockViewModel: DockViewModel
@@ -156,9 +156,12 @@ open class DockViewController(
 
         mediaSessionManager =
             userContext.getSystemService(MediaSessionManager::class.java) as MediaSessionManager
-        if (Flags.mediaSessionCard() && userContext.resources.getBoolean(
+        if (
+            userContext.resources.getBoolean(
                 com.android.car.carlaunchercommon.R.bool
-                .config_enableMediaSessionAppsWhileDriving)) {
+                    .config_enableMediaSessionAppsWhileDriving,
+            )
+        ) {
             handleMediaSessionChange(mediaSessionManager.getActiveSessionsForUser(
                 /* notificationListener= */
                 null,
@@ -212,7 +215,11 @@ open class DockViewController(
     override fun appLaunched(componentName: ComponentName) =
             dockViewModel.addDynamicItem(componentName)
 
+    @Suppress("DEPRECATION")
     override fun launchApp(componentName: ComponentName, isMediaApp: Boolean) {
+        // Dismiss open system dialogs before launching the application.
+        userContext.sendBroadcast(Intent(Intent.ACTION_CLOSE_SYSTEM_DIALOGS))
+
         val intent = if (isMediaApp) {
             MediaUtils.createLaunchIntent(componentName)
         } else {
@@ -258,9 +265,10 @@ open class DockViewController(
         try {
             // todo(b/312718542): hidden api(NotificationManager.getService()) usage
             return NotificationManager.getService()
-                .getActiveNotificationsWithAttribution(
+                .getActiveNotificationsWithAttributionForUser(
                     userContext.packageName,
-                    null
+                    null,
+                    userContext.userId
                 ).toList().filter {
                     it.notification.extras != null && it.notification.isMediaNotification
                 }.map { it.packageName }
@@ -271,5 +279,9 @@ open class DockViewController(
             )
             return listOf()
         }
+    }
+
+    override fun setDragSessionToken(token: String?) {
+        DockDragListener.activeSessionToken = token
     }
 }

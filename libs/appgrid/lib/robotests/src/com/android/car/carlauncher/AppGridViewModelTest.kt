@@ -17,12 +17,16 @@
 package com.android.car.carlauncher
 
 import android.app.Application
+import android.platform.test.flag.junit.SetFlagsRule
 import androidx.test.core.app.ApplicationProvider
+import com.android.car.carlauncher.AppGridFragment.Mode
+import com.android.car.carlauncher.datasources.Category
 import com.android.car.carlauncher.datasources.restricted.TosState
 import com.google.common.truth.Truth.assertThat
 import kotlinx.coroutines.flow.lastOrNull
 import kotlinx.coroutines.test.runTest
 import org.junit.After
+import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -32,6 +36,9 @@ import shadows.ShadowResources
 @RunWith(RobolectricTestRunner::class)
 @Config(shadows = [ShadowResources::class])
 class AppGridViewModelTest {
+    @get:Rule
+    val setFlagsRule = SetFlagsRule()
+
     private val appGridRepository = FakeAppGridRepository()
     private val application = ApplicationProvider.getApplicationContext<Application>()
     private val viewModel = AppGridViewModel(appGridRepository, application)
@@ -68,5 +75,33 @@ class AppGridViewModelTest {
         val enableBanner = viewModel.getShouldShowTosBanner().lastOrNull()
 
         assertThat(enableBanner).isTrue()
+    }
+
+    @Test
+    fun updateMode_inPrismMode_mediaOnly_selectsMediaCategory() = runTest {
+        setFlagsRule.enableFlags(Flags.FLAG_ENABLE_PRISM_APPGRID_FEATURES)
+
+        viewModel.updateMode(Mode.MEDIA_ONLY)
+
+        assertThat(viewModel.selectedCategory.value).isEqualTo(Category.Media)
+    }
+
+    @Test
+    fun updateMode_inPrismMode_mediaPopup_selectsMediaCategory() = runTest {
+        setFlagsRule.enableFlags(Flags.FLAG_ENABLE_PRISM_APPGRID_FEATURES)
+
+        viewModel.updateMode(Mode.MEDIA_POPUP)
+
+        assertThat(viewModel.selectedCategory.value).isEqualTo(Category.Media)
+    }
+
+    @Test
+    fun updateMode_inPrismMode_allApps_selectsAllCategory() = runTest {
+        setFlagsRule.enableFlags(Flags.FLAG_ENABLE_PRISM_APPGRID_FEATURES)
+
+        viewModel.updateMode(Mode.MEDIA_ONLY)
+        viewModel.updateMode(Mode.ALL_APPS)
+
+        assertThat(viewModel.selectedCategory.value).isEqualTo(Category.All)
     }
 }

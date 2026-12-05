@@ -27,4 +27,12 @@
     <string name="banner_title_text" msgid="8827498256184464356">"Du måste godkänna användarvillkoren för appar för att kunna använda dem"</string>
     <string name="banner_review_button_text" msgid="369410598918950148">"Granska"</string>
     <string name="banner_dismiss_button_text" msgid="5389352614429069562">"Inte nu"</string>
+    <string name="search_hint" msgid="4751920446006586826">"Sök"</string>
+    <string name="category_all" msgid="1135822086581481554">"Alla"</string>
+    <string name="category_media" msgid="3469976756290834952">"Media och ljud"</string>
+    <string name="category_navigation" msgid="2355628569815818384">"Navigering"</string>
+    <string name="category_communication" msgid="4728997594188486016">"Kommunikation"</string>
+    <string name="category_games" msgid="4469408921693105027">"Spel"</string>
+    <string name="category_marketplace" msgid="6132889900158811768">"Appbutik"</string>
+    <string name="store_button_text" msgid="7479174262874069539">"Fler appar"</string>
 </resources>

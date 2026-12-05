@@ -33,10 +33,12 @@ import com.android.car.docklib.DockInterface
 import com.android.car.docklib.R
 import com.android.car.docklib.data.DockAppItem
 import com.google.android.material.imageview.ShapeableImageView
+import com.google.android.material.shape.CornerSize
 import java.util.concurrent.Callable
 import java.util.concurrent.Executors
 import java.util.concurrent.Future
 import java.util.concurrent.TimeUnit
+import kotlin.math.min
 
 /**
  * ViewHolder of {@link DockAppItem}
@@ -79,6 +81,15 @@ class DockItemViewHolder(
     private var iconColorFuture: Future<Int>? = null
 
     init {
+        val originalCornerSize = appIcon.shapeAppearanceModel.topLeftCornerSize
+        appIcon.shapeAppearanceModel = appIcon.shapeAppearanceModel.toBuilder()
+            .setAllCornerSizes(CornerSize { bounds ->
+                val original = originalCornerSize.getCornerSize(bounds)
+                val maxRadius = min(bounds.width(), bounds.height()) / 2f
+                min(original, maxRadius)
+            })
+            .build()
+
         val typedValue = TypedValue()
         itemView.resources.getValue(
                 R.dimen.icon_colorFilter_alpha_excited,

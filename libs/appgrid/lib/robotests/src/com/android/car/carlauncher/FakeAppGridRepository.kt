@@ -16,6 +16,7 @@
 
 package com.android.car.carlauncher
 
+import com.android.car.carlauncher.datasources.Category
 import com.android.car.carlauncher.datasources.restricted.TosState
 import com.android.car.carlauncher.repositories.AppGridRepository
 import kotlinx.coroutines.flow.Flow
@@ -31,6 +32,13 @@ class FakeAppGridRepository : AppGridRepository {
     var tosState = TosState(true, emptyList())
 
     override fun getAllAppsList(): Flow<List<AppItem>> = flowOf(allAppsList)
+
+    override fun getCategories(): Flow<List<Category>> = flowOf(emptyList())
+
+    override fun getAppList(
+        selectedCategoryFlow: Flow<Category>,
+        searchQueryFlow: Flow<String>
+    ): Flow<List<AppItem>> = flowOf(allAppsList)
 
     override fun requiresDistractionOptimization() = flowOf(distractionOptimization)
 

@@ -19,6 +19,8 @@
     xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="app_title" msgid="1056886619192068947">"Peluncur untuk Mobil"</string>
     <string name="default_media_song_title" msgid="7837564242036091946"></string>
+    <string name="flexible_control_bar_default_song_title" msgid="8418213456162382595">"Siap diputar"</string>
+    <string name="flexible_control_bar_default_song_subtitle" msgid="4224524831042946699">"Mulai putar musik atau podcast"</string>
     <string name="tap_for_more_info_text" msgid="4240146824238692769">"Ketuk kartu untuk info selengkapnya"</string>
     <string name="tap_to_launch_text" msgid="7150379866796152196">"Ketuk kartu untuk meluncurkan"</string>
     <string name="ongoing_call_duration_text_separator" msgid="2140398350095052096">" • "</string>
@@ -39,4 +41,35 @@
     <string name="media_card_history_header_title" msgid="8337396297165848931">"Sumber Media"</string>
     <string name="map_tos_review_button_text" msgid="5609545803755287215">"Maps dinonaktifkan. Persyaratan layanan belum disetujui"</string>
     <string name="map_tos_review_button_distraction_optimized_text" msgid="2126379934796527013">"Maps dinonaktifkan. Tinjau setelah kendaraan terparkir."</string>
+    <string name="widget_picker_title" msgid="449760790234863837">"Widget"</string>
+    <string name="create_widget" msgid="521424301255186323">"Buat"</string>
+    <string name="widget_preview_description" msgid="1245141919493692088">"Pratinjau Widget"</string>
+    <string name="widget_picker_filter_icon_description" msgid="916424504187237034">"Ikon Filter"</string>
+    <string name="control_bar_debug_title" msgid="1983342149631149548">"Playground Panel Kontrol Responsif"</string>
+    <string name="control_bar_debug_dialer_mode" msgid="2592078052162531629">"Mode Telepon"</string>
+    <string name="control_bar_debug_width_format" msgid="3677494656412751007">"Lebar: %1$ddp"</string>
+    <string name="control_bar_debug_height_format" msgid="9127482513434615159">"Tinggi: %1$ddp"</string>
+    <string name="control_bar_placeholder_title" msgid="3771517691829747052">"Panel Kontrol"</string>
+    <string name="control_bar_placeholder_initializing" msgid="3930228378213473142">"Melakukan inisialisasi ukuran..."</string>
+    <string name="tap_to_bind_widget" msgid="6339432516381674376">"Ketuk untuk memberikan izin"</string>
+    <string name="tap_to_configure_widget" msgid="7732960293631557803">"Ketuk untuk mengonfigurasi widget"</string>
+    <string name="widget_placeholder_title" msgid="7030843795824473042">"Penyiapan Widget Diperlukan"</string>
+    <string name="widget_placeholder_icon_desc" msgid="5320842276456659">"Ikon penyiapan widget diperlukan"</string>
+    <string name="add_widget_text" msgid="6861805428911461060">"Tambahkan Widget"</string>
+    <string name="remove_widget" msgid="7886903849106228471">"Hapus Widget"</string>
+    <string name="dismiss_overlay" msgid="2473522464175509842">"Tutup overlay"</string>
+    <string name="widget_pinning_dialog_title" msgid="7256971582375604707">"Sematkan widget ke Layar Utama?"</string>
+    <string name="widget_pinning_dialog_text" msgid="7372355677721662170">"Ingin menambahkan %1$s (dari %2$s) ke layar utama?"</string>
+    <string name="widget_pinning_dialog_add" msgid="750634224951152936">"Tambahkan"</string>
+    <string name="widget_pinning_dialog_cancel" msgid="7415777682495171860">"Batal"</string>
+    <string name="control_bar_dialer_hang_up_description" msgid="2862076586341802125">"Akhiri Panggilan"</string>
+    <string name="control_bar_dialer_mute_description" msgid="4812690125599987437">"Bisukan"</string>
+    <string name="control_bar_dialer_dialpad_description" msgid="6554188486999918028">"Keypad"</string>
+    <string name="resize_handle_top_description" msgid="878715141608159610">"Ubah ukuran widget sisi atas"</string>
+    <string name="resize_handle_bottom_description" msgid="1655017142848000808">"Ubah ukuran widget sisi bawah"</string>
+    <string name="resize_handle_left_description" msgid="5467548843959068861">"Ubah ukuran widget sisi kiri"</string>
+    <string name="resize_handle_right_description" msgid="7063193051094484674">"Ubah ukuran widget sisi kanan"</string>
+    <string name="widget_category_vehicle" msgid="6258861640891711340">"Kendaraan"</string>
+    <string name="widget_tire_pressure_unit" msgid="6566405343063238917">"PSI"</string>
+    <string name="widget_tire_pressure_error" msgid="7322595776960918692">"Tidak dapat terhubung ke Mobil"</string>
 </resources>

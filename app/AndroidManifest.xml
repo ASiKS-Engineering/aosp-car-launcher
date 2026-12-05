@@ -75,12 +75,40 @@
     <uses-permission android:name="android.car.permission.CONTROL_CAR_CLIMATE"/>
     <!-- Permission to read navigation state -->
     <uses-permission android:name="android.car.permission.CAR_MONITOR_CLUSTER_NAVIGATION_STATE"/>
+    <!-- Permission to read vehicle energy information -->
+    <uses-permission android:name="android.car.permission.CAR_ENERGY"/>
+    <!-- Permission to read vehicle speed -->
+    <uses-permission android:name="android.car.permission.CAR_SPEED"/>
+    <!-- Permission to read powertrain information -->
+    <uses-permission android:name="android.car.permission.CAR_POWERTRAIN"/>
+    <!-- Permission to control vehicle doors -->
+    <uses-permission android:name="android.car.permission.CONTROL_CAR_DOORS"/>
+    <!-- Permission to read ADAS settings -->
+    <uses-permission android:name="android.car.permission.READ_ADAS_SETTINGS"/>
+    <!-- Permission to read vehicle basic information (e.g. driver seat location) -->
+    <uses-permission android:name="android.car.permission.CAR_INFO"/>
+
+    <!-- Permissions needed for RemoteCompose CarPropertySupport -->
+    <uses-permission android:name="android.car.permission.CAR_EXTERIOR_LIGHTS"/>
+    <uses-permission android:name="android.car.permission.CAR_MILEAGE"/>
+    <uses-permission android:name="android.car.permission.CAR_TIRES"/>
+    <uses-permission android:name="android.car.permission.CONTROL_CAR_SEATS"/>
+    <uses-permission android:name="android.car.permission.CONTROL_CAR_WINDOWS"/>
+    <uses-permission android:name="android.car.permission.READ_CAR_DISPLAY_UNITS"/>
+    <uses-permission android:name="android.car.permission.READ_CAR_STEERING"/>
+    <uses-permission android:name="android.car.permission.READ_WINDSHIELD_WIPERS"/>
     <!-- Permission to read notifications -->
     <uses-permission android:name="android.permission.ACCESS_NOTIFICATIONS"/>
     <!-- Permission to bind to an AppWidget service. -->
     <uses-permission android:name="android.permission.BIND_APPWIDGET"/>
     <!-- Permission to allow background activity starts for TaskView embedding -->
     <uses-permission android:name="android.permission.START_ACTIVITIES_FROM_BACKGROUND"/>
+    <uses-permission android:name="android.permission.ACCESS_BROADCAST_RADIO"/>
+
+    <!-- Permission to send manual pin widget requests to CarLauncher. -->
+    <permission
+        android:name="com.android.car.carlauncher.permission.REQUEST_PIN_WIDGET"
+        android:protectionLevel="signature" />
 
     <!-- To connect to media browser services in other apps, media browser clients
     that target Android 11 need to add the following in their manifest -->
@@ -136,6 +164,7 @@
         <activity
             android:name=".WidgetHostActivity"
             android:theme="@style/Theme.ControlBar"
+            android:configChanges="uiMode|mcc|mnc"
             android:launchMode="singleInstance"
             android:clearTaskOnLaunch="true"
             android:stateNotNeeded="true"
@@ -147,6 +176,38 @@
             <intent-filter>
                 <category android:name="android.intent.category.DEFAULT"/>
             </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".widgets.picker.WidgetPickerActivity"
+            android:theme="@style/ControlBarActivityTheme"
+            android:launchMode="singleInstance"
+            android:clearTaskOnLaunch="true"
+            android:stateNotNeeded="true"
+            android:resumeWhilePausing="true"
+            android:exported="true"
+            android:excludeFromRecents="true" />
+
+        <activity
+            android:name=".widgets.host.WidgetTrampolineActivity"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:taskAffinity="">
+            <meta-data
+                android:name="com.android.car.carlauncher.widgets"
+                android:value="true" />
+        </activity>
+
+        <activity
+            android:name=".homescreen.flexiblecontrolbar.ControlBarDebugActivity"
+            android:label="Control Bar Debug"
+            android:icon="@drawable/ic_launcher_home"
+            android:theme="@style/Theme.ControlBar"
+            android:enabled="false"
+            android:exported="true"
+            android:excludeFromRecents="false">
+            <meta-data android:name="distractionOptimized" android:value="true"/>
         </activity>
 
         <service
@@ -168,7 +229,7 @@
             android:resumeWhilePausing="true">
             <meta-data android:name="distractionOptimized" android:value="true"/>
             <intent-filter>
-                <action android:name="com.android.car.carlauncher.recents.OPEN_RECENT_TASK_ACTION"/>
+                <action android:name="com.android.car.carlauncher.recents.CLOSE_RECENT_TASK_ACTION"/>
                 <category android:name="android.intent.category.DEFAULT"/>
             </intent-filter>
         </activity>
@@ -208,7 +269,7 @@
 
         <!-- The service needs to be directBootAware so that it can reflect the correct call state
           when the system boots up. -->
-        <service android:name=".homescreen.audio.telecom.InCallServiceImpl"
+        <service android:name=".telecom.InCallServiceImpl"
                  android:directBootAware="true"
                  android:permission="android.permission.BIND_INCALL_SERVICE"
                  android:exported="true">
@@ -224,17 +285,18 @@
             </intent-filter>
         </service>
 
-        <receiver android:name=".DateAppWidgetProvider"
+        <!-- System Tire Pressure Monitoring Widget -->
+        <receiver
+            android:name=".widgets.system.tirepressure.TirePressureWidgetProvider"
+            android:featureFlag="com.android.car.carlauncher.system_widgets"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-                <action android:name="android.intent.action.DATE_CHANGED" />
-                <action android:name="android.intent.action.TIME_SET"/>
-                <action android:name="android.intent.action.TIMEZONE_CHANGED"/>
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/date_appwidget_info" />
+                android:resource="@xml/tire_pressure_widget_info" />
         </receiver>
+
     </application>
 </manifest>

@@ -36,6 +36,7 @@
         android:layout_width="0dp"
         android:maxLines="2"
         android:textAppearance="?android:attr/textAppearanceLarge"
+        android:textColor="?oemColorOnSurface"
         android:layout_marginStart="@dimen/card_content_image_margin"
         app:layout_goneMarginStart="0dp"
         app:layout_constraintStart_toEndOf="@+id/optional_image"
@@ -49,6 +50,7 @@
         android:layout_height="wrap_content"
         android:layout_width="wrap_content"
         android:textAppearance="?android:attr/textAppearanceSmall"
+        android:textColor="?oemColorOnSurfaceVariant"
         app:layout_constraintStart_toStartOf="@+id/primary_text"
         app:layout_constraintTop_toTopOf="@+id/secondary_text"
         app:layout_constraintBottom_toBottomOf="@+id/secondary_text"/>
@@ -60,6 +62,7 @@
         android:layout_width="wrap_content"
         android:text="@string/ongoing_call_duration_text_separator"
         android:textAppearance="?android:attr/textAppearanceSmall"
+        android:textColor="?oemColorOnSurfaceVariant"
         app:layout_constraintStart_toEndOf="@+id/optional_timer"
         app:layout_constraintTop_toTopOf="@+id/secondary_text"
         app:layout_constraintBottom_toBottomOf="@+id/secondary_text"/>
@@ -70,6 +73,7 @@
         android:layout_width="0dp"
         android:singleLine="true"
         android:textAppearance="?android:attr/textAppearanceSmall"
+        android:textColor="?oemColorOnSurfaceVariant"
         android:layout_marginTop="@dimen/secondary_text_margin_top"
         app:layout_constraintStart_toEndOf="@+id/optional_timer_separator"
         app:layout_constraintEnd_toEndOf="@+id/primary_text"

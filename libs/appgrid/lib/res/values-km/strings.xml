@@ -27,4 +27,12 @@
     <string name="banner_title_text" msgid="8827498256184464356">"ដើម្បីប្រើកម្មវិធី​ដែលបានបិទដោយ​លក្ខខណ្ឌប្រើប្រាស់​សម្រាប់អ្នកប្រើប្រាស់ សូមយល់ព្រមតាម​លក្ខខណ្ឌប្រើប្រាស់​សម្រាប់អ្នកប្រើប្រាស់"</string>
     <string name="banner_review_button_text" msgid="369410598918950148">"ពិនិត្យមើល"</string>
     <string name="banner_dismiss_button_text" msgid="5389352614429069562">"កុំទាន់"</string>
+    <string name="search_hint" msgid="4751920446006586826">"ស្វែងរក"</string>
+    <string name="category_all" msgid="1135822086581481554">"ទាំងអស់"</string>
+    <string name="category_media" msgid="3469976756290834952">"មេឌៀ និង​សំឡេង"</string>
+    <string name="category_navigation" msgid="2355628569815818384">"ការរុករក"</string>
+    <string name="category_communication" msgid="4728997594188486016">"ការធ្វើទំនាក់ទំនង"</string>
+    <string name="category_games" msgid="4469408921693105027">"ហ្គេម"</string>
+    <string name="category_marketplace" msgid="6132889900158811768">"ហាង​កម្មវិធី"</string>
+    <string name="store_button_text" msgid="7479174262874069539">"កម្ម​វិធីច្រើន​ទៀត"</string>
 </resources>

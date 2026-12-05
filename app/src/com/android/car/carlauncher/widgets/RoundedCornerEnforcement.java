@@ -28,7 +28,7 @@ import androidx.annotation.IdRes;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-import com.android.oem.tokens.R;
+import com.android.car.carlauncher.R;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -95,7 +95,7 @@ public class RoundedCornerEnforcement {
      * in the given context.
      */
     public static float computeEnforcedRadius(@NonNull Context context) {
-        int[] cornerAttr = new int[] { R.attr.shapeCornerLarge };
+        int[] cornerAttr = new int[] { R.attr.oemShapeCornerMedium };
         int indexOfAttr = 0;
         TypedValue typedValue = new TypedValue();
         TypedArray a = context.obtainStyledAttributes(typedValue.data, cornerAttr);

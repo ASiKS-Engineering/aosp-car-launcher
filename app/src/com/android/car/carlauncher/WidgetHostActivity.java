@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2025 The Android Open Source Project
+ * Copyright (C) 2026 The Android Open Source Project
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -16,530 +16,310 @@
 
 package com.android.car.carlauncher;
 
-import android.app.ActivityOptions;
 import android.appwidget.AppWidgetManager;
-import android.appwidget.AppWidgetProviderInfo;
 import android.content.BroadcastReceiver;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
 import android.content.res.Configuration;
-import android.graphics.drawable.Drawable;
 import android.os.Bundle;
-import android.os.Handler;
-import android.os.Looper;
-import android.os.UserManager;
 import android.util.Log;
-import android.view.Gravity;
 import android.view.View;
-import android.view.ViewGroup;
 import android.view.ViewTreeObserver;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
 
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.annotation.VisibleForTesting;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.collection.ArraySet;
-import androidx.fragment.app.FragmentTransaction;
 import androidx.lifecycle.ViewModelProvider;
+import androidx.recyclerview.widget.ItemTouchHelper;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.LinearSmoothScroller;
+import androidx.recyclerview.widget.OrientationHelper;
+import androidx.recyclerview.widget.RecyclerView;
 
-import com.android.car.carlauncher.homescreen.HomeCardModule;
-import com.android.car.carlauncher.homescreen.audio.IntentHandler;
-import com.android.car.carlauncher.homescreen.audio.MediaLaunchHandler;
-import com.android.car.carlauncher.homescreen.audio.dialer.InCallIntentRouter;
-import com.android.car.carlauncher.homescreen.audio.media.MediaLaunchRouter;
+import com.android.car.carlauncher.homescreen.HomeCardManager;
+import com.android.car.carlauncher.homescreen.flexiblecontrolbar.ControlBarDebugUtils;
 import com.android.car.carlauncher.widgets.CarAppWidgetHost;
-import com.android.car.carlauncher.widgets.CarAppWidgetHostView;
+import com.android.car.carlauncher.widgets.RequestPinFlowHandler;
+import com.android.car.carlauncher.widgets.WidgetConfiguration;
+import com.android.car.carlauncher.widgets.WidgetRepository;
+import com.android.car.carlauncher.widgets.host.WidgetDragTouchListener;
+import com.android.car.carlauncher.widgets.host.WidgetFlowController;
+import com.android.car.carlauncher.widgets.host.WidgetHostAdapter;
+import com.android.car.carlauncher.widgets.host.WidgetHostViewModel;
+import com.android.car.carlauncher.widgets.host.WidgetItem;
+import com.android.car.carlauncher.widgets.host.WidgetResizeItemTouchListener;
+import com.android.car.carlauncher.widgets.host.WidgetSnapHelper;
+import com.android.car.carlauncher.widgets.host.WidgetTouchHelperCallback;
+import com.android.car.carlauncher.widgets.host.WidgetTrampolineActivity;
+import com.android.car.oem.tokens.Token;
 
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
-import java.util.Set;
 
 /**
- * Launcher activity that shows the control bar fragment & a list of app widgets
+ * Launcher activity that shows the control bar fragment & a list of app widgets.
  */
 public class WidgetHostActivity extends AppCompatActivity {
-
     private static final String TAG = "WidgetHostActivity";
     private static final boolean DEBUG = Log.isLoggable(TAG, Log.DEBUG);
-    private static final int REQUEST_BIND = 100;
-    private static final int REQUEST_CONFIGURE = REQUEST_BIND + 1;
-    private static final int RESULT_SUCCESS = RESULT_OK;
-    private static final int RESULT_ERROR = RESULT_CANCELED;
-    private static final int RESULT_NEEDS_BIND = RESULT_CANCELED + 1;
-    private static final int RESULT_NEEDS_CONFIGURE = RESULT_NEEDS_BIND + 1;
-    private static final long NAVIGATION_WAIT_TIMEOUT_MS = 30_000;
 
-    private final IntentHandler mIntentHandler = intent -> {
-        if (intent != null) {
-            ActivityOptions options = ActivityOptions.makeBasic();
-            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-            startActivity(intent, options.toBundle());
-        }
-    };
-    // Used instead of IntentHandler because media apps may provide a PendingIntent instead
-    private final MediaLaunchHandler mMediaMediaLaunchHandler = mediaSource -> {
-        if (DEBUG) {
-            Log.d(TAG, "Launching media source " + mediaSource);
-        }
-        mediaSource.launchActivity(WidgetHostActivity.this, ActivityOptions.makeBasic());
-    };
-    private final Map<Integer, AppWidgetProviderInfo> mAppWidgetInfoMap = new HashMap<>();
-    private final BroadcastReceiver mOverlayChangeReceiver = new BroadcastReceiver() {
+    private RecyclerView mRecyclerView;
+    private WidgetHostAdapter mAdapter;
+    private CarAppWidgetHost mCarAppWidgetHost;
+    private WidgetFlowController mWidgetFlowController;
+    private WidgetHostViewModel mViewModel;
+    private HomeCardManager mHomeCardManager;
+    private RequestPinFlowHandler mRequestPinFlowHandler;
+    private WidgetSnapHelper mSnapHelper;
+    private int mPrevWidgetCount = -1;
+
+    public static final String ACTION_WIDGET_PICK_RESULT =
+            "com.android.car.carlauncher.ACTION_WIDGET_PICK_RESULT";
+
+    private final BroadcastReceiver mPickerResultReceiver = new BroadcastReceiver() {
         @Override
         public void onReceive(Context context, Intent intent) {
-            if (Intent.ACTION_CONFIGURATION_CHANGED.equals(intent.getAction())) {
-                if (DEBUG) {
-                    Log.d(TAG, "Configuration changed, recreating activity");
-                }
-                recreate();
+            if (ACTION_WIDGET_PICK_RESULT.equals(intent.getAction())) {
+                int resultCode = intent.getIntExtra(WidgetTrampolineActivity.EXTRA_RESULT_CODE,
+                        RESULT_CANCELED);
+                Intent data = intent.getParcelableExtra(Intent.EXTRA_INTENT, Intent.class);
+                handlePickerResult(resultCode, data);
             }
         }
     };
-    private int mWidgetMediaCardSize;
-    private AppWidgetManager mAppWidgetManager;
-    private UserManager mUserManager;
-    private boolean mUserUnlocked;
-    private boolean mIsLayoutComplete;
-    private boolean mWidgetsLoaded;
-
-    private final BroadcastReceiver mUserUnlockedReceiver = new BroadcastReceiver() {
-        @Override
-        public void onReceive(Context context, Intent intent) {
-            if (intent == null || !Intent.ACTION_USER_UNLOCKED.equals(intent.getAction())) {
-                return;
-            }
-            if (DEBUG) {
-                Log.d(TAG, "User unlocked, attempting to load widgets");
-            }
-            mUserUnlocked = true;
-            tryLoadWidgets();
-            unregisterReceiver(mUserUnlockedReceiver);
-        }
-    };
-
-    private void tryLoadWidgets() {
-        if (!mUserUnlocked) {
-            if (DEBUG) {
-                Log.d(TAG, "tryLoadWidgets: user still locked");
-            }
-            return;
-        }
-        if (!mIsLayoutComplete) {
-            if (DEBUG) {
-                Log.d(TAG, "tryLoadWidgets: layout not complete");
-            }
-            return;
-        }
-        if (mWidgetsLoaded) {
-            return;
-        }
-
-        if (DEBUG) {
-            Log.d(TAG, "Conditions met, loading widgets");
-        }
-        mWidgetsLoaded = true;
-        loadAndDisplayWidgets();
-    }
-
-    private CarAppWidgetHost mAppWidgetHost;
-    private LinearLayout mWidgetContainer;
-    private ViewGroup mCardContainer;
-    private Set<HomeCardModule> mHomeCardModules;
-    private boolean mIsLandscape;
-    private Drawable mScrollViewBg;
-    private FrameLayout mScrollView;
-    private int mWidgetDividerSize;
-    private int mWidgetHorizontalMargin;
-    private int mWidgetVerticalMargin;
-    private int mWidgetHeight;
-    private int mWidgetWidth;
-    private final Handler mNavigationHandler = new Handler(Looper.getMainLooper());
-    private View mNavigationLoadingOverlay;
-    private final BroadcastReceiver mPackageReceiver = new BroadcastReceiver() {
-        @Override
-        public void onReceive(Context context, Intent intent) {
-            if (Intent.ACTION_PACKAGE_ADDED.equals(intent.getAction())
-                    && intent.getData() != null
-                    && "com.example.campernavigator".equals(intent.getData().getSchemeSpecificPart())
-                    && mNavigationLoadingOverlay.getVisibility() == View.VISIBLE) {
-                startCamperNavigator();
-            }
-        }
-    };
-
-
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        getTheme().applyStyle(R.style.CarLauncherActivityThemeOverlay, true);
-
-        // TODO: b/476465227 - Use configuration rather than orientation
-        int orientation = getResources().getConfiguration().orientation;
-        mIsLandscape = orientation == Configuration.ORIENTATION_LANDSCAPE;
-
-        setContentView(R.layout.widget_host_activity);
-        mNavigationLoadingOverlay = findViewById(R.id.navigation_loading_overlay);
-        findViewById(R.id.navigation_button).setOnClickListener(view -> openNavigation());
-        findViewById(R.id.home_button).setOnClickListener(view -> openHome());
-        IntentFilter packageFilter = new IntentFilter(Intent.ACTION_PACKAGE_ADDED);
-        packageFilter.addDataScheme("package");
-        registerReceiver(mPackageReceiver, packageFilter);
-
-        initializeCards();
-
-        MediaLaunchRouter.getInstance().registerMediaLaunchHandler(mMediaMediaLaunchHandler);
-        InCallIntentRouter.getInstance().registerInCallIntentHandler(mIntentHandler);
-
-        mUserManager = getSystemService(UserManager.class);
-        mUserUnlocked = mUserManager.isUserUnlocked();
-        if (!mUserUnlocked) {
-            if (DEBUG) {
-                Log.d(TAG, "User locked, waiting for unlock");
-            }
-            registerReceiver(mUserUnlockedReceiver, new IntentFilter(Intent.ACTION_USER_UNLOCKED));
+        if (Flags.flexibleControlBar()) {
+            ControlBarDebugUtils.enableDebugActivityIfDebuggable(this);
         }
 
-        mAppWidgetManager = AppWidgetManager.getInstance(this);
-        mAppWidgetHost = new CarAppWidgetHost(this,
-                getResources().getInteger(R.integer.config_appwidget_host_id));
-        mWidgetContainer = findViewById(R.id.widget_container);
-        mCardContainer = findViewById(R.id.card_container);
-        mScrollView = findViewById(R.id.scroll_view);
+        getTheme().applyStyle(R.style.CarLauncherActivityThemeOverlay, true);
+        setContentView(R.layout.widget_host_activity);
 
-        mWidgetWidth = (int) getResources().getDimension(R.dimen.widget_width);
-        mWidgetHeight = (int) getResources().getDimension(R.dimen.widget_height);
-        mWidgetMediaCardSize = (int) getResources().getDimension(R.dimen.widget_media_card_size);
-        mWidgetDividerSize = (int) getResources().getDimension(R.dimen.widget_divider_size);
-        mWidgetHorizontalMargin = (int) getResources().getDimension(
-                R.dimen.widget_horizontal_margin);
-        mWidgetVerticalMargin = (int) getResources().getDimension(R.dimen.widget_vertical_margin);
+        // Initialize Home Cards Manager
+        mHomeCardManager = createHomeCardManager();
 
-        mScrollViewBg = getResources().getDrawable(R.drawable.scroll_view_background, getTheme());
+        // Initialize UI elements and RecyclerView
+        mRecyclerView = findViewById(R.id.widget_recycler_view);
+        mAdapter = new WidgetHostAdapter(this, mHomeCardManager);
+        mRecyclerView.setAdapter(mAdapter);
 
-        mCardContainer.getViewTreeObserver().addOnGlobalLayoutListener(
-                new ViewTreeObserver.OnGlobalLayoutListener() {
-                    @Override
-                    public void onGlobalLayout() {
-                        mCardContainer.getViewTreeObserver().removeOnGlobalLayoutListener(this);
-                        mIsLayoutComplete = true;
-                        tryLoadWidgets();
-                    }
-                });
+        mSnapHelper = new WidgetSnapHelper(this);
+        mSnapHelper.attachToRecyclerView(mRecyclerView);
+
+        if (Flags.widgets()) {
+            mCarAppWidgetHost = new CarAppWidgetHost(this, getResources().getInteger(
+                    R.integer.config_appwidget_host_id));
+            mWidgetFlowController = createWidgetFlowController();
+            mAdapter.setInteractionListener(mWidgetFlowController);
+
+            float moveThreshold = getResources().getFloat(R.dimen.widget_drag_move_threshold);
+            int minDragScrollVelocity = getResources().getDimensionPixelSize(
+                    R.dimen.config_min_drag_scroll_velocity);
+            int maxDragScrollVelocity = getResources().getDimensionPixelSize(
+                    R.dimen.config_max_drag_scroll_velocity);
+            WidgetTouchHelperCallback callback = new WidgetTouchHelperCallback(
+                    mAdapter, mWidgetFlowController, moveThreshold,
+                    minDragScrollVelocity, maxDragScrollVelocity);
+
+            ItemTouchHelper touchHelper = new ItemTouchHelper(callback);
+            touchHelper.attachToRecyclerView(mRecyclerView);
+
+            // Add resize handle touch listener first to intercept handle touches
+            if (Flags.widgetResizing()) {
+                mRecyclerView.addOnItemTouchListener(new WidgetResizeItemTouchListener());
+            }
+
+            // Add custom long-press detection that respects requestDisallowInterceptTouchEvent
+            mRecyclerView.addOnItemTouchListener(
+                    new WidgetDragTouchListener(mRecyclerView, touchHelper));
+
+            mViewModel = acquireViewModel();
+            mViewModel.getActiveWidgets().observe(this, this::onActiveWidgetsChanged);
+
+            mRecyclerView.getViewTreeObserver().addOnGlobalLayoutListener(
+                    new ViewTreeObserver.OnGlobalLayoutListener() {
+                        @Override
+                        public void onGlobalLayout() {
+                            mRecyclerView.getViewTreeObserver()
+                                    .removeOnGlobalLayoutListener(this);
+                            if (DEBUG) {
+                                Log.d(TAG, "Layout complete, updating ViewModel");
+                            }
+                            mViewModel.setLayoutComplete(true);
+                        }
+                    });
+
+            mRequestPinFlowHandler = createRequestPinFlowHandler();
+            mRequestPinFlowHandler.restoreState(savedInstanceState);
+            registerReceiver(mPickerResultReceiver,
+                    new IntentFilter(ACTION_WIDGET_PICK_RESULT),
+                    Context.RECEIVER_NOT_EXPORTED);
+            mRequestPinFlowHandler.register();
+        } else {
+            mAdapter.setItems(List.of(new WidgetItem.HomeCardItem()));
+        }
     }
 
     @Override
-    protected void onStart() {
-        super.onStart();
-        mAppWidgetHost.startListening();
-        registerReceiver(mOverlayChangeReceiver,
-                new IntentFilter(Intent.ACTION_CONFIGURATION_CHANGED));
+    protected void onSaveInstanceState(@NonNull Bundle outState) {
+        super.onSaveInstanceState(outState);
+        if (mRequestPinFlowHandler != null) {
+            mRequestPinFlowHandler.saveState(outState);
+        }
     }
 
     @Override
-    protected void onStop() {
-        super.onStop();
-        mAppWidgetHost.stopListening();
-        unregisterReceiver(mOverlayChangeReceiver);
+    public void onConfigurationChanged(@NonNull Configuration newConfig) {
+        super.onConfigurationChanged(newConfig);
+        Token.applyOemTokenStyle(this);
+        getTheme().applyStyle(R.style.CarLauncherActivityThemeOverlay, true);
+
+        if (mWidgetFlowController != null) {
+            mWidgetFlowController.onConfigurationChanged();
+        }
+
+        if (mRecyclerView == null) {
+            return;
+        }
+        mRecyclerView.setBackground(getDrawable(R.drawable.widget_host_background));
+
+        int scrollPos = RecyclerView.NO_POSITION;
+        int scrollOffset = 0;
+        if (mRecyclerView.getLayoutManager() instanceof LinearLayoutManager lm) {
+            scrollPos = lm.findFirstVisibleItemPosition();
+            if (scrollPos != RecyclerView.NO_POSITION) {
+                View firstView = lm.findViewByPosition(scrollPos);
+                if (firstView != null) {
+                    boolean isHorizontal = lm.getOrientation() == RecyclerView.HORIZONTAL;
+                    OrientationHelper helper = isHorizontal
+                            ? OrientationHelper.createHorizontalHelper(lm)
+                            : OrientationHelper.createVerticalHelper(lm);
+                    boolean isRtl = isHorizontal
+                            && lm.getLayoutDirection() == View.LAYOUT_DIRECTION_RTL;
+
+                    scrollOffset = isRtl
+                            ? helper.getEndAfterPadding() - helper.getDecoratedEnd(firstView)
+                            : helper.getDecoratedStart(firstView) - helper.getStartAfterPadding();
+                }
+            }
+        }
+
+        // Temporarily disable item animator to avoid visual flicker during adapter reset.
+        if (mRecyclerView.getItemAnimator() != null) {
+            RecyclerView.ItemAnimator originalAnimator = mRecyclerView.getItemAnimator();
+            mRecyclerView.setItemAnimator(null);
+            mRecyclerView.post(() -> {
+                if (mRecyclerView.getItemAnimator() == null) {
+                    mRecyclerView.setItemAnimator(originalAnimator);
+                }
+            });
+        }
+
+        // Clear recycled pool and re-attach adapter to force view re-inflation with updated theme.
+        mRecyclerView.setAdapter(null);
+        mRecyclerView.getRecycledViewPool().clear();
+        mRecyclerView.setAdapter(mAdapter);
+
+        if (mRecyclerView.getLayoutManager() instanceof LinearLayoutManager lm
+                && scrollPos != RecyclerView.NO_POSITION) {
+            lm.scrollToPositionWithOffset(scrollPos, scrollOffset);
+        }
+
+        if (mSnapHelper != null) {
+            mRecyclerView.post(() -> mSnapHelper.snapToTargetView());
+        }
     }
 
     @Override
     protected void onDestroy() {
-        mNavigationHandler.removeCallbacksAndMessages(null);
-        unregisterReceiver(mPackageReceiver);
         super.onDestroy();
-        if (!mWidgetsLoaded && !mUserUnlocked) {
-            try {
-                unregisterReceiver(mUserUnlockedReceiver);
-            } catch (IllegalArgumentException e) {
-                // Receiver was already unregistered or not registered
-            }
+        if (Flags.widgets()) {
+            unregisterReceiver(mPickerResultReceiver);
         }
-        mAppWidgetInfoMap.forEach((id, info) -> mAppWidgetHost.deleteAppWidgetId(id));
-        mAppWidgetInfoMap.clear();
+        if (mRequestPinFlowHandler != null) {
+            mRequestPinFlowHandler.unregister();
+        }
     }
 
-    @Override
-    protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
-        super.onActivityResult(requestCode, resultCode, data);
 
-        if (data == null) {
-            Log.e(TAG, "data is null");
+
+    @VisibleForTesting
+    WidgetFlowController createWidgetFlowController() {
+        return new WidgetFlowController(this, mAdapter, mCarAppWidgetHost);
+    }
+
+    @VisibleForTesting
+    RequestPinFlowHandler createRequestPinFlowHandler() {
+        return new RequestPinFlowHandler(this,
+                AppWidgetManager.getInstance(this), mCarAppWidgetHost);
+    }
+
+    @VisibleForTesting
+    WidgetHostViewModel acquireViewModel() {
+        return new ViewModelProvider(this).get(WidgetHostViewModel.class);
+    }
+
+    @VisibleForTesting
+    HomeCardManager createHomeCardManager() {
+        return new HomeCardManager(this);
+    }
+
+    private void handlePickerResult(int resultCode, @Nullable Intent data) {
+        if (resultCode != RESULT_OK || data == null) {
             return;
         }
+        ComponentName provider = data.getParcelableExtra(
+                AppWidgetManager.EXTRA_APPWIDGET_PROVIDER, ComponentName.class);
+        if (provider == null) {
+            return;
+        }
+        WidgetRepository.getInstance(WidgetHostActivity.this)
+                .addWidget(provider);
+    }
 
-        if (requestCode == REQUEST_BIND && resultCode == RESULT_OK) {
-            int widgetId = data.getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, -1);
-            if (widgetId == -1) {
-                Log.e(TAG, "Unable to find widget id after bind");
-                return;
-            }
+    private void onActiveWidgetsChanged(@Nullable List<WidgetConfiguration> widgets) {
+        if (widgets == null) {
+            return;
+        }
+        int newWidgetCount = widgets.size();
+        boolean itemAdded = mPrevWidgetCount != -1 && newWidgetCount > mPrevWidgetCount;
+        mPrevWidgetCount = newWidgetCount;
 
-            AppWidgetProviderInfo appWidgetInfo = mAppWidgetInfoMap.get(widgetId);
-            if (appWidgetInfo == null) {
-                Log.w(TAG, "REQUEST_BIND no AppWidgetProviderInfo");
-                return;
-            }
-            if (appWidgetInfo.configure == null) {
-                createHostView(widgetId, appWidgetInfo);
-            } else {
-                Bundle options =
-                        ActivityOptions.makeBasic().setPendingIntentBackgroundActivityStartMode(
-                                ActivityOptions.MODE_BACKGROUND_ACTIVITY_START_ALLOW_IF_VISIBLE)
-                                .toBundle();
-                mAppWidgetHost.startAppWidgetConfigureActivityForResult(this, widgetId,
-                        /* intentFlags= */ 0, REQUEST_CONFIGURE, options);
-            }
-        } else if (requestCode == REQUEST_CONFIGURE && resultCode == RESULT_OK) {
-            int widgetId = data.getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, -1);
-            if (widgetId == -1) {
-                Log.e(TAG, "Unable to find widget id after configure");
-                return;
-            }
+        mWidgetFlowController.syncWidgets(widgets);
 
-            AppWidgetProviderInfo appWidgetInfo = mAppWidgetInfoMap.get(widgetId);
-            if (appWidgetInfo == null) {
-                return;
+        if (itemAdded) {
+            // Position of the newly added widget (before Add Button)
+            int position = mAdapter.getItemCount() - 2;
+            if (position >= 0) {
+                smoothScrollToPosition(position);
             }
-
-            createHostView(widgetId, appWidgetInfo);
         }
     }
 
-    private void openNavigation() {
-        showNavigationLoading();
-        if (CarLauncherUtils.isCamperNavigatorAvailable(this)) {
-            startCamperNavigator();
+    void smoothScrollToPosition(int position) {
+        RecyclerView.LayoutManager layoutManager = mRecyclerView.getLayoutManager();
+        if (layoutManager instanceof LinearLayoutManager) {
+            RecyclerView.SmoothScroller smoothScroller =
+                    new LinearSmoothScroller(WidgetHostActivity.this) {
+                        @Override
+                        protected int getHorizontalSnapPreference() {
+                            return SNAP_TO_START;
+                        }
+
+                        @Override
+                        protected int getVerticalSnapPreference() {
+                            return SNAP_TO_START;
+                        }
+                    };
+            smoothScroller.setTargetPosition(position);
+            layoutManager.startSmoothScroll(smoothScroller);
         } else {
-            mNavigationHandler.postDelayed(this::hideNavigationLoading,
-                    NAVIGATION_WAIT_TIMEOUT_MS);
+            mRecyclerView.smoothScrollToPosition(position);
         }
-    }
-
-    private void openHome() {
-        hideNavigationLoading();
-        CarLauncherUtils.requestNavigationUiMode(this, CarLauncherUtils.NAVIGATION_UI_MODE_HOME);
-        Intent homeIntent = new Intent(Intent.ACTION_MAIN)
-                .addCategory(Intent.CATEGORY_HOME)
-                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
-        startActivity(homeIntent);
-    }
-
-    private void startCamperNavigator() {
-        mNavigationHandler.removeCallbacksAndMessages(null);
-        hideNavigationLoading();
-        CarLauncherUtils.requestNavigationUiMode(this, CarLauncherUtils.NAVIGATION_UI_MODE_FULLSCREEN);
-    }
-
-    private void showNavigationLoading() {
-        mNavigationLoadingOverlay.setVisibility(View.VISIBLE);
-    }
-
-    private void hideNavigationLoading() {
-        mNavigationHandler.removeCallbacksAndMessages(null);
-        mNavigationLoadingOverlay.setVisibility(View.GONE);
-    }
-
-    private void initializeCards() {
-        int homeCardRes = mIsLandscape ? R.array.config_homeCardModuleClasses_horizontal
-                : R.array.config_homeCardModuleClasses_vertical;
-        if (mHomeCardModules == null) {
-            mHomeCardModules = new ArraySet<>();
-            for (String providerClassName : getResources().getStringArray(homeCardRes)) {
-                try {
-                    long reflectionStartTime = System.currentTimeMillis();
-                    HomeCardModule cardModule = (HomeCardModule) Class.forName(
-                            providerClassName).getDeclaredConstructor().newInstance();
-                    cardModule.setViewModelProvider(new ViewModelProvider(/* owner= */this));
-                    mHomeCardModules.add(cardModule);
-                    if (DEBUG) {
-                        long reflectionTime = System.currentTimeMillis() - reflectionStartTime;
-                        Log.d(TAG, "Initialization of HomeCardModule class " + providerClassName
-                                + " took " + reflectionTime + " ms");
-                    }
-                } catch (ReflectiveOperationException e) {
-                    Log.w(TAG, "Unable to create HomeCardProvider class " + providerClassName, e);
-                }
-            }
-        }
-        boolean hasBottomCard = mHomeCardModules.stream()
-                .anyMatch(cardModule -> cardModule.getCardResId() == R.id.bottom_card);
-
-        View bottomCard = findViewById(R.id.bottom_card);
-        if (bottomCard != null) {
-            bottomCard.setVisibility(hasBottomCard ? View.VISIBLE : View.GONE);
-        }
-        if (mCardContainer != null) {
-            mCardContainer.setVisibility(hasBottomCard ? View.VISIBLE : View.GONE);
-        }
-        FragmentTransaction transaction = getSupportFragmentManager().beginTransaction();
-        for (HomeCardModule cardModule : mHomeCardModules) {
-            transaction.replace(cardModule.getCardResId(), cardModule.getCardView().getFragment());
-        }
-        transaction.commitNowAllowingStateLoss();
-    }
-
-    private void loadAndDisplayWidgets() {
-        List<AppWidgetProviderInfo> providers = mAppWidgetManager.getInstalledProviders();
-        Map<ComponentName, AppWidgetProviderInfo> providerMap = new HashMap<>();
-        for (AppWidgetProviderInfo provider : providers) {
-            providerMap.put(provider.provider, provider);
-        }
-
-        boolean widgetAdded = false;
-        for (String componentString : getResources().getStringArray(
-                R.array.config_initialAppWidgets)) {
-            ComponentName componentName = ComponentName.unflattenFromString(componentString);
-            AppWidgetProviderInfo info = providerMap.get(componentName);
-            if (info == null) {
-                Log.e(TAG, "Preconfigured AppWidget not found: " + componentName);
-                continue;
-            }
-
-            int appWidgetId = -1;
-            for (Map.Entry<Integer, AppWidgetProviderInfo> entry : mAppWidgetInfoMap.entrySet()) {
-                if (info.equals(entry.getValue())) {
-                    appWidgetId = entry.getKey();
-                    break;
-                }
-            }
-            if (appWidgetId == -1) {
-                appWidgetId = mAppWidgetHost.allocateAppWidgetId();
-            }
-
-            int result = addWidget(appWidgetId, info);
-
-            switch (result) {
-                case RESULT_SUCCESS -> widgetAdded = true;
-                case RESULT_NEEDS_BIND -> {
-                    Intent intent = new Intent(AppWidgetManager.ACTION_APPWIDGET_BIND);
-                    intent.putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, appWidgetId);
-                    intent.putExtra(AppWidgetManager.EXTRA_APPWIDGET_PROVIDER, info.provider);
-                    intent.putExtra(AppWidgetManager.EXTRA_APPWIDGET_PROVIDER_PROFILE,
-                            info.getProfile());
-                    startActivityForResult(intent, REQUEST_BIND);
-                }
-                case RESULT_NEEDS_CONFIGURE -> {
-                    Bundle options =
-                            ActivityOptions.makeBasic().setPendingIntentBackgroundActivityStartMode(
-                                    ActivityOptions.MODE_BACKGROUND_ACTIVITY_START_ALLOW_IF_VISIBLE)
-                                    .toBundle();
-                    mAppWidgetHost.startAppWidgetConfigureActivityForResult(this, appWidgetId,
-                            /* intentFlags= */ 0, REQUEST_CONFIGURE, options);
-                }
-            }
-        }
-
-        adjustVisuals(widgetAdded);
-    }
-
-    private int addWidget(int appWidgetId, AppWidgetProviderInfo info) {
-        mAppWidgetInfoMap.put(appWidgetId, info);
-
-        if (mAppWidgetManager.bindAppWidgetIdIfAllowed(appWidgetId, info.provider)) {
-            if (info.configure != null) {
-                return RESULT_NEEDS_CONFIGURE;
-            }
-
-            if (!createHostView(appWidgetId, info)) {
-                return RESULT_ERROR;
-            }
-
-            if (DEBUG) {
-                Log.d(TAG, "Added widget with ID: " + appWidgetId + " from provider: "
-                        + info.provider);
-            }
-            return RESULT_SUCCESS;
-        } else {
-            if (DEBUG) {
-                Log.d(TAG, "Widget bind not allowed; with ID: " + appWidgetId
-                        + " from provider: " + info.provider);
-            }
-            return RESULT_NEEDS_BIND;
-        }
-    }
-
-    private boolean createHostView(int id, AppWidgetProviderInfo info) {
-        CarAppWidgetHostView hostView = (CarAppWidgetHostView) mAppWidgetHost.createView(this, id,
-                info);
-        if (hostView == null) {
-            if (DEBUG) {
-                Log.e(TAG, "AppWidgetHostView is null; with ID: " + id + " from provider: "
-                        + info.provider);
-            }
-            return false;
-        }
-
-        FrameLayout container = new FrameLayout(this);
-        container.setPadding(mWidgetHorizontalMargin, mWidgetVerticalMargin,
-                mWidgetHorizontalMargin, mWidgetVerticalMargin);
-
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT);
-        lp.gravity = Gravity.CENTER;
-        if (mIsLandscape) {
-            lp.width = mWidgetWidth;
-        } else {
-            lp.height = mWidgetHeight;
-        }
-
-        hostView.bind(info, mWidgetWidth, mWidgetHeight);
-
-        mWidgetContainer.addView(container, lp);
-        container.addView(hostView);
-
-        return true;
-    }
-
-    /**
-     * Adjusts the visual layout of the card container and scroll view based on whether widgets are
-     * present.
-     * <p>
-     * If no widgets are added:
-     * - In landscape: The card container is expanded to match parent width, scroll view background
-     *   is removed, and margins are reset.
-     * - In portrait: The card container height is expanded to match parent height, and margins are
-     *   adjusted.
-     * <p>
-     * If widgets are added:
-     * - In landscape: The card container width is set to a fixed size, scroll view background is
-     *   applied, and margins are set.
-     * - In portrait: The card container height is set to a fixed size.
-     *
-     * @param widgetAdded True if at least one widget has been added, false otherwise.
-     */
-    private void adjustVisuals(boolean widgetAdded) {
-        ViewGroup.MarginLayoutParams cardContainerLp =
-                (ViewGroup.MarginLayoutParams) mCardContainer.getLayoutParams();
-        ViewGroup.MarginLayoutParams scrollViewLp =
-                (ViewGroup.MarginLayoutParams) mScrollView.getLayoutParams();
-        if (!widgetAdded) {
-            if (mIsLandscape) {
-                mCardContainer.getLayoutParams().width = ViewGroup.LayoutParams.MATCH_PARENT;
-                mScrollView.setBackground(null);
-                cardContainerLp.setMargins(0, 0, 0, 0);
-            } else {
-                mCardContainer.getLayoutParams().height = ViewGroup.LayoutParams.MATCH_PARENT;
-                cardContainerLp.setMargins(mWidgetDividerSize, 0, mWidgetDividerSize, 0);
-            }
-            scrollViewLp.setMargins(0, 0, 0, 0);
-        } else {
-            if (mIsLandscape) {
-                mCardContainer.getLayoutParams().width = mWidgetMediaCardSize;
-                mScrollView.setBackground(mScrollViewBg);
-                scrollViewLp.setMargins(mWidgetDividerSize, mWidgetDividerSize, mWidgetDividerSize,
-                        mWidgetDividerSize);
-            } else {
-                mCardContainer.getLayoutParams().height = mWidgetMediaCardSize;
-            }
-            cardContainerLp.setMargins(mWidgetHorizontalMargin, mWidgetVerticalMargin,
-                    mWidgetHorizontalMargin, mWidgetVerticalMargin);
-        }
-        mCardContainer.setLayoutParams(cardContainerLp);
-        mScrollView.setLayoutParams(scrollViewLp);
-        mScrollView.requestLayout();
     }
 }

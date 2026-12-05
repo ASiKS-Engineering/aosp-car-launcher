@@ -82,11 +82,12 @@ internal object RestrictedAppsUtils {
                 (GET_RESOLVED_FILTER or filter).toLong()
             )
         ).filter {
-            getRestrictedPackages(
-                contentResolver,
-                secureKey,
-                separator
-            ).contains(it.activityInfo.packageName)
+            it.activityInfo.enabled &&
+                getRestrictedPackages(
+                    contentResolver,
+                    secureKey,
+                    separator
+                ).contains(it.activityInfo.packageName)
         }
     }
 }

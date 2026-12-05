@@ -60,6 +60,7 @@ import org.junit.Test;
 import org.junit.runner.RunWith;
 
 @RunWith(AndroidJUnit4.class)
+@RequiresFlagsDisabled(Flags.FLAG_FLEXIBLE_CONTROL_BAR)
 public class AudioCardFragmentTest {
 
     private static final CardHeader CARD_HEADER = new CardHeader("Test App Name", null);

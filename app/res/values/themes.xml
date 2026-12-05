@@ -40,8 +40,8 @@
     </style>
 
     <style name="CarLauncherActivityThemeOverlay">
-        <item name="launcherCardCornerRadius">?oemShapeCornerLarge</item>
-        <item name="mediaCardCornerRadius">?oemShapeCornerLarge</item>
+        <item name="launcherCardCornerRadius">?oemShapeCornerMedium</item>
+        <item name="mediaCardCornerRadius">?oemShapeCornerMedium</item>
         <item name="mediaCardItemCornerRadius">?oemShapeCornerMedium</item>
         <item name="mediaCardPillRadius">?oemShapeCornerFull</item>
         <item name="carTextPrimary">?oemColorOnSurface</item>

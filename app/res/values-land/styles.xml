@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright (C) 2026 The Android Open Source Project
+
+    Licensed under the Apache License, Version 2.0 (the "License");
+    you may not use this file except in compliance with the License.
+    You may obtain a copy of the License at
+
+        http://www.apache.org/licenses/LICENSE-2.0
+
+    Unless required by applicable law or agreed to in writing, software
+    distributed under the License is distributed on an "AS IS" BASIS,
+    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+    See the License for the specific language governing permissions and
+    limitations under the License.
+-->
+<resources>
+    <style name="WidgetHostRecyclerView" parent="WidgetHostRecyclerViewBase">
+        <item name="android:orientation">horizontal</item>
+        <item name="android:paddingStart">12dp</item>
+        <item name="android:paddingEnd">12dp</item>
+        <item name="android:paddingTop">24dp</item>
+        <item name="android:paddingBottom">24dp</item>
+    </style>
+
+    <style name="WidgetContainerItem" parent="WidgetContainerItemBase">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">match_parent</item>
+    </style>
+
+    <style name="WidgetListItemBase">
+        <item name="android:layout_marginStart">12dp</item>
+        <item name="android:layout_marginEnd">12dp</item>
+    </style>
+
+    <style name="WidgetListItemAttributes" parent="WidgetListItemBase">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">match_parent</item>
+    </style>
+
+    <style name="MediaCardListItemAttributes" parent="WidgetListItemBase">
+        <item name="android:layout_width">@dimen/widget_media_card_size</item>
+        <item name="android:layout_height">match_parent</item>
+    </style>
+
+    <style name="WidgetAddButtonListItemAttributes" parent="WidgetListItemBase">
+        <item name="android:layout_width">72dp</item>
+        <item name="android:layout_height">match_parent</item>
+    </style>
+
+    <style name="WidgetOverlayLinearLayout">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_gravity">center</item>
+        <item name="android:gravity">center</item>
+        <item name="android:orientation">horizontal</item>
+    </style>
+
+    <style name="WidgetRemoveButton" parent="WidgetOverlayButton">
+        <item name="android:src">@drawable/ic_minus</item>
+        <item name="android:layout_marginStart">8dp</item>
+        <item name="android:layout_marginEnd">8dp</item>
+    </style>
+
+    <style name="WidgetMoveNegativeButton" parent="WidgetOverlayButton">
+        <item name="android:src">@drawable/ic_arrow_left</item>
+        <item name="android:layout_marginEnd">8dp</item>
+    </style>
+
+    <style name="WidgetMovePositiveButton" parent="WidgetOverlayButton">
+        <item name="android:src">@drawable/ic_arrow_right</item>
+        <item name="android:layout_marginStart">8dp</item>
+    </style>
+</resources>

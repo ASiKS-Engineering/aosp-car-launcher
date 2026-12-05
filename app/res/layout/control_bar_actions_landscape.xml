@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Copyright (C) 2026 The Android Open Source Project
+
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+-->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/button_panel_background"
+    android:layout_width="@dimen/control_bar_additional_panel_size"
+    android:layout_height="match_parent"
+    android:background="@drawable/action_panel_background"
+    android:elevation="2dp"
+    android:orientation="vertical"
+    android:gravity="center_horizontal"
+    android:paddingVertical="16dp"
+    android:clickable="true"
+    android:focusable="true">
+
+    <!-- Custom Action Overflow -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <ImageButton
+            android:id="@+id/overflow_button"
+            android:layout_width="@dimen/control_bar_additional_button_size"
+            android:layout_height="@dimen/control_bar_additional_button_size"
+            android:layout_gravity="center"
+            android:src="@drawable/ic_overflow_horizontal"
+            android:background="@drawable/bg_control_bar_icon_button"
+            android:tint="@color/control_bar_media_card_panel_button_foreground"
+            android:scaleType="center"
+            android:contentDescription="@null" />
+
+    </FrameLayout>
+
+    <!-- Queue Button -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <ImageButton
+            android:id="@+id/queue_button"
+            android:layout_width="@dimen/control_bar_additional_button_size"
+            android:layout_height="@dimen/control_bar_additional_button_size"
+            android:layout_gravity="center"
+            android:src="@drawable/ic_queue"
+            android:background="@drawable/bg_control_bar_icon_button"
+            android:tint="@color/control_bar_media_card_panel_button_foreground"
+            android:scaleType="center"
+            android:contentDescription="@null" />
+
+    </FrameLayout>
+
+    <!-- History Button -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <ImageButton
+            android:id="@+id/history_button"
+            android:layout_width="@dimen/control_bar_additional_button_size"
+            android:layout_height="@dimen/control_bar_additional_button_size"
+            android:layout_gravity="center"
+            android:src="@drawable/ic_history"
+            android:background="@drawable/bg_control_bar_icon_button"
+            android:tint="@color/control_bar_media_card_panel_button_foreground"
+            android:scaleType="center"
+            android:contentDescription="@null" />
+
+    </FrameLayout>
+
+</LinearLayout>

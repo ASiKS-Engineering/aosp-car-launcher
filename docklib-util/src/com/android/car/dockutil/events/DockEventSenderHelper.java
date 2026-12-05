@@ -33,11 +33,22 @@ import androidx.annotation.VisibleForTesting;
  */
 public class DockEventSenderHelper {
     public static final String EXTRA_COMPONENT = "EXTRA_COMPONENT";
+    public static final String EXTRA_DRAG_SESSION_TOKEN = "EXTRA_DRAG_SESSION_TOKEN";
 
     private final Context mContext;
 
     public DockEventSenderHelper(Context context) {
         mContext = context;
+    }
+
+    /**
+     * Used to send drag start event to the dock.
+     */
+    public void sendDragStartEvent(@NonNull String sessionToken) {
+        Intent intent = new Intent();
+        intent.setAction(DockEvent.DRAG_START.toString());
+        intent.putExtra(EXTRA_DRAG_SESSION_TOKEN, sessionToken);
+        mContext.sendBroadcast(intent, DockPermission.DOCK_RECEIVER_PERMISSION.toString());
     }
 
     /**

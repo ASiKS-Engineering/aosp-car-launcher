@@ -14,24 +14,7 @@
   See the License for the specific language governing permissions and
   limitations under the License.
   -->
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/scroll_view"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:fillViewport="true">
-
-    <LinearLayout
-        android:id="@+id/widget_container"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:orientation="vertical"
-        android:divider="@drawable/widget_divider"
-        android:showDividers="middle" >
-
-        <include layout="@layout/control_bar_container"
-            android:id="@+id/card_container"
-            android:layout_width="match_parent"
-            android:layout_height="@dimen/widget_media_card_size"/>
-
-    </LinearLayout>
-</ScrollView>
+<androidx.recyclerview.widget.RecyclerView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_recycler_view"
+    style="@style/WidgetHostRecyclerView" />

@@ -21,6 +21,8 @@
     <string name="navigation_starting">Navigation wird gestartet...</string>
 
     <string name="default_media_song_title"></string>
+    <string name="flexible_control_bar_default_song_title">Ready to play</string>
+    <string name="flexible_control_bar_default_song_subtitle">Start playing music or podcasts</string>
 
     <string name="tap_for_more_info_text">Tap card for more info</string>
     <string name="tap_to_launch_text">Tap card to launch</string>
@@ -70,4 +72,57 @@
     <!-- MapTos strings -->
     <string name="map_tos_review_button_text">Maps is disabled. Terms of service not accepted</string>
     <string name="map_tos_review_button_distraction_optimized_text">Maps is disabled. Review after your drive.</string>
+
+    <!-- Widget Picker strings -->
+    <string name="widget_picker_title">Widgets</string>
+    <string name="create_widget">Create</string>
+    <string name="widget_preview_description">Widget Preview</string>
+    <string name="widget_picker_filter_icon_description">Filter Icon</string>
+
+    <!-- Debug Resizer Playground Strings -->
+    <string name="control_bar_debug_title">Responsive Control Bar Playground</string>
+    <string name="control_bar_debug_dialer_mode">Dialer Mode</string>
+    <string name="control_bar_debug_width_format">Width: %1$ddp</string>
+    <string name="control_bar_debug_height_format">Height: %1$ddp</string>
+    <!-- Control Bar Placeholder Strings -->
+    <string name="control_bar_placeholder_title">Control Bar</string>
+    <string name="control_bar_placeholder_initializing">Initializing size...</string>
+
+    <string name="tap_to_bind_widget">Tap to grant permission</string>
+    <string name="tap_to_configure_widget">Tap to configure widget</string>
+
+    <!-- Widget Placeholder Strings -->
+    <string name="widget_placeholder_title">Widget Setup Required</string>
+    <string name="widget_placeholder_icon_desc">Widget setup required icon</string>
+    <string name="add_widget_text">Add Widget</string>
+    <string name="remove_widget">Remove Widget</string>
+    <string name="dismiss_overlay">Dismiss overlay</string>
+
+    <!-- Widget Pinning Dialog Strings -->
+    <string name="widget_pinning_dialog_title">Pin widget to Home?</string>
+    <string name="widget_pinning_dialog_text">Do you want to add %1$s (from %2$s) to your home screen?</string>
+    <string name="widget_pinning_dialog_add">Add</string>
+    <string name="widget_pinning_dialog_cancel">Cancel</string>
+
+    <!-- Dialer Control Bar content descriptions -->
+    <string name="control_bar_dialer_hang_up_description">End Call</string>
+    <string name="control_bar_dialer_mute_description">Mute</string>
+    <string name="control_bar_dialer_dialpad_description">Keypad</string>
+
+    <string name="resize_handle_top_description">Resize widget top</string>
+    <string name="resize_handle_bottom_description">Resize widget bottom</string>
+    <string name="resize_handle_left_description">Resize widget left</string>
+    <string name="resize_handle_right_description">Resize widget right</string>
+
+    <!-- Label for the "Vehicle" category in the widget picker [CHAR_LIMIT=30] -->
+    <string name="widget_category_vehicle">Vehicle</string>
+
+    <!-- Unit label for tire pressure measurements in the tire pressure widget [CHAR_LIMIT=10] -->
+    <string name="widget_tire_pressure_unit">PSI</string>
+
+    <!-- Sample value shown in tire pressure widget preview -->
+    <string name="widget_tire_pressure_preview_sample_value" translatable="false">32</string>
+
+    <!-- Error message shown in the tire pressure widget when communication with the car fails [CHAR_LIMIT=40] -->
+    <string name="widget_tire_pressure_error">Unable to communicate with Car</string>
 </resources>

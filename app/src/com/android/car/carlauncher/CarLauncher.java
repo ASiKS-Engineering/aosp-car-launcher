@@ -22,7 +22,6 @@ import static android.view.WindowManager.LayoutParams.PRIVATE_FLAG_TRUSTED_OVERL
 
 import static com.android.car.carlauncher.AppGridFragment.Mode.ALL_APPS;
 import static com.android.car.carlauncher.CarLauncherViewModel.CarLauncherViewModelFactory;
-import static com.android.systemui.car.Flags.scalableUi;
 
 import android.app.ActivityManager;
 import android.app.ActivityOptions;
@@ -52,6 +51,7 @@ import android.view.animation.LinearInterpolator;
 import androidx.collection.ArraySet;
 import androidx.core.content.ContextCompat;
 import androidx.core.view.WindowCompat;
+import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentActivity;
 import androidx.fragment.app.FragmentTransaction;
 import androidx.lifecycle.LiveData;
@@ -62,6 +62,9 @@ import com.android.car.carlauncher.homescreen.audio.IntentHandler;
 import com.android.car.carlauncher.homescreen.audio.MediaLaunchHandler;
 import com.android.car.carlauncher.homescreen.audio.dialer.InCallIntentRouter;
 import com.android.car.carlauncher.homescreen.audio.media.MediaLaunchRouter;
+import com.android.car.carlauncher.homescreen.flexiblecontrolbar.AdaptiveControlBar;
+import com.android.car.carlauncher.homescreen.flexiblecontrolbar.ControlBarDebugUtils;
+import com.android.car.carlauncher.homescreen.flexiblecontrolbar.FlexibleControlBarController;
 import com.android.car.carlauncher.taskstack.TaskStackChangeListeners;
 import com.android.car.internal.common.UserHelperLite;
 import com.android.car.ui.baselayout.Insets;
@@ -102,6 +105,7 @@ public class CarLauncher extends FragmentActivity implements InsetsChangedListen
     private final Rect mBarInsets = new Rect();
     private static final Interpolator NAV_FADE_INTERPOLATOR = new LinearInterpolator();
     private Set<HomeCardModule> mHomeCardModules;
+    private FlexibleControlBarController mFlexibleControlBarController;
 
     /** Set to {@code true} once we've logged that the Activity is fully drawn. */
     private boolean mIsReadyLogged;
@@ -192,6 +196,14 @@ public class CarLauncher extends FragmentActivity implements InsetsChangedListen
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
+        if (useFlexibleControlBar()) {
+            ControlBarDebugUtils.enableDebugActivityIfDebuggable(this);
+        }
+
+        if (DEBUG) {
+            Log.d(TAG, "onCreate(" + getUserId() + ") displayId=" + getDisplayId());
+        }
+
         Log.i(TAG, "onCreate: launcher starting, build=" + BUILD_MARKER
                 + ", apkBuildTime="
                 + new java.util.Date(new java.io.File(getApplicationInfo().sourceDir).lastModified())
@@ -204,20 +216,25 @@ public class CarLauncher extends FragmentActivity implements InsetsChangedListen
         getTheme().applyStyle(R.style.CarLauncherActivityThemeOverlay, true);
 
         if (isDewdActive()) {
+            if (DEBUG) {
+                Log.d(TAG, "Dewd Launcher active");
+            }
+
             setContentView(R.layout.home);
             return;
         }
 
         // Layout EINMALIG wählen
-        if (isInMultiWindowMode() || isInPictureInPictureMode()) {
+        // Since MUMD/MUPAND is introduced, CarLauncher can be called in the main display of
+        // visible background users. Don't show the maps panel in multi window mode.
+        boolean isPassengerDisplay = isPassengerDisplay();
+        if (!isPassengerDisplay && (isInMultiWindowMode() || isInPictureInPictureMode())) {
             setContentView(R.layout.car_launcher_multiwindow);
         } else {
             setContentView(R.layout.car_launcher);
         }
         applyInsetsToAudioCard();
         letContentRunBehindSystemBars();
-
-        boolean isPassengerDisplay = isPassengerDisplay();
 
         if (!isPassengerDisplay) {
             mUseSmallCanvasOptimizedMap = CarLauncherUtils.isSmallCanvasOptimizedMapIntentConfigured(this);
@@ -266,8 +283,14 @@ public class CarLauncher extends FragmentActivity implements InsetsChangedListen
                     AppGridFragment.newInstance(ALL_APPS)).commit();
         }
 
-        MediaLaunchRouter.getInstance().registerMediaLaunchHandler(mMediaMediaLaunchHandler);
-        InCallIntentRouter.getInstance().registerInCallIntentHandler(mIntentHandler);
+        if (!useFlexibleControlBar()) {
+            // Legacy intent routers are registered only when the legacy UI is active.
+            // In the new responsive architecture (useFlexibleControlBar() == true),
+            // intent routing is handled reactively by Dialer and Media ViewModels in Task 1.
+            MediaLaunchRouter.getInstance().registerMediaLaunchHandler(mMediaMediaLaunchHandler);
+            InCallIntentRouter.getInstance().registerInCallIntentHandler(mIntentHandler);
+        }
+
         initializeCards();
     }
 
@@ -652,6 +675,11 @@ Log.i(TAG, "updateNavigationLayerUi: fullscreen=" + fullscreen);
     protected void onDestroy() {
         super.onDestroy();
 
+        if (mFlexibleControlBarController != null) {
+            mFlexibleControlBarController.unbind();
+            mFlexibleControlBarController = null;
+        }
+
         if (isDewdActive()) {
             // no-op
             return;
@@ -724,6 +752,17 @@ Log.i(TAG, "updateNavigationLayerUi: fullscreen=" + fullscreen);
                     long reflectionStartTime = System.currentTimeMillis();
                     HomeCardModule cardModule = (HomeCardModule)
                             Class.forName(providerClassName).newInstance();
+
+                    // Gate bottom card reflection loading
+                    if (useFlexibleControlBar()
+                            && cardModule.getCardResId() == R.id.bottom_card) {
+                        if (DEBUG) {
+                            Log.d(TAG, "Bypassing legacy bottom card reflection for "
+                                    + providerClassName);
+                        }
+                        continue;
+                    }
+
                     cardModule.setViewModelProvider(new ViewModelProvider(/* owner= */this));
                     mHomeCardModules.add(cardModule);
                     if (DEBUG) {
@@ -742,7 +781,43 @@ Log.i(TAG, "updateNavigationLayerUi: fullscreen=" + fullscreen);
         for (HomeCardModule cardModule : mHomeCardModules) {
             transaction.replace(cardModule.getCardResId(), cardModule.getCardView().getFragment());
         }
-        transaction.commitNowAllowingStateLoss();
+        // TODO(b/535671012): Remove legacy control bar flag checks and legacy support soon.
+        if (useFlexibleControlBar()) {
+            AdaptiveControlBar controlBar = new AdaptiveControlBar(this);
+            controlBar.setId(R.id.adaptive_control_bar);
+            ViewGroup bottomCardContainer = findViewById(R.id.bottom_card);
+            if (bottomCardContainer != null) {
+                Fragment oldFragment = getSupportFragmentManager()
+                        .findFragmentById(R.id.bottom_card);
+                if (oldFragment != null) {
+                    transaction.remove(oldFragment);
+                    transaction.commitNow();
+                }
+
+                bottomCardContainer.removeAllViews();
+                bottomCardContainer.addView(controlBar, new ViewGroup.LayoutParams(
+                        ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+
+                if (mFlexibleControlBarController != null) {
+                    mFlexibleControlBarController.unbind();
+                }
+                mFlexibleControlBarController = new FlexibleControlBarController(
+                        this, controlBar, this);
+                mFlexibleControlBarController.setupAndBind(this);
+            }
+        } else {
+            transaction.commitNowAllowingStateLoss();
+        }
+    }
+
+    /**
+     * ASiKS: the home screen relies on the legacy bottom card (audio card, navigation UI modes,
+     * media/in-call intent routers). The r2 release config (cp4a) enables the read-only aconfig
+     * flag flexible_control_bar, which would replace the bottom card with AdaptiveControlBar.
+     * Keep the legacy path in CarLauncher; return Flags.flexibleControlBar() to adopt the new bar.
+     */
+    private static boolean useFlexibleControlBar() {
+        return false;
     }
 
     /** Logs that the Activity is ready. Used for startup time diagnostics. */
@@ -831,7 +906,7 @@ Log.i(TAG, "updateNavigationLayerUi: fullscreen=" + fullscreen);
     private boolean isPassengerDisplay() {
         UserManager um = getSystemService(UserManager.class);
         return getDisplayId() != Display.DEFAULT_DISPLAY
-                || um.isVisibleBackgroundUsersOnDefaultDisplaySupported();
+                || um.isVisibleBackgroundFullUsersOnDefaultDisplaySupported();
     }
 
     /** Returns {@code true} if the declarative launcher configuration is active. */

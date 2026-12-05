@@ -24,7 +24,7 @@ import android.content.pm.PackageManager
 import android.content.pm.ResolveInfo
 import android.provider.Settings
 import com.android.car.carlauncher.datasources.restricted.DisabledAppsDataSourceImpl.Companion.PACKAGES_DISABLED_ON_RESOURCE_OVERUSE_SEPARATOR
-import junit.framework.TestCase.assertEquals
+import com.google.common.truth.Truth.assertThat
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.cancelChildren
 import kotlinx.coroutines.flow.collect
@@ -103,10 +103,10 @@ class DisabledAppsDataSourceImplTest {
         advanceUntilIdle()
         coroutineContext.cancelChildren()
 
-        assertEquals(1, flows.size)
+        assertThat(flows).hasSize(1)
         val actualMatchedPackages =
             flows[0].map { it.activityInfo.packageName }
-        assertEquals(listOf(EXPECTED_MATCH_DISABLED_PACKAGE_NAME_1), actualMatchedPackages)
+        assertThat(actualMatchedPackages).containsExactly(EXPECTED_MATCH_DISABLED_PACKAGE_NAME_1)
     }
 
     @OptIn(ExperimentalCoroutinesApi::class)
@@ -146,16 +146,13 @@ class DisabledAppsDataSourceImplTest {
         advanceUntilIdle()
         coroutineContext.cancelChildren()
 
-        assertEquals(2, flows.size)
+        assertThat(flows).hasSize(2)
         val actualUpdatedMatchedPackages =
             flows[1].map { it.activityInfo.packageName }
-        assertEquals(
-            listOf(
-                EXPECTED_MATCH_DISABLED_PACKAGE_NAME_1,
-                EXPECTED_MATCH_DISABLED_PACKAGE_NAME_2
-            ),
-            actualUpdatedMatchedPackages
-        )
+        assertThat(actualUpdatedMatchedPackages).containsExactly(
+            EXPECTED_MATCH_DISABLED_PACKAGE_NAME_1,
+            EXPECTED_MATCH_DISABLED_PACKAGE_NAME_2
+        ).inOrder()
     }
 
     @OptIn(ExperimentalCoroutinesApi::class)

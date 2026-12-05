@@ -274,6 +274,8 @@
             android:id="@+id/playback_seek_bar"
             android:layout_width="0dp"
             android:layout_height="@dimen/control_bar_media_card_seek_bar_height"
+            android:minHeight="@dimen/control_bar_seekbar_track_thickness"
+            android:maxHeight="@dimen/control_bar_seekbar_track_thickness"
             android:layout_marginBottom="@dimen/media_card_view_separation_margin"
             android:layout_marginEnd="@dimen/control_bar_media_card_view_end_margin"
             android:paddingEnd="0dp"

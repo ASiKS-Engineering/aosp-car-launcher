@@ -19,6 +19,8 @@
     xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="app_title" msgid="1056886619192068947">"Menú d\'aplicacions del cotxe"</string>
     <string name="default_media_song_title" msgid="7837564242036091946"></string>
+    <string name="flexible_control_bar_default_song_title" msgid="8418213456162382595">"A punt per reproduir"</string>
+    <string name="flexible_control_bar_default_song_subtitle" msgid="4224524831042946699">"Comença a reproduir música o pòdcasts"</string>
     <string name="tap_for_more_info_text" msgid="4240146824238692769">"Toca la targeta per veure més informació"</string>
     <string name="tap_to_launch_text" msgid="7150379866796152196">"Toca la targeta per iniciar"</string>
     <string name="ongoing_call_duration_text_separator" msgid="2140398350095052096">" • "</string>
@@ -39,4 +41,35 @@
     <string name="media_card_history_header_title" msgid="8337396297165848931">"Font del contingut multimèdia"</string>
     <string name="map_tos_review_button_text" msgid="5609545803755287215">"Maps està desactivat. Condicions del servei no acceptades."</string>
     <string name="map_tos_review_button_distraction_optimized_text" msgid="2126379934796527013">"Maps està desactivat. Revisa després de conduir."</string>
+    <string name="widget_picker_title" msgid="449760790234863837">"Widgets"</string>
+    <string name="create_widget" msgid="521424301255186323">"Crea"</string>
+    <string name="widget_preview_description" msgid="1245141919493692088">"Previsualització del widget"</string>
+    <string name="widget_picker_filter_icon_description" msgid="916424504187237034">"Icona de filtre"</string>
+    <string name="control_bar_debug_title" msgid="1983342149631149548">"Espai de proves per a la barra de control responsiva"</string>
+    <string name="control_bar_debug_dialer_mode" msgid="2592078052162531629">"Mode de marcador"</string>
+    <string name="control_bar_debug_width_format" msgid="3677494656412751007">"Amplada: %1$ddp"</string>
+    <string name="control_bar_debug_height_format" msgid="9127482513434615159">"Alçada: %1$ddp"</string>
+    <string name="control_bar_placeholder_title" msgid="3771517691829747052">"Barra de control"</string>
+    <string name="control_bar_placeholder_initializing" msgid="3930228378213473142">"S\'està inicialitzant la mida..."</string>
+    <string name="tap_to_bind_widget" msgid="6339432516381674376">"Toca per concedir el permís"</string>
+    <string name="tap_to_configure_widget" msgid="7732960293631557803">"Toca per configurar el widget"</string>
+    <string name="widget_placeholder_title" msgid="7030843795824473042">"Cal configurar el widget"</string>
+    <string name="widget_placeholder_icon_desc" msgid="5320842276456659">"Icona de configuració necessària del widget"</string>
+    <string name="add_widget_text" msgid="6861805428911461060">"Afegeix un widget"</string>
+    <string name="remove_widget" msgid="7886903849106228471">"Suprimeix el widget"</string>
+    <string name="dismiss_overlay" msgid="2473522464175509842">"Ignora la superposició"</string>
+    <string name="widget_pinning_dialog_title" msgid="7256971582375604707">"Vols fixar el widget a Inici?"</string>
+    <string name="widget_pinning_dialog_text" msgid="7372355677721662170">"Vols afegir %1$s (de %2$s) a la pantalla d\'inici?"</string>
+    <string name="widget_pinning_dialog_add" msgid="750634224951152936">"Afegeix"</string>
+    <string name="widget_pinning_dialog_cancel" msgid="7415777682495171860">"Cancel·la"</string>
+    <string name="control_bar_dialer_hang_up_description" msgid="2862076586341802125">"Finalitza la trucada"</string>
+    <string name="control_bar_dialer_mute_description" msgid="4812690125599987437">"Silencia"</string>
+    <string name="control_bar_dialer_dialpad_description" msgid="6554188486999918028">"Teclat"</string>
+    <string name="resize_handle_top_description" msgid="878715141608159610">"Canvia la mida del widget (part superior)"</string>
+    <string name="resize_handle_bottom_description" msgid="1655017142848000808">"Canvia la mida del widget (part inferior)"</string>
+    <string name="resize_handle_left_description" msgid="5467548843959068861">"Canvia la mida del widget (esquerra)"</string>
+    <string name="resize_handle_right_description" msgid="7063193051094484674">"Canvia la mida del widget (dreta)"</string>
+    <string name="widget_category_vehicle" msgid="6258861640891711340">"Vehicle"</string>
+    <string name="widget_tire_pressure_unit" msgid="6566405343063238917">"PSI"</string>
+    <string name="widget_tire_pressure_error" msgid="7322595776960918692">"No es pot comunicar amb el cotxe"</string>
 </resources>

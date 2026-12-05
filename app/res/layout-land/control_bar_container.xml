@@ -14,14 +14,24 @@
   ~ See the License for the specific language governing permissions and
   ~ limitations under the License.
   -->
+<!-- ASiKS: full-screen FrameLayout instead of r2's ControlBarContainer (list item sized, long press
+     reorder) because the bar is used as a full-screen activity content. control_bar_area kept for
+     WidgetHostAdapter. -->
 <FrameLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
+  android:id="@+id/control_bar_area"
   android:layout_width="match_parent"
   android:layout_height="match_parent">
     <FrameLayout
         android:id="@+id/bottom_card"
         android:layout_height="match_parent"
         android:layout_width="match_parent" />
+
+    <!-- r2: widget reorder/resize overlay of the home card (hidden by default) -->
+    <include
+        layout="@layout/home_card_overlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
 
   <FrameLayout
     android:id="@+id/navigation_controls"

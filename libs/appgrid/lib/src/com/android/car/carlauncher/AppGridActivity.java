@@ -18,9 +18,14 @@ package com.android.car.carlauncher;
 
 import static com.android.car.carlauncher.AppGridFragment.MODE_INTENT_EXTRA;
 
+import android.content.BroadcastReceiver;
+import android.content.Context;
 import android.content.Intent;
+import android.content.IntentFilter;
 import android.graphics.Insets;
 import android.os.Bundle;
+import android.util.Log;
+import android.view.Display;
 import android.view.WindowInsets;
 
 import androidx.annotation.NonNull;
@@ -43,9 +48,37 @@ import java.util.Collections;
  */
 public class AppGridActivity extends AppCompatActivity {
     private static final String TAG = "AppGridActivity";
+    public static final String ACTION_CLOSE_APP_GRID =
+            "com.android.car.carlauncher.ACTION_CLOSE_APP_GRID";
+    public static final String EXTRA_DISPLAY_ID =
+            "com.android.car.carlauncher.EXTRA_DISPLAY_ID";
+
     boolean mShowToolbar = false;
     boolean mShowAllApps = true;
     private static final boolean DEBUG_BUILD = false;
+
+    private final BroadcastReceiver mCloseReceiver = new BroadcastReceiver() {
+        @Override
+        public void onReceive(Context context, Intent intent) {
+            if (ACTION_CLOSE_APP_GRID.equals(intent.getAction())) {
+                int targetDisplayId = intent.getIntExtra(
+                        EXTRA_DISPLAY_ID, Display.INVALID_DISPLAY);
+                int myDisplayId = getDisplay() != null
+                        ? getDisplay().getDisplayId() : Display.DEFAULT_DISPLAY;
+                if (targetDisplayId != Display.INVALID_DISPLAY && targetDisplayId != myDisplayId) {
+                    if (DEBUG_BUILD) {
+                        Log.d(TAG, "Ignoring ACTION_CLOSE_APP_GRID for display " + targetDisplayId
+                                + ", current display is " + myDisplayId);
+                    }
+                    return;
+                }
+                if (DEBUG_BUILD) {
+                    Log.d(TAG, "Received ACTION_CLOSE_APP_GRID, finishing AppGridActivity");
+                }
+                finish();
+            }
+        }
+    };
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
@@ -58,6 +91,9 @@ public class AppGridActivity extends AppCompatActivity {
         Token.applyOemTokenStyle(this);
         super.onCreate(savedInstanceState);
         setContentView(R.layout.app_grid_container_activity);
+
+        IntentFilter filter = new IntentFilter(ACTION_CLOSE_APP_GRID);
+        registerReceiver(mCloseReceiver, filter, Context.RECEIVER_NOT_EXPORTED);
 
         if (mShowToolbar) {
             ToolbarController toolbar = CarUi.requireToolbar(this);
@@ -106,6 +142,12 @@ public class AppGridActivity extends AppCompatActivity {
         if (fragment instanceof AppGridFragment) {
             ((AppGridFragment) fragment).updateMode(mode);
         }
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        unregisterReceiver(mCloseReceiver);
     }
 
     /**

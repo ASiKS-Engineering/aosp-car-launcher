@@ -18,10 +18,11 @@
 <resources>
 
     <!-- Default size and spacing for an icon on the Dock  -->
-    <dimen name="dock_item_size">64dp</dimen>
+    <dimen name="dock_item_size">76dp</dimen>
+    <dimen name="dock_item_padding">8dp</dimen>
 
     <dimen name="icon_stroke_width_static">0dp</dimen>
-    <dimen name="icon_stroke_width_dynamic">8dp</dimen>
+    <dimen name="icon_stroke_width_dynamic">16dp</dimen>
     <dimen name="icon_stroke_width_excited">24dp</dimen>
 
     <item name="icon_colorFilter_alpha_excited" format="float" type="dimen">0.2</item>

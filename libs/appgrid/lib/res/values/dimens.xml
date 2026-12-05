@@ -17,16 +17,17 @@
 <resources>
     <dimen name="app_grid_width">1440dp</dimen>
     <dimen name="app_grid_height">628dp</dimen>
-    <dimen name="car_app_selector_column_min_width">300dp</dimen>
-    <dimen name="car_app_selector_column_min_height">200dp</dimen>
-    <dimen name="app_grid_margin_horizontal">70dp</dimen>
-    <dimen name="app_grid_margin_vertical">0dp</dimen>
-    <dimen name="app_icon_size">84dp</dimen>
+    <dimen name="car_app_selector_column_min_width">212dp</dimen>
+    <dimen name="car_app_selector_column_min_height">188dp</dimen>
+    <dimen name="app_grid_margin_horizontal">32dp</dimen>
+    <dimen name="app_grid_header_margin_horizontal">16dp</dimen>
+    <dimen name="app_grid_margin_vertical">24dp</dimen>
+    <dimen name="app_icon_size">88dp</dimen>
     <dimen name="app_icon_scaled_size">100dp</dimen>
     <item name="app_icon_opacity_unavailable" type="dimen" format="float">0.5</item>
     <item name="app_icon_opacity_tos_disabled" type="dimen" format="float">0.46</item>
     <item name="app_icon_opacity" type="dimen" format="float">1.0</item>
-    <dimen name="app_name_margin_horizontal">6dp</dimen>
+    <dimen name="app_name_margin_horizontal">16dp</dimen>
     <dimen name="app_item_highlight_corner_radius">18dp</dimen>
     <dimen name="app_item_highlight_edge_width">5dp</dimen>
     <dimen name="page_indicator_edge_corner_radius">4dp</dimen>
@@ -43,9 +44,10 @@
     <!-- Padding around the touch target (makes ripple look better) -->
     <dimen name="app_touch_target_padding">16dp</dimen>
     <dimen name="app_touch_target_margin">8dp</dimen>
-    <dimen name="app_grid_row_margin">32dp</dimen>
-    <dimen name="app_icon_description_margin">16dp</dimen>
+    <dimen name="app_grid_row_margin">24dp</dimen>
+    <dimen name="app_icon_description_margin">11dp</dimen>
     <dimen name="app_icon_ripple_radius">8dp</dimen>
+
 
     <!-- AppSearchActivity -->
     <dimen name="search_item_width">760dp</dimen>

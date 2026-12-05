@@ -18,7 +18,8 @@ package com.android.car.carlauncher;
 
 import static com.android.car.carlauncher.AppGridConstants.PageOrientation;
 
-import static org.junit.Assert.assertEquals;
+import static com.google.common.truth.Truth.assertThat;
+
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.spy;
 import static org.mockito.Mockito.when;
@@ -75,24 +76,29 @@ public class AppGridAdapterTest {
 
         // when there is 0 items we still need at least one page.
         when(mTestAppGridAdapter.getLauncherItemsCount()).thenReturn(0);
-        assertEquals(0, mTestAppGridAdapter.getItemCount());
-        assertEquals(1, mTestAppGridAdapter.getPageCount());
+        assertThat(mTestAppGridAdapter.getItemCount()).isEqualTo(0);
+        assertThat(mTestAppGridAdapter.getPageCount()).isEqualTo(1);
 
         // each page should have 15 items
         when(mTestAppGridAdapter.getLauncherItemsCount()).thenReturn(10);
-        assertEquals(15, mTestAppGridAdapter.getItemCount());
-        assertEquals(1, mTestAppGridAdapter.getPageCount());
+        assertThat(mTestAppGridAdapter.getItemCount()).isEqualTo(15);
+        assertThat(mTestAppGridAdapter.getPageCount()).isEqualTo(1);
 
         when(mTestAppGridAdapter.getLauncherItemsCount()).thenReturn(16);
-        assertEquals(30, mTestAppGridAdapter.getItemCount());
-        assertEquals(2, mTestAppGridAdapter.getPageCount());
+        assertThat(mTestAppGridAdapter.getItemCount()).isEqualTo(30);
+        assertThat(mTestAppGridAdapter.getPageCount()).isEqualTo(2);
 
         when(mTestAppGridAdapter.getLauncherItemsCount()).thenReturn(31);
-        assertEquals(45, mTestAppGridAdapter.getItemCount());
-        assertEquals(3, mTestAppGridAdapter.getPageCount());
+        assertThat(mTestAppGridAdapter.getItemCount()).isEqualTo(45);
+        assertThat(mTestAppGridAdapter.getPageCount()).isEqualTo(3);
 
         numOfCols = 4;
         numOfRows = 6;
+        when(mAppGridRecyclerView.getNumOfRows()).thenReturn(numOfRows);
+        when(mAppGridRecyclerView.getNumOfCols()).thenReturn(numOfCols);
+        when(mAppGridRecyclerView.getPageIndexingHelper()).thenReturn(
+                new PageIndexingHelper(numOfCols, numOfRows,
+                        PageOrientation.HORIZONTAL));
 
         mTestAppGridAdapter = new AppGridAdapter(mContext,
                 mMockDragCallback, mMockSnapCallback,
@@ -103,20 +109,20 @@ public class AppGridAdapterTest {
         mTestAppGridAdapter = spy(mTestAppGridAdapter);
 
         when(mTestAppGridAdapter.getLauncherItemsCount()).thenReturn(0);
-        assertEquals(0, mTestAppGridAdapter.getItemCount());
-        assertEquals(1, mTestAppGridAdapter.getPageCount());
+        assertThat(mTestAppGridAdapter.getItemCount()).isEqualTo(0);
+        assertThat(mTestAppGridAdapter.getPageCount()).isEqualTo(1);
 
         when(mTestAppGridAdapter.getLauncherItemsCount()).thenReturn(numOfCols * numOfRows);
-        assertEquals(numOfCols * numOfRows, mTestAppGridAdapter.getItemCount());
-        assertEquals(1, mTestAppGridAdapter.getPageCount());
+        assertThat(mTestAppGridAdapter.getItemCount()).isEqualTo(numOfCols * numOfRows);
+        assertThat(mTestAppGridAdapter.getPageCount()).isEqualTo(1);
 
         when(mTestAppGridAdapter.getLauncherItemsCount()).thenReturn(numOfCols * numOfRows + 1);
-        assertEquals(2 * numOfCols * numOfRows, mTestAppGridAdapter.getItemCount());
-        assertEquals(2, mTestAppGridAdapter.getPageCount());
+        assertThat(mTestAppGridAdapter.getItemCount()).isEqualTo(2 * numOfCols * numOfRows);
+        assertThat(mTestAppGridAdapter.getPageCount()).isEqualTo(2);
 
         when(mTestAppGridAdapter.getLauncherItemsCount()).thenReturn(2 * numOfCols * numOfRows - 1);
-        assertEquals(2 * numOfCols * numOfRows, mTestAppGridAdapter.getItemCount());
-        assertEquals(2, mTestAppGridAdapter.getPageCount());
+        assertThat(mTestAppGridAdapter.getItemCount()).isEqualTo(2 * numOfCols * numOfRows);
+        assertThat(mTestAppGridAdapter.getPageCount()).isEqualTo(2);
     }
 
     @Test
@@ -143,21 +149,21 @@ public class AppGridAdapterTest {
         int endPoint = 0;
         mTestAppGridAdapter.setDragStartPoint(startPoint);
         mTestAppGridAdapter.updatePageScrollDestination(/* scrollToRightPage */ false);
-        assertEquals(endPoint, mTestAppGridAdapter.getPageScrollDestination());
+        assertThat(mTestAppGridAdapter.getPageScrollDestination()).isEqualTo(endPoint);
 
         // page 0 to page 0
         startPoint = 3;
         endPoint = 0;
         mTestAppGridAdapter.setDragStartPoint(startPoint);
         mTestAppGridAdapter.updatePageScrollDestination(/* scrollToRightPage */ false);
-        assertEquals(endPoint, mTestAppGridAdapter.getPageScrollDestination());
+        assertThat(mTestAppGridAdapter.getPageScrollDestination()).isEqualTo(endPoint);
 
         // page 2 to page 1
         startPoint = 31;
         endPoint = 15;
         mTestAppGridAdapter.setDragStartPoint(startPoint);
         mTestAppGridAdapter.updatePageScrollDestination(/* scrollToRightPage */ false);
-        assertEquals(endPoint, mTestAppGridAdapter.getPageScrollDestination());
+        assertThat(mTestAppGridAdapter.getPageScrollDestination()).isEqualTo(endPoint);
     }
 
     @Test
@@ -184,21 +190,21 @@ public class AppGridAdapterTest {
         int endPoint = 44;
         mTestAppGridAdapter.setDragStartPoint(startPoint);
         mTestAppGridAdapter.updatePageScrollDestination(/* scrollToRightPage */ true);
-        assertEquals(endPoint, mTestAppGridAdapter.getPageScrollDestination());
+        assertThat(mTestAppGridAdapter.getPageScrollDestination()).isEqualTo(endPoint);
 
         // page 0 to page 1
         startPoint = 0;
         endPoint = 29;
         mTestAppGridAdapter.setDragStartPoint(startPoint);
         mTestAppGridAdapter.updatePageScrollDestination(/* scrollToRightPage */ true);
-        assertEquals(endPoint, mTestAppGridAdapter.getPageScrollDestination());
+        assertThat(mTestAppGridAdapter.getPageScrollDestination()).isEqualTo(endPoint);
 
         // page 2 to page 2 (there is exactly 3 pages)
         startPoint = 30;
         endPoint = startPoint;
         mTestAppGridAdapter.setDragStartPoint(startPoint);
         mTestAppGridAdapter.updatePageScrollDestination(/* scrollToRightPage */ true);
-        assertEquals(endPoint, mTestAppGridAdapter.getPageScrollDestination());
+        assertThat(mTestAppGridAdapter.getPageScrollDestination()).isEqualTo(endPoint);
 
         // testing for when an item has been added, expanding to page 3 with space for 60 entries
         when(mTestAppGridAdapter.getItemCount()).thenReturn(46);
@@ -206,7 +212,7 @@ public class AppGridAdapterTest {
         endPoint = 59;
         mTestAppGridAdapter.setDragStartPoint(startPoint);
         mTestAppGridAdapter.updatePageScrollDestination(/* scrollToRightPage */ true);
-        assertEquals(endPoint, mTestAppGridAdapter.getPageScrollDestination());
+        assertThat(mTestAppGridAdapter.getPageScrollDestination()).isEqualTo(endPoint);
     }
 
     @Test
@@ -230,42 +236,42 @@ public class AppGridAdapterTest {
                 PageOrientation.HORIZONTAL);
 
         when(mTestAppGridAdapter.getLauncherItemsCount()).thenReturn(40);
-        assertEquals(3, mTestAppGridAdapter.getPageCount());
+        assertThat(mTestAppGridAdapter.getPageCount()).isEqualTo(3);
 
         // scroll right to 14
         int source = 13;
         int gridSource = pagingUtils.adaptorIndexToGridPosition(source);
         int gridTarget = pagingUtils.adaptorIndexToGridPosition(source + 1);
-        assertEquals(gridTarget, mTestAppGridAdapter.getNextRotaryFocus(
-                gridSource, View.FOCUS_FORWARD));
+        assertThat(mTestAppGridAdapter.getNextRotaryFocus(gridSource, View.FOCUS_FORWARD))
+                .isEqualTo(gridTarget);
         source += 1;
 
         // scroll right to 15
         gridSource = pagingUtils.adaptorIndexToGridPosition(source);
         gridTarget = pagingUtils.adaptorIndexToGridPosition(source + 1);
-        assertEquals(gridTarget, mTestAppGridAdapter.getNextRotaryFocus(
-                gridSource, View.FOCUS_FORWARD));
+        assertThat(mTestAppGridAdapter.getNextRotaryFocus(gridSource, View.FOCUS_FORWARD))
+                .isEqualTo(gridTarget);
         source += 1;
 
         // scroll right to next page
         gridSource = pagingUtils.adaptorIndexToGridPosition(source);
         gridTarget = pagingUtils.adaptorIndexToGridPosition(source + 1);
-        assertEquals(gridTarget, mTestAppGridAdapter.getNextRotaryFocus(
-                gridSource, View.FOCUS_FORWARD));
+        assertThat(mTestAppGridAdapter.getNextRotaryFocus(gridSource, View.FOCUS_FORWARD))
+                .isEqualTo(gridTarget);
         source += 1;
 
         // scroll back to previous page
         gridSource = pagingUtils.adaptorIndexToGridPosition(source);
         gridTarget = pagingUtils.adaptorIndexToGridPosition(source - 1);
-        assertEquals(gridTarget, mTestAppGridAdapter.getNextRotaryFocus(
-                gridSource, View.FOCUS_BACKWARD));
+        assertThat(mTestAppGridAdapter.getNextRotaryFocus(gridSource, View.FOCUS_BACKWARD))
+                .isEqualTo(gridTarget);
         source -= 1;
 
         // scroll back
         gridSource = pagingUtils.adaptorIndexToGridPosition(source);
         gridTarget = pagingUtils.adaptorIndexToGridPosition(source - 1);
-        assertEquals(gridTarget, mTestAppGridAdapter.getNextRotaryFocus(
-                gridSource, View.FOCUS_BACKWARD));
+        assertThat(mTestAppGridAdapter.getNextRotaryFocus(gridSource, View.FOCUS_BACKWARD))
+                .isEqualTo(gridTarget);
     }
 
     @Test
@@ -290,17 +296,17 @@ public class AppGridAdapterTest {
 
         int numItems = 44;
         when(mTestAppGridAdapter.getLauncherItemsCount()).thenReturn(numItems);
-        assertEquals(3, mTestAppGridAdapter.getPageCount());
+        assertThat(mTestAppGridAdapter.getPageCount()).isEqualTo(3);
 
         // scroll right should not focus on a different position
         int source = numItems - 1;
         int gridSource = pagingUtils.adaptorIndexToGridPosition(source);
-        assertEquals(gridSource, mTestAppGridAdapter.getNextRotaryFocus(
-                gridSource, View.FOCUS_FORWARD));
+        assertThat(mTestAppGridAdapter.getNextRotaryFocus(gridSource, View.FOCUS_FORWARD))
+                .isEqualTo(gridSource);
 
         // scroll left should not focus on a different position
         gridSource = pagingUtils.adaptorIndexToGridPosition(0);
-        assertEquals(gridSource, mTestAppGridAdapter.getNextRotaryFocus(
-                gridSource, View.FOCUS_BACKWARD));
+        assertThat(mTestAppGridAdapter.getNextRotaryFocus(gridSource, View.FOCUS_BACKWARD))
+                .isEqualTo(gridSource);
     }
 }

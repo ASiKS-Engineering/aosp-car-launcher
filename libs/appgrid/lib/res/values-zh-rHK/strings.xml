@@ -27,4 +27,12 @@
     <string name="banner_title_text" msgid="8827498256184464356">"如要使用使用者服務條款停用的應用程式，請同意使用者服務條款"</string>
     <string name="banner_review_button_text" msgid="369410598918950148">"審核"</string>
     <string name="banner_dismiss_button_text" msgid="5389352614429069562">"暫時不要"</string>
+    <string name="search_hint" msgid="4751920446006586826">"搜尋"</string>
+    <string name="category_all" msgid="1135822086581481554">"全部"</string>
+    <string name="category_media" msgid="3469976756290834952">"媒體和音訊"</string>
+    <string name="category_navigation" msgid="2355628569815818384">"導覽"</string>
+    <string name="category_communication" msgid="4728997594188486016">"通訊"</string>
+    <string name="category_games" msgid="4469408921693105027">"遊戲"</string>
+    <string name="category_marketplace" msgid="6132889900158811768">"應用程式商店"</string>
+    <string name="store_button_text" msgid="7479174262874069539">"更多應用程式"</string>
 </resources>

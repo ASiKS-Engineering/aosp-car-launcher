@@ -40,10 +40,10 @@ public class ResetLauncherActivity extends Activity {
                 .setPositiveButton(getString(android.R.string.ok), (dialogInterface, which) -> {
                     File order = new File(filesDir, "order.data");
                     order.delete();
-                    finish();
                 })
                 .setNegativeButton(getString(android.R.string.cancel), (dialogInterface, which) -> {
-                    finish();
-                }).create();
+                })
+                .setOnDismissListener(dialogInterface -> finish())
+                .create();
     }
 }

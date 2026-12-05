@@ -50,8 +50,8 @@ public class MediaSessionUtils {
             public StatusBarNotification[] getActiveNotifications() {
                 try {
                     return NotificationManager.getService()
-                            .getActiveNotificationsWithAttribution(
-                                    context.getPackageName(), null);
+                            .getActiveNotificationsWithAttributionForUser(
+                                    context.getPackageName(), null, context.getUserId());
                 } catch (RemoteException e) {
                     Log.e(TAG, "Exception trying to get active notifications " + e);
                     return new StatusBarNotification[0];

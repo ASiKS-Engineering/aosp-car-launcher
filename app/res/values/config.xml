@@ -74,8 +74,6 @@
          without controls should have multiple lines -->
     <bool name="config_homecard_single_line_secondary_descriptive_text">true</bool>
 
-    <!-- Boolean value to indicate if the recents activity should open the most recent task on dismiss. -->
-    <bool name="config_launch_most_recent_task_on_recents_dismiss">true</bool>
 
     <!-- Diese Zeile auf TRUE setzen, um das Fenster-Management zu korrigieren -->
     <bool name="config_useRemoteLaunchTaskView">true</bool>
@@ -104,4 +102,14 @@
     <!-- Unique ID for the AppWidgetHost in WidgetHostActivity. This ID should be unique
          across the system, as it is used to identify this specific host. -->
     <integer name="config_appwidget_host_id">1024</integer>
+
+    <!-- A list of component names that should be grouped under the "Vehicle" category in the widget picker -->
+    <string-array name="config_vehicle_widget_providers" translatable="false">
+        <item>com.android.car.carlauncher/com.android.car.carlauncher.widgets.system.tirepressure.TirePressureWidgetProvider</item>
+    </string-array>
+
+    <!-- Default package name for the automotive dialer application (OEM overlayable). -->
+    <string name="config_carDialerPackage" translatable="false">com.android.car.dialer</string>
+    <!-- In-call active call activity class for direct DTMF dialpad launch (OEM overlayable). -->
+    <string name="config_carDialerInCallActivity" translatable="false">com.android.car.dialer.ui.activecall.InCallActivity</string>
 </resources>

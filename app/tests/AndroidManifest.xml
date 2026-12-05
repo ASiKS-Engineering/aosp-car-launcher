@@ -26,6 +26,34 @@
         <activity android:name="com.android.car.carlauncher.CarLauncherViewModelTest$TestActivity"
             android:theme="@style/TestActivityTheme">
         </activity>
+        <activity android:name="com.android.car.carlauncher.WidgetHostActivityTest$TestWidgetHostActivity"
+            android:theme="@style/TestActivityTheme">
+        </activity>
+        <activity android:name="com.android.car.carlauncher.widgets.host.WidgetTrampolineActivityTest$FakeSuccessTargetActivity"
+            android:theme="@style/TestActivityTheme">
+        </activity>
+        <activity android:name="com.android.car.carlauncher.widgets.host.WidgetTrampolineActivityTest$FakeSuccessTargetWithCloseAppGridFalseActivity"
+            android:theme="@style/TestActivityTheme">
+        </activity>
+        <activity android:name="com.android.car.carlauncher.widgets.host.WidgetTrampolineActivityTest$FakeSuccessTargetWithCloseAppGridTrueActivity"
+            android:theme="@style/TestActivityTheme">
+        </activity>
+        <activity android:name="com.android.car.carlauncher.widgets.host.WidgetTrampolineActivityTest$FakeCanceledTargetActivity"
+            android:theme="@style/TestActivityTheme">
+        </activity>
+        <activity android:name="com.android.car.carlauncher.widgets.host.WidgetTrampolineActivityTest$PortraitWidgetTrampolineActivity"
+            android:theme="@style/TestActivityTheme">
+        </activity>
+        <activity android:name="com.android.car.carlauncher.widgets.host.WidgetTrampolineActivityTest$LargeLandWidgetTrampolineActivity"
+            android:theme="@style/TestActivityTheme">
+        </activity>
+        <activity android:name="com.android.car.carlauncher.widgets.picker.WidgetPickerActivityTest$TestCreateWidgetActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.android.car.widgets.ACTION_CREATE" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
         <activity
             android:name="com.android.car.carlauncher.CarLauncherTest$TestMapActivity"
             android:enabled="false"
@@ -40,6 +68,9 @@
         <uses-library android:name="android.test.runner"/>
         <uses-library android:name="com.android.oem.tokens" android:required="false"/>
         <provider android:name="com.android.car.carlauncher.calmmode.CalmModeQCProvider"
+                 tools:node="remove"/>
+        <receiver android:name="com.android.car.carlauncher.widgets.system.tirepressure.TirePressureWidgetProvider"
+                 android:featureFlag="com.android.car.carlauncher.system_widgets"
                  tools:node="remove"/>
     </application>
 

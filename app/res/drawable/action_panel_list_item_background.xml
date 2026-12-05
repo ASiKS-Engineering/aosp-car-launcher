@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="@color/car_ui_ripple_color">
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="?oemShapeCornerMedium"/>
+            <solid android:color="?oemColorSurfaceContainerHigh"/>
+        </shape>
+    </item>
+</ripple>

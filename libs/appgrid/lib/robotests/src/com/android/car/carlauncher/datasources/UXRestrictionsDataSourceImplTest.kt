@@ -23,9 +23,8 @@ import android.car.testapi.FakeCar
 import android.content.Context
 import android.media.session.MediaSessionManager
 import androidx.test.core.app.ApplicationProvider
+import com.google.common.truth.Truth.assertThat
 import java.lang.reflect.Field
-import junit.framework.TestCase.assertEquals
-import junit.framework.TestCase.assertFalse
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.cancelChildren
 import kotlinx.coroutines.flow.toList
@@ -103,7 +102,7 @@ class UXRestrictionsDataSourceImplTest {
 
             // Asserts initial value of the DO(Distraction Optimization) as false and updated
             // callback as true.
-            assertEquals(listOf(false, true), outputFlows)
+            assertThat(outputFlows).containsExactly(false, true).inOrder()
         }
 
     @OptIn(ExperimentalCoroutinesApi::class)
@@ -131,7 +130,7 @@ class UXRestrictionsDataSourceImplTest {
 
         // Asserts initial value of the DO(Distraction Optimization) as false and updated
         // callback as false.
-        assertEquals(listOf(false, false), outputFlows)
+        assertThat(outputFlows).containsExactly(false, false).inOrder()
     }
 
     @OptIn(ExperimentalCoroutinesApi::class)
@@ -155,6 +154,6 @@ class UXRestrictionsDataSourceImplTest {
         coroutineContext.cancelChildren()
         advanceUntilIdle()
 
-        assertFalse(carUxRestrictionsController.isListenerRegistered)
+        assertThat(carUxRestrictionsController.isListenerRegistered).isFalse()
     }
 }

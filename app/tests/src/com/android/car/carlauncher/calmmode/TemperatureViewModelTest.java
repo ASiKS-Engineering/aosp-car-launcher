@@ -16,8 +16,7 @@
 
 package com.android.car.carlauncher.calmmode;
 
-import static junit.framework.Assert.assertEquals;
-import static junit.framework.Assert.assertNotNull;
+import static com.google.common.truth.Truth.assertThat;
 
 import static org.junit.Assert.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
@@ -151,10 +150,12 @@ public class TemperatureViewModelTest extends AbstractExtendedMockitoTestCase {
 
     @Test
     public void testGetCarPropertyValue_notNull() {
-        assertNotNull(mTemperatureViewModel.getCarPropertyValue(
-                        VehiclePropertyIds.ENV_OUTSIDE_TEMPERATURE));
-        assertNotNull(mTemperatureViewModel.getCarPropertyValue(
-                        VehiclePropertyIds.HVAC_TEMPERATURE_DISPLAY_UNITS));
+        assertThat(mTemperatureViewModel.getCarPropertyValue(
+                        VehiclePropertyIds.ENV_OUTSIDE_TEMPERATURE))
+                .isNotNull();
+        assertThat(mTemperatureViewModel.getCarPropertyValue(
+                        VehiclePropertyIds.HVAC_TEMPERATURE_DISPLAY_UNITS))
+                .isNotNull();
     }
 
     @Test
@@ -165,11 +166,11 @@ public class TemperatureViewModelTest extends AbstractExtendedMockitoTestCase {
 
         mTemperatureViewModel.handleUnitChange(mUnitCarPropVal);
 
-        assertNotNull(mTemperatureViewModel.getTemperatureData().getValue());
-        assertEquals(TEST_OUTSIDE_TEMPERATURE_F,
-                mTemperatureViewModel.getTemperatureData().getValue().getValue());
-        assertEquals(MeasureUnit.FAHRENHEIT,
-                mTemperatureViewModel.getTemperatureData().getValue().getUnit());
+        assertThat(mTemperatureViewModel.getTemperatureData().getValue()).isNotNull();
+        assertThat(mTemperatureViewModel.getTemperatureData().getValue().getValue())
+                .isEqualTo(TEST_OUTSIDE_TEMPERATURE_F);
+        assertThat(mTemperatureViewModel.getTemperatureData().getValue().getUnit())
+                .isEqualTo(MeasureUnit.FAHRENHEIT);
     }
 
     @Test
@@ -182,11 +183,11 @@ public class TemperatureViewModelTest extends AbstractExtendedMockitoTestCase {
 
         mTemperatureViewModel.handleUnitChange(mUnitCarPropVal);
 
-        assertNotNull(mTemperatureViewModel.getTemperatureData().getValue());
-        assertEquals(TEST_OUTSIDE_TEMPERATURE_C,
-                mTemperatureViewModel.getTemperatureData().getValue().getValue());
-        assertEquals(MeasureUnit.CELSIUS,
-                mTemperatureViewModel.getTemperatureData().getValue().getUnit());
+        assertThat(mTemperatureViewModel.getTemperatureData().getValue()).isNotNull();
+        assertThat(mTemperatureViewModel.getTemperatureData().getValue().getValue())
+                .isEqualTo(TEST_OUTSIDE_TEMPERATURE_C);
+        assertThat(mTemperatureViewModel.getTemperatureData().getValue().getUnit())
+                .isEqualTo(MeasureUnit.CELSIUS);
     }
 
     @Test
@@ -197,11 +198,11 @@ public class TemperatureViewModelTest extends AbstractExtendedMockitoTestCase {
 
         mTemperatureViewModel.handleUnitChange(mUnitCarPropVal);
 
-        assertNotNull(mTemperatureViewModel.getTemperatureData().getValue());
-        assertEquals(TEST_OUTSIDE_TEMPERATURE_C,
-                mTemperatureViewModel.getTemperatureData().getValue().getValue());
-        assertEquals(MeasureUnit.CELSIUS,
-                mTemperatureViewModel.getTemperatureData().getValue().getUnit());
+        assertThat(mTemperatureViewModel.getTemperatureData().getValue()).isNotNull();
+        assertThat(mTemperatureViewModel.getTemperatureData().getValue().getValue())
+                .isEqualTo(TEST_OUTSIDE_TEMPERATURE_C);
+        assertThat(mTemperatureViewModel.getTemperatureData().getValue().getUnit())
+                .isEqualTo(MeasureUnit.CELSIUS);
     }
 
     @Test
@@ -211,9 +212,9 @@ public class TemperatureViewModelTest extends AbstractExtendedMockitoTestCase {
 
         mTemperatureViewModel.onChangeEvent(mValueCarPropVal);
 
-        assertNotNull(mTemperatureViewModel.getTemperatureData().getValue());
-        assertEquals(testValueUpdate,
-                mTemperatureViewModel.getTemperatureData().getValue().getValue());
+        assertThat(mTemperatureViewModel.getTemperatureData().getValue()).isNotNull();
+        assertThat(mTemperatureViewModel.getTemperatureData().getValue().getValue())
+                .isEqualTo(testValueUpdate);
     }
 
 }

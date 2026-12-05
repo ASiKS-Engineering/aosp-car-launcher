@@ -27,4 +27,12 @@
     <string name="banner_title_text" msgid="8827498256184464356">"वापरकर्ता ToS बंद केलेली अ‍ॅप्स वापरण्यासाठी, वापरकर्ता ToS ला सहमती द्या"</string>
     <string name="banner_review_button_text" msgid="369410598918950148">"पुनरावलोकन करा"</string>
     <string name="banner_dismiss_button_text" msgid="5389352614429069562">"आता नाही"</string>
+    <string name="search_hint" msgid="4751920446006586826">"शोधा"</string>
+    <string name="category_all" msgid="1135822086581481554">"सर्व"</string>
+    <string name="category_media" msgid="3469976756290834952">"मीडिया आणि ऑडिओ"</string>
+    <string name="category_navigation" msgid="2355628569815818384">"नेव्हिगेशन"</string>
+    <string name="category_communication" msgid="4728997594188486016">"संवाद"</string>
+    <string name="category_games" msgid="4469408921693105027">"गेम"</string>
+    <string name="category_marketplace" msgid="6132889900158811768">"अ‍ॅप स्टोअर"</string>
+    <string name="store_button_text" msgid="7479174262874069539">"आणखी अ‍ॅप्स"</string>
 </resources>

@@ -27,4 +27,12 @@
     <string name="banner_title_text" msgid="8827498256184464356">"பயனர் சேவை விதிமுறைகள் (TOS) முடக்கப்பட்ட ஆப்ஸைப் பயன்படுத்த, அதன் விதிமுறைகளை ஏற்றுக்கொள்ளுங்கள்"</string>
     <string name="banner_review_button_text" msgid="369410598918950148">"பாருங்கள்"</string>
     <string name="banner_dismiss_button_text" msgid="5389352614429069562">"இப்போது வேண்டாம்"</string>
+    <string name="search_hint" msgid="4751920446006586826">"தேடுக"</string>
+    <string name="category_all" msgid="1135822086581481554">"அனைத்தும்"</string>
+    <string name="category_media" msgid="3469976756290834952">"மீடியா &amp; ஆடியோ"</string>
+    <string name="category_navigation" msgid="2355628569815818384">"வழிசெலுத்தல்"</string>
+    <string name="category_communication" msgid="4728997594188486016">"தகவல்தொடர்பு"</string>
+    <string name="category_games" msgid="4469408921693105027">"கேம்கள்"</string>
+    <string name="category_marketplace" msgid="6132889900158811768">"ஆப்ஸ்டோர்"</string>
+    <string name="store_button_text" msgid="7479174262874069539">"கூடுதல் ஆப்ஸ்"</string>
 </resources>

@@ -19,6 +19,8 @@
     xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="app_title" msgid="1056886619192068947">"Automašīnas palaišanas programma"</string>
     <string name="default_media_song_title" msgid="7837564242036091946"></string>
+    <string name="flexible_control_bar_default_song_title" msgid="8418213456162382595">"Gatavs atskaņošanai"</string>
+    <string name="flexible_control_bar_default_song_subtitle" msgid="4224524831042946699">"Sākt mūzikas vai raidierakstu atskaņošanu"</string>
     <string name="tap_for_more_info_text" msgid="4240146824238692769">"Pieskarieties kartītei, lai iegūtu plašāku informāciju"</string>
     <string name="tap_to_launch_text" msgid="7150379866796152196">"Pieskarieties kartītei, lai palaistu"</string>
     <string name="ongoing_call_duration_text_separator" msgid="2140398350095052096">" • "</string>
@@ -39,4 +41,35 @@
     <string name="media_card_history_header_title" msgid="8337396297165848931">"Multivides avots"</string>
     <string name="map_tos_review_button_text" msgid="5609545803755287215">"Pakalpojums Maps ir atspējots. Nav sniegta piekrišana pakalpojumu sniegšanas noteikumiem."</string>
     <string name="map_tos_review_button_distraction_optimized_text" msgid="2126379934796527013">"Pakalpojums Maps ir atspējots. Pārskatiet pēc brauciena pabeigšanas."</string>
+    <string name="widget_picker_title" msgid="449760790234863837">"Logrīki"</string>
+    <string name="create_widget" msgid="521424301255186323">"Izveidot"</string>
+    <string name="widget_preview_description" msgid="1245141919493692088">"Logrīka priekšskatījums"</string>
+    <string name="widget_picker_filter_icon_description" msgid="916424504187237034">"Filtru ikona"</string>
+    <string name="control_bar_debug_title" msgid="1983342149631149548">"Adaptīvās vadības joslas smilškaste"</string>
+    <string name="control_bar_debug_dialer_mode" msgid="2592078052162531629">"Tālruņa režīms"</string>
+    <string name="control_bar_debug_width_format" msgid="3677494656412751007">"Platums: %1$ddp"</string>
+    <string name="control_bar_debug_height_format" msgid="9127482513434615159">"Augstums: %1$ddp"</string>
+    <string name="control_bar_placeholder_title" msgid="3771517691829747052">"Vadības josla"</string>
+    <string name="control_bar_placeholder_initializing" msgid="3930228378213473142">"Notiek izmēru inicializēšana…"</string>
+    <string name="tap_to_bind_widget" msgid="6339432516381674376">"Pieskarieties, lai piešķirtu atļauju"</string>
+    <string name="tap_to_configure_widget" msgid="7732960293631557803">"Pieskarieties, lai konfigurētu logrīku"</string>
+    <string name="widget_placeholder_title" msgid="7030843795824473042">"Nepieciešama logrīka iestatīšana"</string>
+    <string name="widget_placeholder_icon_desc" msgid="5320842276456659">"Ikona, kas norāda, ka nepieciešama logrīka iestatīšana"</string>
+    <string name="add_widget_text" msgid="6861805428911461060">"Pievienot logrīku"</string>
+    <string name="remove_widget" msgid="7886903849106228471">"Noņemt logrīku"</string>
+    <string name="dismiss_overlay" msgid="2473522464175509842">"Nerādīt pārklājumu"</string>
+    <string name="widget_pinning_dialog_title" msgid="7256971582375604707">"Vai piespraust logrīku sākuma ekrānam?"</string>
+    <string name="widget_pinning_dialog_text" msgid="7372355677721662170">"Vai vēlaties pievienot %1$s (no %2$s) sākuma ekrānam?"</string>
+    <string name="widget_pinning_dialog_add" msgid="750634224951152936">"Pievienot"</string>
+    <string name="widget_pinning_dialog_cancel" msgid="7415777682495171860">"Atcelt"</string>
+    <string name="control_bar_dialer_hang_up_description" msgid="2862076586341802125">"Beigt zvanu"</string>
+    <string name="control_bar_dialer_mute_description" msgid="4812690125599987437">"Izslēgt skaņu"</string>
+    <string name="control_bar_dialer_dialpad_description" msgid="6554188486999918028">"Cipartastatūra"</string>
+    <string name="resize_handle_top_description" msgid="878715141608159610">"Mainīt logrīka lielumu no augšas"</string>
+    <string name="resize_handle_bottom_description" msgid="1655017142848000808">"Mainīt logrīka lielumu no apakšas"</string>
+    <string name="resize_handle_left_description" msgid="5467548843959068861">"Mainīt logrīka lielumu no kreisās puses"</string>
+    <string name="resize_handle_right_description" msgid="7063193051094484674">"Mainīt logrīka lielumu no labās puses"</string>
+    <string name="widget_category_vehicle" msgid="6258861640891711340">"Transportlīdzeklis"</string>
+    <string name="widget_tire_pressure_unit" msgid="6566405343063238917">"PSI"</string>
+    <string name="widget_tire_pressure_error" msgid="7322595776960918692">"Nevar sazināties ar automašīnu"</string>
 </resources>

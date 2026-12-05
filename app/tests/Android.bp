@@ -50,6 +50,7 @@ android_test {
         "androidx.test.espresso.contrib",
         "androidx.test.espresso.intents",
         "androidx.test.ext.junit",
+        "androidx.arch.core_core-testing",
         "androidx.fragment_fragment-testing",
         "hamcrest-library",
         "mockito-kotlin2",
@@ -58,6 +59,7 @@ android_test {
         "testables",
         "CarLauncher-core",
         "flag-junit",
+        "oem-token-lib",
     ],
 
     enforce_uses_libs: false,
@@ -88,6 +90,9 @@ android_test {
     test_suites: [
         "automotive-tests",
         "device-tests",
+    ],
+    flags_packages: [
+        "car_launcher_flags",
     ],
     // TODO(b/319708040): re-enable use_resource_processor
     use_resource_processor: false,

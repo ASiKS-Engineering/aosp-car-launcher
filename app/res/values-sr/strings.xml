@@ -19,6 +19,8 @@
     xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="app_title" msgid="1056886619192068947">"Покретач за аутомобиле"</string>
     <string name="default_media_song_title" msgid="7837564242036091946"></string>
+    <string name="flexible_control_bar_default_song_title" msgid="8418213456162382595">"Спремни сте за игру"</string>
+    <string name="flexible_control_bar_default_song_subtitle" msgid="4224524831042946699">"Почните да пуштате музику или подкасте"</string>
     <string name="tap_for_more_info_text" msgid="4240146824238692769">"Додирните картицу за више информација"</string>
     <string name="tap_to_launch_text" msgid="7150379866796152196">"Додирните картицу да бисте покренули услугу"</string>
     <string name="ongoing_call_duration_text_separator" msgid="2140398350095052096">" • "</string>
@@ -39,4 +41,35 @@
     <string name="media_card_history_header_title" msgid="8337396297165848931">"Извор медија"</string>
     <string name="map_tos_review_button_text" msgid="5609545803755287215">"Мапе су онемогућене. Нисте прихватили услове коришћења"</string>
     <string name="map_tos_review_button_distraction_optimized_text" msgid="2126379934796527013">"Мапе су онемогућене. Оцените после вожње."</string>
+    <string name="widget_picker_title" msgid="449760790234863837">"Виџети"</string>
+    <string name="create_widget" msgid="521424301255186323">"Направи"</string>
+    <string name="widget_preview_description" msgid="1245141919493692088">"Приказ виџета"</string>
+    <string name="widget_picker_filter_icon_description" msgid="916424504187237034">"Икона филтера"</string>
+    <string name="control_bar_debug_title" msgid="1983342149631149548">"Playground за прилагодљиву контролну траку"</string>
+    <string name="control_bar_debug_dialer_mode" msgid="2592078052162531629">"Режим телефона"</string>
+    <string name="control_bar_debug_width_format" msgid="3677494656412751007">"Ширина: %1$ddp"</string>
+    <string name="control_bar_debug_height_format" msgid="9127482513434615159">"Висина: %1$ddp"</string>
+    <string name="control_bar_placeholder_title" msgid="3771517691829747052">"Контролна трака"</string>
+    <string name="control_bar_placeholder_initializing" msgid="3930228378213473142">"Величина се покреће…"</string>
+    <string name="tap_to_bind_widget" msgid="6339432516381674376">"Додирните да бисте дали дозволу"</string>
+    <string name="tap_to_configure_widget" msgid="7732960293631557803">"Додирните да бисте конфигурисали виџет"</string>
+    <string name="widget_placeholder_title" msgid="7030843795824473042">"Потребно је подешавање виџета"</string>
+    <string name="widget_placeholder_icon_desc" msgid="5320842276456659">"Икона која означава да је потребно подешавање виџета"</string>
+    <string name="add_widget_text" msgid="6861805428911461060">"Додај виџет"</string>
+    <string name="remove_widget" msgid="7886903849106228471">"Уклони виџет"</string>
+    <string name="dismiss_overlay" msgid="2473522464175509842">"Одбаци преклопни елемент"</string>
+    <string name="widget_pinning_dialog_title" msgid="7256971582375604707">"Желите да закачите виџет на почетну страницу?"</string>
+    <string name="widget_pinning_dialog_text" msgid="7372355677721662170">"Желите да додате %1$s (са %2$s) на почетни екран?"</string>
+    <string name="widget_pinning_dialog_add" msgid="750634224951152936">"Додај"</string>
+    <string name="widget_pinning_dialog_cancel" msgid="7415777682495171860">"Откажи"</string>
+    <string name="control_bar_dialer_hang_up_description" msgid="2862076586341802125">"Заврши позив"</string>
+    <string name="control_bar_dialer_mute_description" msgid="4812690125599987437">"Искључи звук"</string>
+    <string name="control_bar_dialer_dialpad_description" msgid="6554188486999918028">"Нумеричка тастатура"</string>
+    <string name="resize_handle_top_description" msgid="878715141608159610">"Промени величину виџета на врху"</string>
+    <string name="resize_handle_bottom_description" msgid="1655017142848000808">"Промени величину виџета у доњем делу"</string>
+    <string name="resize_handle_left_description" msgid="5467548843959068861">"Промени величину виџета улево"</string>
+    <string name="resize_handle_right_description" msgid="7063193051094484674">"Промени величину виџета удесно"</string>
+    <string name="widget_category_vehicle" msgid="6258861640891711340">"Возило"</string>
+    <string name="widget_tire_pressure_unit" msgid="6566405343063238917">"PSI"</string>
+    <string name="widget_tire_pressure_error" msgid="7322595776960918692">"Комуникација са аутомобилом није успела"</string>
 </resources>

@@ -19,9 +19,9 @@ package com.android.car.carlauncher.homescreen.controlbar;
 import android.telecom.Call;
 
 import com.android.car.carlauncher.R;
-import com.android.car.carlauncher.homescreen.audio.InCallServiceManagerProvider;
 import com.android.car.carlauncher.homescreen.audio.InCallViewModel;
 import com.android.car.carlauncher.homescreen.ui.DescriptiveTextWithControlsView;
+import com.android.car.carlauncher.telecom.InCallServiceManagerProvider;
 import com.android.car.telephony.calling.InCallServiceManager;
 import com.android.car.telephony.common.CallDetail;
 import com.android.internal.util.ArrayUtils;
@@ -51,7 +51,7 @@ public class DialerCardModel extends InCallViewModel {
         CallDetail callDetails = CallDetail.fromTelecomCallDetail(call.getDetails());
         mAvailableRoutes = icsManager.getSupportedAudioRoute(callDetails);
         mActiveRoute = icsManager.getAudioRoute(
-                CallDetail.fromTelecomCallDetail(call.getDetails()).getScoState());
+                CallDetail.fromTelecomCallDetail(call.getDetails()).getBluetoothAudioRoute());
         super.handleActiveCall(call);
     }
 

@@ -152,6 +152,7 @@ public class AppGridRecyclerView extends RecyclerView implements DimensionUpdate
     protected void forceAttachAdapter(int numOfRows, int numOfCols) {
         mNumOfRows = numOfRows;
         mNumOfCols = numOfCols;
+        mPageIndexingHelper = new PageIndexingHelper(mNumOfCols, mNumOfRows, mPageOrientation);
         super.setAdapter(mAdapter);
     }
 
@@ -182,9 +183,11 @@ public class AppGridRecyclerView extends RecyclerView implements DimensionUpdate
             removeItemDecoration(mPageMarginDecoration);
         }
         mPageIndexingHelper = new PageIndexingHelper(mNumOfCols, mNumOfRows, mPageOrientation);
-        mPageMarginDecoration = new PageMarginDecoration(pageDimens.marginHorizontalPx,
-                pageDimens.marginVerticalPx, mPageIndexingHelper);
-        addItemDecoration(mPageMarginDecoration);
+        if (getContext().getResources().getBoolean(R.bool.config_enable_page_snapping)) {
+            mPageMarginDecoration = new PageMarginDecoration(pageDimens.marginHorizontalPx,
+                    pageDimens.marginVerticalPx, mPageIndexingHelper);
+            addItemDecoration(mPageMarginDecoration);
+        }
         // Now attach adapter to the recyclerView, after dimens are updated.
         super.setAdapter(mAdapter);
         return false;

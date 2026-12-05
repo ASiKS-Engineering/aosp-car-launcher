@@ -19,6 +19,8 @@
     xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="app_title" msgid="1056886619192068947">"車用ランチャー"</string>
     <string name="default_media_song_title" msgid="7837564242036091946"></string>
+    <string name="flexible_control_bar_default_song_title" msgid="8418213456162382595">"再生準備完了"</string>
+    <string name="flexible_control_bar_default_song_subtitle" msgid="4224524831042946699">"音楽やポッドキャストの再生を開始"</string>
     <string name="tap_for_more_info_text" msgid="4240146824238692769">"カードをタップして詳細を確認"</string>
     <string name="tap_to_launch_text" msgid="7150379866796152196">"カードをタップして起動"</string>
     <string name="ongoing_call_duration_text_separator" msgid="2140398350095052096">" • "</string>
@@ -39,4 +41,35 @@
     <string name="media_card_history_header_title" msgid="8337396297165848931">"メディアソース"</string>
     <string name="map_tos_review_button_text" msgid="5609545803755287215">"マップが無効になっています。利用規約に同意していません。"</string>
     <string name="map_tos_review_button_distraction_optimized_text" msgid="2126379934796527013">"マップが無効になっています。運転後に確認してください。"</string>
+    <string name="widget_picker_title" msgid="449760790234863837">"ウィジェット"</string>
+    <string name="create_widget" msgid="521424301255186323">"作成"</string>
+    <string name="widget_preview_description" msgid="1245141919493692088">"ウィジェットのプレビュー"</string>
+    <string name="widget_picker_filter_icon_description" msgid="916424504187237034">"フィルタ アイコン"</string>
+    <string name="control_bar_debug_title" msgid="1983342149631149548">"レスポンシブ コントロール バー プレイグラウンド"</string>
+    <string name="control_bar_debug_dialer_mode" msgid="2592078052162531629">"電話モード"</string>
+    <string name="control_bar_debug_width_format" msgid="3677494656412751007">"幅: %1$ddp"</string>
+    <string name="control_bar_debug_height_format" msgid="9127482513434615159">"高さ: %1$ddp"</string>
+    <string name="control_bar_placeholder_title" msgid="3771517691829747052">"コントロール バー"</string>
+    <string name="control_bar_placeholder_initializing" msgid="3930228378213473142">"サイズを初期化しています..."</string>
+    <string name="tap_to_bind_widget" msgid="6339432516381674376">"アクセスを許可するにはタップしてください"</string>
+    <string name="tap_to_configure_widget" msgid="7732960293631557803">"ウィジェットを設定するにはタップしてください"</string>
+    <string name="widget_placeholder_title" msgid="7030843795824473042">"ウィジェットの設定が必要です"</string>
+    <string name="widget_placeholder_icon_desc" msgid="5320842276456659">"ウィジェットの設定が必要なアイコン"</string>
+    <string name="add_widget_text" msgid="6861805428911461060">"ウィジェットを追加"</string>
+    <string name="remove_widget" msgid="7886903849106228471">"ウィジェットを削除"</string>
+    <string name="dismiss_overlay" msgid="2473522464175509842">"オーバーレイを閉じる"</string>
+    <string name="widget_pinning_dialog_title" msgid="7256971582375604707">"ウィジェットをホームに固定しますか？"</string>
+    <string name="widget_pinning_dialog_text" msgid="7372355677721662170">"%1$s（%2$s）をホーム画面に追加しますか？"</string>
+    <string name="widget_pinning_dialog_add" msgid="750634224951152936">"追加"</string>
+    <string name="widget_pinning_dialog_cancel" msgid="7415777682495171860">"キャンセル"</string>
+    <string name="control_bar_dialer_hang_up_description" msgid="2862076586341802125">"通話を終了"</string>
+    <string name="control_bar_dialer_mute_description" msgid="4812690125599987437">"ミュート"</string>
+    <string name="control_bar_dialer_dialpad_description" msgid="6554188486999918028">"キーパッド"</string>
+    <string name="resize_handle_top_description" msgid="878715141608159610">"ウィジェットの上側をサイズ変更"</string>
+    <string name="resize_handle_bottom_description" msgid="1655017142848000808">"ウィジェットの下側をサイズ変更"</string>
+    <string name="resize_handle_left_description" msgid="5467548843959068861">"ウィジェットの左側をサイズ変更"</string>
+    <string name="resize_handle_right_description" msgid="7063193051094484674">"ウィジェットの右側をサイズ変更"</string>
+    <string name="widget_category_vehicle" msgid="6258861640891711340">"車両"</string>
+    <string name="widget_tire_pressure_unit" msgid="6566405343063238917">"PSI"</string>
+    <string name="widget_tire_pressure_error" msgid="7322595776960918692">"車と通信できません"</string>
 </resources>

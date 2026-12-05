@@ -108,6 +108,7 @@ class ControlCenterMirroringDataSourceImpl(
     private val bindService: (Intent, MirroringServiceConnection, flags: Int) -> Unit,
     private val unBindService: (MirroringServiceConnection) -> Unit,
     private val packageManager: PackageManager,
+    private val contextPackageName: String,
     private val bgDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) : ControlCenterMirroringDataSource {
 
@@ -163,6 +164,22 @@ class ControlCenterMirroringDataSourceImpl(
                         bundle.getString(mirroringRedirectUriKey),
                         Intent.URI_INTENT_SCHEME
                     )
+                    // Sanitize the intent
+                    val mirroringServicePkgName = resources.getString(
+                        R.string.config_msg_mirroring_service_pkg_name
+                    )
+                    mirroringIntentRedirect.setPackage(mirroringServicePkgName)
+                    // Ensure the intent targets the mirroring service package
+                    val targetPkg = mirroringIntentRedirect.component?.packageName
+                    if (mirroringIntentRedirect.component != null &&
+                        targetPkg != mirroringServicePkgName
+                    ) {
+                        Log.w(TAG, "Mirroring intent targets untrusted package: $targetPkg")
+                        return
+                    }
+                    // Explicit intents from the mirroring service should not have a selector
+                    mirroringIntentRedirect.selector = null
+
                     producerScope.trySend(
                         MirroringPackageData(
                             mirroringPackageName,
@@ -216,11 +233,17 @@ class ControlCenterMirroringDataSourceImpl(
     ) {
         try {
             val intent = Intent()
+            val servicePkgName = resources.getString(R.string.config_msg_mirroring_service_pkg_name)
             intent.component = ComponentName(
-                resources.getString(R.string.config_msg_mirroring_service_pkg_name),
+                servicePkgName,
                 resources.getString(R.string.config_msg_mirroring_service_class_name)
             )
             if (packageManager.resolveService(intent, 0) != null) {
+                if (packageManager.checkSignatures(contextPackageName, servicePkgName)
+                    != PackageManager.SIGNATURE_MATCH) {
+                    Log.w(TAG, "Mirroring service has mismatched signature: $servicePkgName")
+                    return
+                }
                 bindService(
                     intent,
                     mirroringConnectionService,

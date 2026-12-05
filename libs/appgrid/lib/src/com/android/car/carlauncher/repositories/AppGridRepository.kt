@@ -17,6 +17,7 @@
 package com.android.car.carlauncher.repositories
 
 import android.Manifest.permission.MANAGE_OWN_CALLS
+import android.annotation.FlaggedApi
 import android.content.ComponentName
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -27,8 +28,11 @@ import android.os.UserManager
 import android.util.Log
 import com.android.car.carlauncher.AppItem
 import com.android.car.carlauncher.AppMetaData
+import com.android.car.carlauncher.Flags
+import com.android.car.carlauncher.datasources.AppCategoryDataSource
 import com.android.car.carlauncher.datasources.AppOrderDataSource
 import com.android.car.carlauncher.datasources.AppOrderDataSource.AppOrderInfo
+import com.android.car.carlauncher.datasources.Category
 import com.android.car.carlauncher.datasources.ControlCenterMirroringDataSource
 import com.android.car.carlauncher.datasources.LauncherActivitiesDataSource
 import com.android.car.carlauncher.datasources.MediaTemplateAppsDataSource
@@ -48,6 +52,8 @@ import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.emptyFlow
+import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 
@@ -60,6 +66,20 @@ interface AppGridRepository {
      * @return A Flow emitting a list of AppItem objects.
      */
     fun getAllAppsList(): Flow<List<AppItem>>
+
+    /**
+     * Returns a flow of active categories available to the launcher.
+     */
+    fun getCategories(): Flow<List<Category>>
+
+    /**
+     * Dynamically filters and emits a combined flow of app items based on category
+     * and query updates.
+     */
+    fun getAppList(
+        selectedCategoryFlow: Flow<Category>,
+        searchQueryFlow: Flow<String>
+    ): Flow<List<AppItem>>
 
     /**
      * Provides a flow indicating whether distraction optimization is required for the device.
@@ -112,6 +132,7 @@ class AppGridRepositoryImpl(
     private val controlCenterMirroring: ControlCenterMirroringDataSource,
     private val uxRestriction: UXRestrictionDataSource,
     private val appOrder: AppOrderDataSource,
+    private val appCategoryDataSource: AppCategoryDataSource,
     private val packageManager: PackageManager,
     private val appLaunchFactory: AppLaunchProviderFactory,
     private val appShortcutsFactory: AppShortcutsFactory,
@@ -121,6 +142,14 @@ class AppGridRepositoryImpl(
 
     private val isVisibleBackgroundUser = !userManager.isUserForeground &&
             userManager.isUserVisible && !userManager.isProfile
+
+    private val categoryMappingFlow: Flow<Map<String, Category>> = combine(
+        getAllAppsList(),
+        getMediaAppsList()
+    ) { _, mediaApps ->
+        val mediaPackages = mediaApps.map { it.packageName }
+        appCategoryDataSource.getAppCategoryMapping(mediaPackages)
+    }.flowOn(bgDispatcher).distinctUntilChanged()
 
     /**
      * Provides a flow of all apps in the app grid.
@@ -151,6 +180,51 @@ class AppGridRepositoryImpl(
                     it.redirectIntent = null
                 }
                 it.toAppItem(isDistractionOptimized(it.componentName, it.launchActionType == MEDIA))
+            }
+        }.flowOn(bgDispatcher).distinctUntilChanged()
+    }
+
+    @FlaggedApi(Flags.FLAG_ENABLE_PRISM_APPGRID_FEATURES)
+    override fun getCategories(): Flow<List<Category>> {
+        if (!Flags.enablePrismAppgridFeatures()) {
+            Log.w(TAG, "getCategories API called but Prism features are disabled")
+            return emptyFlow()
+        }
+        return flow {
+            emit(appCategoryDataSource.getAvailableCategories())
+        }.flowOn(bgDispatcher)
+    }
+
+    @FlaggedApi(Flags.FLAG_ENABLE_PRISM_APPGRID_FEATURES)
+    override fun getAppList(
+        selectedCategoryFlow: Flow<Category>,
+        searchQueryFlow: Flow<String>
+    ): Flow<List<AppItem>> {
+        if (!Flags.enablePrismAppgridFeatures()) {
+            Log.w(
+                TAG,
+                "getAppList(selectedCategory, searchQuery) called but Prism features are disabled"
+            )
+            return emptyFlow()
+        }
+
+        return combine(
+            getAllAppsList(),
+            categoryMappingFlow,
+            selectedCategoryFlow,
+            searchQueryFlow
+        ) { allApps, categoryMapping, selectedCategory, searchQuery ->
+            allApps.filter { app ->
+                // 1. Filter by category
+                val appCategory = categoryMapping[app.packageName] ?: Category.All
+                val matchesCategory = selectedCategory == Category.All ||
+                    appCategory == selectedCategory
+
+                // 2. Filter by search query
+                val matchesQuery = searchQuery.isBlank() ||
+                    app.displayName.toString().contains(searchQuery, ignoreCase = true)
+
+                matchesCategory && matchesQuery
             }
         }.flowOn(bgDispatcher).distinctUntilChanged()
     }

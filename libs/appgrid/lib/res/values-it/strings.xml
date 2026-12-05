@@ -27,4 +27,12 @@
     <string name="banner_title_text" msgid="8827498256184464356">"Per usare le app disattivate in relazione ai TdS per l\'utente, acconsenti ai TdS per l\'utente"</string>
     <string name="banner_review_button_text" msgid="369410598918950148">"Controlla"</string>
     <string name="banner_dismiss_button_text" msgid="5389352614429069562">"Non ora"</string>
+    <string name="search_hint" msgid="4751920446006586826">"Cerca"</string>
+    <string name="category_all" msgid="1135822086581481554">"Tutte"</string>
+    <string name="category_media" msgid="3469976756290834952">"Audio e contenuti multimediali"</string>
+    <string name="category_navigation" msgid="2355628569815818384">"Navigazione"</string>
+    <string name="category_communication" msgid="4728997594188486016">"Comunicazione"</string>
+    <string name="category_games" msgid="4469408921693105027">"Giochi"</string>
+    <string name="category_marketplace" msgid="6132889900158811768">"Store"</string>
+    <string name="store_button_text" msgid="7479174262874069539">"Altre app"</string>
 </resources>

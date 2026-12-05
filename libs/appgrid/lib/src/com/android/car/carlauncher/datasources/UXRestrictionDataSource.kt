@@ -24,7 +24,6 @@ import android.content.res.Resources
 import android.media.session.MediaSessionManager
 import android.util.Log
 import androidx.lifecycle.asFlow
-import com.android.car.carlauncher.Flags
 import com.android.car.carlauncher.MediaSessionUtils
 import com.android.car.carlaunchercommon.R
 import kotlinx.coroutines.CoroutineDispatcher
@@ -96,9 +95,7 @@ class UXRestrictionDataSourceImpl(
 
     override fun isDistractionOptimized():
             Flow<(componentName: ComponentName, isMedia: Boolean) -> Boolean> {
-        if (!(Flags.mediaSessionCard() &&
-                    resources.getBoolean(R.bool.config_enableMediaSessionAppsWhileDriving))
-        ) {
+        if (!resources.getBoolean(R.bool.config_enableMediaSessionAppsWhileDriving)) {
             return flowOf(fun(componentName: ComponentName, isMedia: Boolean): Boolean {
                 return isMedia || (carPackageManager.isActivityDistractionOptimized(
                     componentName.packageName,

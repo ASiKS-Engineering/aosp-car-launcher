@@ -27,4 +27,12 @@
     <string name="banner_title_text" msgid="8827498256184464356">"Ak chcete používať aplikácie deaktivované na základe zmluvných podmienok pre používateľov, vyjadrite súhlas so zmluvnými podmienkami pre používateľov"</string>
     <string name="banner_review_button_text" msgid="369410598918950148">"Skontrolovať"</string>
     <string name="banner_dismiss_button_text" msgid="5389352614429069562">"Teraz nie"</string>
+    <string name="search_hint" msgid="4751920446006586826">"Hľadajte"</string>
+    <string name="category_all" msgid="1135822086581481554">"Všetko"</string>
+    <string name="category_media" msgid="3469976756290834952">"Médiá a zvuk"</string>
+    <string name="category_navigation" msgid="2355628569815818384">"Navigácia"</string>
+    <string name="category_communication" msgid="4728997594188486016">"Komunikácia"</string>
+    <string name="category_games" msgid="4469408921693105027">"Hry"</string>
+    <string name="category_marketplace" msgid="6132889900158811768">"Obchod s aplikáciami"</string>
+    <string name="store_button_text" msgid="7479174262874069539">"Ďalšie aplikácie"</string>
 </resources>

@@ -20,7 +20,7 @@ import com.android.car.carlauncher.LauncherItemProto
 import com.android.car.carlauncher.LauncherItemProto.LauncherItemMessage
 import com.android.car.carlauncher.datasources.AppOrderDataSource.AppOrderInfo
 import com.android.car.carlauncher.datastore.launcheritem.LauncherItemListSource
-import junit.framework.TestCase.assertEquals
+import com.google.common.truth.Truth.assertThat
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.cancelChildren
 import kotlinx.coroutines.flow.toList
@@ -57,9 +57,9 @@ class AppOrderProtoDataSourceImplTest {
         advanceUntilIdle()
         coroutineContext.cancelChildren()
 
-        assertEquals(1, flows.size)
+        assertThat(flows).hasSize(1)
         verify(launcherItemListSource).readFromFile()
-        assertEquals(emptyList<AppOrderInfo>(), flows[0])
+        assertThat(flows[0]).isEmpty()
     }
 
     @OptIn(ExperimentalCoroutinesApi::class)
@@ -100,9 +100,9 @@ class AppOrderProtoDataSourceImplTest {
         advanceUntilIdle()
         coroutineContext.cancelChildren()
 
-        assertEquals(1, flows.size)
+        assertThat(flows).hasSize(1)
         verify(launcherItemListSource).readFromFile()
-        assertEquals(expectedAppOrder, flows[0])
+        assertThat(flows[0]).isEqualTo(expectedAppOrder)
     }
 
     @OptIn(ExperimentalCoroutinesApi::class)
@@ -141,14 +141,14 @@ class AppOrderProtoDataSourceImplTest {
         advanceUntilIdle()
         coroutineContext.cancelChildren()
 
-        assertEquals(2, savedOrderFlows.size)
-        assertEquals(2, savedOrderComparatorFlows.size)
+        assertThat(savedOrderFlows).hasSize(2)
+        assertThat(savedOrderComparatorFlows).hasSize(2)
         verify(launcherItemListSource, times(2)).readFromFile()
         verify(launcherItemListSource).writeToFile(expectedAppOrderProtoMessage)
         // initial empty app order.
-        assertEquals(emptyList<AppOrderInfo>(), savedOrderFlows[0])
+        assertThat(savedOrderFlows[0]).isEmpty()
         // app order after newly saved order.
-        assertEquals(newSaveOrder, savedOrderFlows[1])
+        assertThat(savedOrderFlows[1]).isEqualTo(newSaveOrder)
     }
 
     @OptIn(ExperimentalCoroutinesApi::class)
@@ -191,9 +191,9 @@ class AppOrderProtoDataSourceImplTest {
         advanceUntilIdle()
         coroutineContext.cancelChildren()
 
-        assertEquals(1, flows.size)
+        assertThat(flows).hasSize(1)
         verify(launcherItemListSource).readFromFile()
-        assertEquals(expectedOrder, appsTobeSorted.sortedWith(flows[0]))
+        assertThat(appsTobeSorted.sortedWith(flows[0])).isEqualTo(expectedOrder)
     }
 
     @OptIn(ExperimentalCoroutinesApi::class)
@@ -236,12 +236,10 @@ class AppOrderProtoDataSourceImplTest {
         advanceUntilIdle()
         coroutineContext.cancelChildren()
 
-        assertEquals(2, savedOrderFlows.size)
-        assertEquals(2, savedOrderComparatorFlows.size)
+        assertThat(savedOrderFlows).hasSize(2)
+        assertThat(savedOrderComparatorFlows).hasSize(2)
         verify(launcherItemListSource).deleteFile()
-        assertEquals(expectedAppOrder, savedOrderFlows[0])
-        assertEquals(expectedAppOrder, savedOrderFlows[0])
-        assertEquals(emptyList<AppOrderInfo>(), savedOrderFlows[1])
-        assertEquals(emptyList<AppOrderInfo>(), savedOrderFlows[1])
+        assertThat(savedOrderFlows[0]).isEqualTo(expectedAppOrder)
+        assertThat(savedOrderFlows[1]).isEmpty()
     }
 }

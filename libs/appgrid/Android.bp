@@ -70,6 +70,9 @@ android_library {
     manifest: "lib/AndroidManifest.xml",
     // TODO(b/319708040): re-enable use_resource_processor
     use_resource_processor: false,
+    flags_packages: [
+        "car_launcher_flags",
+    ],
 }
 
 // Uses test key instead of the regular "platform" key

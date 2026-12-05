@@ -68,8 +68,6 @@ public class InCallViewModelTest {
     @Mock
     private HomeCardInterface.Model.OnModelUpdateListener mOnModelUpdateListener;
 
-    private Call mCall = null;
-
     @Before
     public void setUp() {
         MockitoAnnotations.initMocks(this);

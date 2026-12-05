@@ -20,7 +20,7 @@ import android.content.ComponentName
 import android.content.pm.PackageManager
 import android.content.pm.ResolveInfo
 import android.content.pm.ServiceInfo
-import junit.framework.TestCase.assertEquals
+import com.google.common.truth.Truth.assertThat
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.runTest
@@ -96,7 +96,7 @@ class MediaTemplateAppsDataSourceImplTest {
 
         val expectedMediaList =
             mediaServices.filterIndexed { index, _ -> index != 2 && index != 3 }
-        assertEquals(expectedMediaList, outputMediaServiceInfoList)
+        assertThat(outputMediaServiceInfoList).isEqualTo(expectedMediaList)
     }
 
     @Test
@@ -126,6 +126,6 @@ class MediaTemplateAppsDataSourceImplTest {
                 mediaAppsDataSource.getAllMediaServices(includeCustomMediaPackages = true)
 
             val expectedMediaList = mediaServices.dropLast(1)
-            assertEquals(expectedMediaList, outputMediaServiceInfoList)
+            assertThat(outputMediaServiceInfoList).isEqualTo(expectedMediaList)
         }
 }

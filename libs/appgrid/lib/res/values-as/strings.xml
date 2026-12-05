@@ -27,4 +27,12 @@
     <string name="banner_title_text" msgid="8827498256184464356">"ব্যৱহাৰকাৰীৰ সেৱাৰ চৰ্তাৱলী অক্ষম কৰি থোৱা এপ্‌সমূহ ব্যৱহাৰ কৰিবলৈ, ব্যৱহাৰকাৰীৰ সেৱাৰ চৰ্তাৱলীত সন্মতি দিয়ক"</string>
     <string name="banner_review_button_text" msgid="369410598918950148">"পৰ্যালোচনা কৰক"</string>
     <string name="banner_dismiss_button_text" msgid="5389352614429069562">"এতিয়া নহয়"</string>
+    <string name="search_hint" msgid="4751920446006586826">"সন্ধান কৰক"</string>
+    <string name="category_all" msgid="1135822086581481554">"আটাইবোৰ"</string>
+    <string name="category_media" msgid="3469976756290834952">"মিডিয়া আৰু অডিঅ’"</string>
+    <string name="category_navigation" msgid="2355628569815818384">"নেভিগেশ্বন"</string>
+    <string name="category_communication" msgid="4728997594188486016">"যোগাযোগ"</string>
+    <string name="category_games" msgid="4469408921693105027">"গে’ম"</string>
+    <string name="category_marketplace" msgid="6132889900158811768">"এপ্‌ ষ্ট\'ৰ"</string>
+    <string name="store_button_text" msgid="7479174262874069539">"অধিক এপ্‌"</string>
 </resources>

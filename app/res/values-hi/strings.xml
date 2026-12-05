@@ -19,6 +19,8 @@
     xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="app_title" msgid="1056886619192068947">"Car Launcher"</string>
     <string name="default_media_song_title" msgid="7837564242036091946"></string>
+    <string name="flexible_control_bar_default_song_title" msgid="8418213456162382595">"चलाने के लिए तैयार"</string>
+    <string name="flexible_control_bar_default_song_subtitle" msgid="4224524831042946699">"संगीत या पॉडकास्ट चलाना शुरू करें"</string>
     <string name="tap_for_more_info_text" msgid="4240146824238692769">"ज़्यादा जानकारी के लिए कार्ड पर टैप करें"</string>
     <string name="tap_to_launch_text" msgid="7150379866796152196">"लॉन्च करने के लिए कार्ड पर टैप करें"</string>
     <string name="ongoing_call_duration_text_separator" msgid="2140398350095052096">" • "</string>
@@ -39,4 +41,35 @@
     <string name="media_card_history_header_title" msgid="8337396297165848931">"मीडिया सोर्स"</string>
     <string name="map_tos_review_button_text" msgid="5609545803755287215">"Maps की सुविधा बंद है. सेवा की शर्तें स्वीकार नहीं की गई हैं"</string>
     <string name="map_tos_review_button_distraction_optimized_text" msgid="2126379934796527013">"Maps की सुविधा बंद है. ड्राइव करने के बाद समीक्षा करें."</string>
+    <string name="widget_picker_title" msgid="449760790234863837">"विजेट"</string>
+    <string name="create_widget" msgid="521424301255186323">"बनाएं"</string>
+    <string name="widget_preview_description" msgid="1245141919493692088">"विजेट की झलक"</string>
+    <string name="widget_picker_filter_icon_description" msgid="916424504187237034">"फ़िल्टर का आइकॉन"</string>
+    <string name="control_bar_debug_title" msgid="1983342149631149548">"रिस्पॉन्सिव कंट्रोल बार के लिए प्लेग्राउंड"</string>
+    <string name="control_bar_debug_dialer_mode" msgid="2592078052162531629">"डायलर मोड"</string>
+    <string name="control_bar_debug_width_format" msgid="3677494656412751007">"चौड़ाई: %1$ddp"</string>
+    <string name="control_bar_debug_height_format" msgid="9127482513434615159">"ऊंचाई: %1$ddp"</string>
+    <string name="control_bar_placeholder_title" msgid="3771517691829747052">"कंट्रोल बार"</string>
+    <string name="control_bar_placeholder_initializing" msgid="3930228378213473142">"साइज़ सेट अप किया जा रहा है..."</string>
+    <string name="tap_to_bind_widget" msgid="6339432516381674376">"अनुमति देने के लिए टैप करें"</string>
+    <string name="tap_to_configure_widget" msgid="7732960293631557803">"विजेट को कॉन्फ़िगर करने के लिए टैप करें"</string>
+    <string name="widget_placeholder_title" msgid="7030843795824473042">"विजेट सेटअप करना ज़रूरी है"</string>
+    <string name="widget_placeholder_icon_desc" msgid="5320842276456659">"\'विजेट सेटअप करना ज़रूरी है\' आइकॉन"</string>
+    <string name="add_widget_text" msgid="6861805428911461060">"विजेट जोड़ें"</string>
+    <string name="remove_widget" msgid="7886903849106228471">"विजेट हटाएं"</string>
+    <string name="dismiss_overlay" msgid="2473522464175509842">"ओवरले खारिज करें"</string>
+    <string name="widget_pinning_dialog_title" msgid="7256971582375604707">"क्या आपको विजेट को होम स्क्रीन पर पिन करना है?"</string>
+    <string name="widget_pinning_dialog_text" msgid="7372355677721662170">"क्या आपको %1$s (%2$s से) को अपनी होम स्क्रीन पर जोड़ना है?"</string>
+    <string name="widget_pinning_dialog_add" msgid="750634224951152936">"जोड़ें"</string>
+    <string name="widget_pinning_dialog_cancel" msgid="7415777682495171860">"रद्द करें"</string>
+    <string name="control_bar_dialer_hang_up_description" msgid="2862076586341802125">"कॉल खत्म करें"</string>
+    <string name="control_bar_dialer_mute_description" msgid="4812690125599987437">"म्यूट करें"</string>
+    <string name="control_bar_dialer_dialpad_description" msgid="6554188486999918028">"कीपैड"</string>
+    <string name="resize_handle_top_description" msgid="878715141608159610">"विजेट के ऊपरी हिस्से को खींचकर उसका साइज़ बदलें"</string>
+    <string name="resize_handle_bottom_description" msgid="1655017142848000808">"विजेट के निचले हिस्से को खींचकर उसका साइज़ बदलें"</string>
+    <string name="resize_handle_left_description" msgid="5467548843959068861">"विजेट के बाएं हिस्से को खींचकर उसका साइज़ बदलें"</string>
+    <string name="resize_handle_right_description" msgid="7063193051094484674">"विजेट के दाहिने हिस्से को खींचकर उसका साइज़ बदलें"</string>
+    <string name="widget_category_vehicle" msgid="6258861640891711340">"वाहन"</string>
+    <string name="widget_tire_pressure_unit" msgid="6566405343063238917">"पीएसआई"</string>
+    <string name="widget_tire_pressure_error" msgid="7322595776960918692">"कार से कनेक्ट नहीं किया जा सका"</string>
 </resources>

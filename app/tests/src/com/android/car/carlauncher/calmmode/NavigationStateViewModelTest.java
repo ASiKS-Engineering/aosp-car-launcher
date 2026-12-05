@@ -16,10 +16,7 @@
 
 package com.android.car.carlauncher.calmmode;
 
-import static junit.framework.Assert.assertNotNull;
-
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertNull;
+import static com.google.common.truth.Truth.assertThat;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.mock;
@@ -92,7 +89,7 @@ public class NavigationStateViewModelTest extends AbstractExtendedMockitoTestCas
 
     @Test
     public void constructor_viewModelCreateSuccess() {
-        assertNotNull(mNavigationStateViewModel);
+        assertThat(mNavigationStateViewModel).isNotNull();
         verify(mCar).getCarManager(eq(Car.CLUSTER_HOME_SERVICE));
         verify(mClusterHomeManager).registerClusterNavigationStateListener(any(), any());
     }
@@ -102,7 +99,7 @@ public class NavigationStateViewModelTest extends AbstractExtendedMockitoTestCas
         ExtendedMockito.doAnswer(invocation -> null).when(() -> Car.createCar(any()));
         NavigationStateViewModel navStateVM =
                 new NavigationStateViewModel(ApplicationProvider.getApplicationContext());
-        assertNotNull(navStateVM);
+        assertThat(navStateVM).isNotNull();
     }
 
     @Test
@@ -112,7 +109,7 @@ public class NavigationStateViewModelTest extends AbstractExtendedMockitoTestCas
         when(car.getCarManager(eq(Car.CLUSTER_HOME_SERVICE))).thenReturn(null);
         NavigationStateViewModel navStateVM =
                 new NavigationStateViewModel(ApplicationProvider.getApplicationContext());
-        assertNotNull(navStateVM);
+        assertThat(navStateVM).isNotNull();
         verify(car).getCarManager(eq(Car.CLUSTER_HOME_SERVICE));
     }
 
@@ -125,7 +122,7 @@ public class NavigationStateViewModelTest extends AbstractExtendedMockitoTestCas
 
         NavigationStateData navStateData =
                 mNavigationStateViewModel.getNavigationState().getValue();
-        assertNull(navStateData);
+        assertThat(navStateData).isNull();
     }
 
     @Test
@@ -133,7 +130,7 @@ public class NavigationStateViewModelTest extends AbstractExtendedMockitoTestCas
         mNavigationStateViewModel.onNavigationStateChanged(new byte[] {});
         NavigationStateData navStateData =
                 mNavigationStateViewModel.getNavigationState().getValue();
-        assertNull(navStateData);
+        assertThat(navStateData).isNull();
     }
 
     @Test
@@ -147,10 +144,10 @@ public class NavigationStateViewModelTest extends AbstractExtendedMockitoTestCas
 
         NavigationStateData navStateData =
                 mNavigationStateViewModel.getNavigationState().getValue();
-        assertNotNull(navStateData);
-        assertEquals(timeToDest, navStateData.getTimeToDestination());
-        assertEquals(100, navStateData.getDistanceToDestination(), 0);
-        assertEquals(MeasureUnit.MILE, navStateData.getDistanceUnit());
+        assertThat(navStateData).isNotNull();
+        assertThat(navStateData.getTimeToDestination()).isEqualTo(timeToDest);
+        assertThat(navStateData.getDistanceToDestination()).isWithin(0.0).of(100.0);
+        assertThat(navStateData.getDistanceUnit()).isEqualTo(MeasureUnit.MILE);
     }
 
     @Test
@@ -164,10 +161,10 @@ public class NavigationStateViewModelTest extends AbstractExtendedMockitoTestCas
 
         NavigationStateData navStateData =
                 mNavigationStateViewModel.getNavigationState().getValue();
-        assertNotNull(navStateData);
-        assertEquals(timeToDest, navStateData.getTimeToDestination());
-        assertEquals(20, navStateData.getDistanceToDestination(), 0);
-        assertEquals(MeasureUnit.KILOMETER, navStateData.getDistanceUnit());
+        assertThat(navStateData).isNotNull();
+        assertThat(navStateData.getTimeToDestination()).isEqualTo(timeToDest);
+        assertThat(navStateData.getDistanceToDestination()).isWithin(0.0).of(20.0);
+        assertThat(navStateData.getDistanceUnit()).isEqualTo(MeasureUnit.KILOMETER);
     }
 
     @Test
@@ -180,10 +177,10 @@ public class NavigationStateViewModelTest extends AbstractExtendedMockitoTestCas
 
         NavigationStateData navStateData =
                 mNavigationStateViewModel.getNavigationState().getValue();
-        assertNotNull(navStateData);
-        assertEquals(timeToDest, navStateData.getTimeToDestination());
-        assertEquals(1000, navStateData.getDistanceToDestination(), 0);
-        assertEquals(MeasureUnit.FOOT, navStateData.getDistanceUnit());
+        assertThat(navStateData).isNotNull();
+        assertThat(navStateData.getTimeToDestination()).isEqualTo(timeToDest);
+        assertThat(navStateData.getDistanceToDestination()).isWithin(0.0).of(1000.0);
+        assertThat(navStateData.getDistanceUnit()).isEqualTo(MeasureUnit.FOOT);
     }
 
     @Test

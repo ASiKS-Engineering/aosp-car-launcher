@@ -15,9 +15,7 @@
 -->
 <resources>
     <color name="date_divider_bar_color">@*android:color/car_grey_500</color>
-    <color name="card_background_scrim">#11151B</color>
     <color name="tap_for_more_text_color">#DADCE0</color>
-    <color name="dialer_button_icon_color">#FFFFFF</color>
     <color name="launcher_home_icon_color">@color/color_accent</color>
     <color name="seek_bar_color">@color/color_accent</color>
     <color name="clear_all_recents_text_color">@color/color_accent</color>

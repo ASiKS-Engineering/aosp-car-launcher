@@ -15,11 +15,11 @@
   -->
 
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
-    <item android:color="?oemColorSurfaceContainerHigh"
+    <item android:color="?oemColorSurfaceContainerHighest"
         android:state_selected="false" android:state_enabled="true"/>
-    <item android:color="?oemColorOnSurfaceVariant"
+    <item android:color="?oemColorPrimary"
         android:state_selected="true" android:state_enabled="true"/>
-    <item android:color="?oemColorSurfaceContainerHigh"
+    <item android:color="?oemColorSurfaceContainerHighest"
         android:alpha="0.5"
         android:state_enabled="false"/>
 </selector>

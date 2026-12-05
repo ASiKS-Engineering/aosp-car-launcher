@@ -18,6 +18,7 @@
     <style name="CardViewStyle">
         <item name="cardCornerRadius">?launcherCardCornerRadius</item>
         <item name="cardElevation">0dp</item>
+        <item name="cardBackgroundColor">?oemColorSurfaceContainerHigh</item>
     </style>
 
     <style name="ContextualSpace" parent="CardViewStyle">
@@ -150,6 +151,7 @@
         <item name="android:background">@android:color/transparent</item>
     </style>
 
+    <!-- Flexible Control Bar Styles -->
     <style name="ControlBarCustomActionStyle">
         <item name="android:tint">?oemColorOnSurfaceVariant</item>
         <item name="android:scaleType">fitCenter</item>
@@ -165,11 +167,11 @@
     </style>
 
     <style name="ControlBarCustomActionOverflowStyle" parent="ControlBarCustomActionStyle">
-        <item name="android:tint">?oemColorSurfaceContainerHighest</item>
+        <item name="android:tint">?oemColorOnSurface</item>
     </style>
 
     <style name="ControlBarOverflowExitButtonStyle" parent="ControlBarCustomActionStyle">
-        <item name="android:tint">?oemColorSurfaceContainerHighest</item>
+        <item name="android:tint">?oemColorOnSurface</item>
     </style>
 
     <style name="ControlBarActivityTheme" parent="Theme.CarUi.NoToolbar">
@@ -177,4 +179,286 @@
         <item name="android:windowBackground">@android:color/transparent</item>
     </style>
 
+    <!-- Widget Picker Styles -->
+    <style name="WidgetPickerRoot">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:padding">24dp</item>
+        <item name="android:background">?attr/oemColorSurface</item>
+    </style>
+
+    <style name="WidgetPickerCreateButton">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:paddingHorizontal">32dp</item>
+        <item name="android:paddingVertical">16dp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textAppearance">?attr/oemTextAppearanceBodyLarge</item>
+        <item name="android:textColor">?attr/oemColorOnPrimary</item>
+        <item name="android:drawableStart">@drawable/ic_create_widget</item>
+        <item name="android:drawablePadding">16dp</item>
+        <item name="android:drawableTint">?attr/oemColorOnPrimary</item>
+        <item name="android:background">@drawable/widget_picker_create_button_bg</item>
+    </style>
+
+    <style name="WidgetPickerCategoryList">
+        <item name="android:layout_width">320dp</item>
+        <item name="android:layout_height">0dp</item>
+        <item name="android:layout_marginTop">32dp</item>
+        <item name="android:padding">8dp</item>
+        <item name="android:background">?attr/oemColorSurface</item>
+        <item name="android:scrollbars">none</item>
+        <item name="android:orientation">vertical</item>
+    </style>
+
+    <style name="WidgetPickerDivider">
+        <item name="android:layout_width">1dp</item>
+        <item name="android:layout_height">0dp</item>
+        <item name="android:layout_marginStart">24dp</item>
+        <item name="android:background">?attr/oemColorOutline</item>
+        <item name="android:alpha">0.2</item>
+    </style>
+
+    <style name="WidgetPickerPreviewList">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">0dp</item>
+        <item name="android:layout_marginStart">24dp</item>
+        <item name="android:padding">12dp</item>
+        <item name="android:background">@drawable/widget_picker_preview_list_bg</item>
+        <item name="android:clipToOutline">true</item>
+        <item name="android:scrollbars">vertical</item>
+    </style>
+
+    <style name="WidgetPickerFilterItem">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">84dp</item>
+        <item name="android:paddingHorizontal">24dp</item>
+        <item name="android:layout_margin">8dp</item>
+        <item name="android:background">@drawable/widget_picker_filter_item_selectable_bg</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+
+    <style name="WidgetPickerFilterItemIcon">
+        <item name="android:layout_width">36dp</item>
+        <item name="android:layout_height">36dp</item>
+        <item name="android:layout_marginEnd">20dp</item>
+        <item name="android:scaleType">fitCenter</item>
+        <item name="android:clickable">false</item>
+        <item name="android:focusable">false</item>
+        <item name="android:background">@android:color/transparent</item>
+    </style>
+
+    <style name="WidgetPickerFilterItemName">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">@color/widget_picker_app_item_text_color</item>
+        <item name="android:textAppearance">?attr/oemTextAppearanceBodyMedium</item>
+        <item name="android:textStyle">normal</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:clickable">false</item>
+        <item name="android:focusable">false</item>
+        <item name="android:background">@android:color/transparent</item>
+    </style>
+
+    <style name="WidgetPickerPreviewItem">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_margin">12dp</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+
+    <style name="WidgetPickerPreviewItemImage">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:scaleType">fitCenter</item>
+        <item name="android:background">@drawable/widget_picker_preview_item_selectable_bg</item>
+        <item name="android:clipToOutline">true</item>
+        <item name="android:visibility">gone</item>
+    </style>
+
+    <style name="WidgetPickerPreviewItemContainer">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:background">@drawable/widget_picker_preview_item_selectable_bg</item>
+        <item name="android:clipToOutline">true</item>
+        <item name="android:visibility">gone</item>
+    </style>
+
+    <style name="WidgetPickerPreviewItemLabel">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">16dp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textColor">?attr/oemColorOnSurface</item>
+        <item name="android:textAppearance">?attr/oemTextAppearanceBodySmall</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:ellipsize">end</item>
+    </style>
+
+    <style name="WidgetContainerItemBase">
+        <item name="android:layout_gravity">center</item>
+        <item name="android:background">@drawable/widget_container_background</item>
+        <item name="android:clipToOutline">true</item>
+    </style>
+
+    <style name="WidgetHostRecyclerViewBase">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:scrollbars">none</item>
+        <item name="android:overScrollMode">never</item>
+        <item name="android:clipToPadding">false</item>
+        <item name="android:clipChildren">false</item>
+        <item name="android:background">@drawable/widget_host_background</item>
+        <item name="layoutManager">androidx.recyclerview.widget.LinearLayoutManager</item>
+    </style>
+
+    <style name="WidgetHostRecyclerView" parent="WidgetHostRecyclerViewBase">
+        <item name="android:orientation">vertical</item>
+        <item name="android:paddingTop">12dp</item>
+        <item name="android:paddingBottom">12dp</item>
+        <item name="android:paddingStart">24dp</item>
+        <item name="android:paddingEnd">24dp</item>
+    </style>
+
+    <style name="WidgetContainerItem" parent="WidgetContainerItemBase">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+    </style>
+
+    <style name="WidgetListItemBase">
+        <item name="android:layout_marginTop">12dp</item>
+        <item name="android:layout_marginBottom">12dp</item>
+    </style>
+
+    <style name="WidgetListItemAttributes" parent="WidgetListItemBase">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+    </style>
+
+    <style name="MediaCardListItemAttributes" parent="WidgetListItemBase">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">@dimen/widget_media_card_size</item>
+    </style>
+
+    <style name="WidgetAddButtonListItemAttributes" parent="WidgetListItemBase">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">76dp</item>
+    </style>
+
+    <style name="WidgetOverlay">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">0dp</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:background">@drawable/widget_overlay_bg</item>
+        <item name="android:contentDescription">@string/dismiss_overlay</item>
+    </style>
+
+    <style name="WidgetOverlayLinearLayout">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_gravity">center</item>
+        <item name="android:gravity">center</item>
+        <item name="android:orientation">vertical</item>
+    </style>
+
+    <style name="WidgetOverlayButton">
+        <item name="android:layout_width">72dp</item>
+        <item name="android:layout_height">72dp</item>
+        <item name="android:layout_gravity">center</item>
+        <item name="android:scaleType">fitCenter</item>
+        <item name="android:padding">16dp</item>
+        <item name="android:background">@drawable/widget_overlay_button_bg</item>
+        <item name="android:tint">?attr/oemColorOnSurface</item>
+    </style>
+
+    <style name="WidgetRemoveButton" parent="WidgetOverlayButton">
+        <item name="android:src">@drawable/ic_minus</item>
+        <item name="android:backgroundTint">?attr/oemColorError</item>
+        <item name="android:tint">?attr/oemColorOnError</item>
+        <item name="android:layout_marginTop">8dp</item>
+        <item name="android:layout_marginBottom">8dp</item>
+    </style>
+
+    <style name="WidgetAddWidgetButton" parent="WidgetOverlayButton">
+        <item name="android:src">@android:drawable/ic_input_add</item>
+        <item name="android:background">@drawable/widget_overlay_button_medium_radius_bg</item>
+        <item name="android:backgroundTint">?attr/oemColorPrimary</item>
+        <item name="android:tint">?attr/oemColorOnPrimary</item>
+        <item name="android:layout_marginStart">48dp</item>
+    </style>
+
+    <style name="WidgetMoveNegativeButton" parent="WidgetOverlayButton">
+        <item name="android:src">@drawable/ic_arrow_up</item>
+        <item name="android:layout_marginBottom">8dp</item>
+    </style>
+
+    <style name="WidgetMovePositiveButton" parent="WidgetOverlayButton">
+        <item name="android:src">@drawable/ic_arrow_down</item>
+        <item name="android:layout_marginTop">8dp</item>
+    </style>
+
+
+    <style name="WidgetAddButtonIcon">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:tint">?attr/oemColorPrimary</item>
+    </style>
+
+    <style name="WidgetAddButtonLabel">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textAppearance">?attr/oemTextAppearanceBodyMedium</item>
+        <item name="android:textColor">?attr/oemColorPrimary</item>
+        <item name="android:layout_marginStart">8dp</item>
+    </style>
+
+    <!-- Widget Placeholder Styles -->
+    <style name="WidgetPlaceholderContainer">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:gravity">center</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:background">@drawable/scroll_view_background</item>
+        <item name="android:padding">16dp</item>
+    </style>
+
+    <style name="WidgetPlaceholderIcon">
+        <item name="android:layout_width">64dp</item>
+        <item name="android:layout_height">64dp</item>
+        <item name="android:layout_marginBottom">12dp</item>
+    </style>
+
+    <style name="WidgetPlaceholderTitle">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textAppearance">?attr/oemTextAppearanceBodyMedium</item>
+        <item name="android:layout_marginBottom">4dp</item>
+    </style>
+
+    <style name="WidgetPlaceholderSubtitle">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textAppearance">?attr/oemTextAppearanceBodySmall</item>
+    </style>
+    <style name="ActionPanelGridButton">
+        <item name="android:layout_width">@dimen/control_bar_additional_button_size</item>
+        <item name="android:layout_height">@dimen/control_bar_additional_button_size</item>
+        <item name="android:layout_gravity">center</item>
+        <item name="android:background">@drawable/bg_control_bar_icon_button</item>
+        <item name="android:tint">@color/control_bar_media_card_panel_button_foreground</item>
+        <item name="android:scaleType">centerInside</item>
+    </style>
+
+    <!-- Circular shape overlay for ShapeableImageViews -->
+    <style name="ProfileAvatarOverlayCircular">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">50%</item>
+    </style>
 </resources>

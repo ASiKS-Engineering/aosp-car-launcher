@@ -16,9 +16,9 @@
 
 package com.android.car.carlauncher.calmmode;
 
-import static org.junit.Assert.assertNotNull;
+import static com.google.common.truth.Truth.assertThat;
+
 import static org.junit.Assert.assertThrows;
-import static org.junit.Assert.assertTrue;
 
 import android.content.Context;
 import android.net.Uri;
@@ -52,14 +52,14 @@ public class CalmModeQCProviderTest {
         mCalmModeQCProvider.onCreate();
         Set<String> allowlist = mCalmModeQCProvider.getAllowlistedPackages();
 
-        assertTrue(allowlist.contains(ALLOW_LIST_PKG));
+        assertThat(allowlist).contains(ALLOW_LIST_PKG);
     }
 
     @Test
     public void onCreate_QCItemIsNotNull() {
         mCalmModeQCProvider.onCreate();
 
-        assertNotNull(mCalmModeQCProvider.mQCItem);
+        assertThat(mCalmModeQCProvider.mQCItem).isNotNull();
     }
 
     @Test
@@ -73,6 +73,6 @@ public class CalmModeQCProviderTest {
     public void onBind_validUri_returnsQCItem() {
         mCalmModeQCProvider.onCreate();
 
-        assertNotNull(mCalmModeQCProvider.onBind(CalmModeQCProvider.CALM_MODE_URI));
+        assertThat(mCalmModeQCProvider.onBind(CalmModeQCProvider.CALM_MODE_URI)).isNotNull();
     }
 }

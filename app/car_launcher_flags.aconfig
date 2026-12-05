@@ -2,13 +2,6 @@ package: "com.android.car.carlauncher"
 container: "system"
 
 flag {
-  name: "media_session_card"
-  namespace: "car_sys_exp"
-  description: "This flag controls whether the media card uses media sessions"
-  bug: "323250843"
-}
-
-flag {
   name: "media_card_fullscreen"
   namespace: "car_sys_exp"
   description: "This flag controls Media widget redesign"
@@ -20,4 +13,39 @@ flag {
   namespace: "car_sys_exp"
   description: "This flag controls the terms of service restriction experience"
   bug: "369672428"
+}
+
+flag {
+  name: "widgets"
+  namespace: "car_sys_exp"
+  description: "This flag controls whether the widgets are enabled in AAOS"
+  bug: "514413673"
+}
+
+flag {
+  name: "enable_prism_appgrid_features"
+  namespace: "car_sys_exp"
+  description: "Gates the Prism AppGrid features, including dynamic search, category filter pills, and direct app store marketplace links."
+  bug: "517238969"
+}
+
+flag {
+  name: "flexible_control_bar"
+  namespace: "car_sys_exp"
+  description: "Controls whether the new responsive flexible control bar is enabled"
+  bug: "510052221"
+}
+
+flag {
+  name: "widget_resizing"
+  namespace: "car_sys_exp"
+  description: "Controls whether resizing widgets is enabled"
+  bug: "542301234"
+}
+
+flag {
+  name: "system_widgets"
+  namespace: "car_sys_exp"
+  description: "Controls whether the system widgets are enabled"
+  bug: "545692859"
 }

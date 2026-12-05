@@ -14,7 +14,7 @@
   ~ See the License for the specific language governing permissions and
   ~ limitations under the License.
   -->
-<resources>
+<resources xmlns:android="http://schemas.android.com/apk/res/android">
 
     <!-- If list of recent applications should be shows on top of the app grid -->
     <bool name="car_app_show_recent_apps">true</bool>
@@ -23,7 +23,12 @@
     <bool name="car_app_show_toolbar">false</bool>
 
     <!-- If the app grid should support user drag and drop to reorder app items -->
-    <bool name="config_allow_reordering">true</bool>
+    <bool name="config_allow_reordering" android:featureFlag="!com.android.car.carlauncher.enable_prism_appgrid_features">true</bool>
+    <bool name="config_allow_reordering" android:featureFlag="com.android.car.carlauncher.enable_prism_appgrid_features">false</bool>
+
+    <!-- Whether the app grid should snap to pages or scroll smoothly -->
+    <bool name="config_enable_page_snapping" android:featureFlag="!com.android.car.carlauncher.enable_prism_appgrid_features">true</bool>
+    <bool name="config_enable_page_snapping" android:featureFlag="com.android.car.carlauncher.enable_prism_appgrid_features">false</bool>
 
     <!-- Whether the app grid should use @dimen/app_grid_width and @dimen/app_grid_height.
     If this is set to false, app grid will fill the available space, If this is set to true, exact

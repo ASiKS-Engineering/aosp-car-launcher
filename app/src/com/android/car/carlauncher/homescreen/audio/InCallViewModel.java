@@ -44,6 +44,7 @@ import com.android.car.carlauncher.homescreen.audio.dialer.InCallIntentRouter;
 import com.android.car.carlauncher.homescreen.ui.CardContent;
 import com.android.car.carlauncher.homescreen.ui.CardHeader;
 import com.android.car.carlauncher.homescreen.ui.DescriptiveTextWithControlsView;
+import com.android.car.carlauncher.telecom.InCallServiceManagerProvider;
 import com.android.car.telephony.calling.CallComparator;
 import com.android.car.telephony.calling.CallDetailLiveData;
 import com.android.car.telephony.calling.InCallModel;
@@ -354,6 +355,7 @@ public class InCallViewModel implements AudioModel {
     private CardContent createPhoneCardContent(CardContent.CardBackgroundImage image,
             CharSequence title, /* @Call.CallState */ int callState) {
         switch (callState) {
+            case Call.STATE_CONNECTING:
             case Call.STATE_DIALING:
                 return new DescriptiveTextWithControlsView(image, title, mDialingCallSubtitle,
                         mMuteButton, mEndCallButton, mDialpadButton);

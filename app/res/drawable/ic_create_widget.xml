@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ Copyright (C) 2026 The Android Open Source Project
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~ You may obtain a copy of the License at
+  ~
+  ~      http://www.apache.org/licenses/LICENSE-2.0
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+  -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="36dp"
+    android:height="36dp"
+    android:viewportWidth="36"
+    android:viewportHeight="36">
+  <path
+      android:pathData="M10.35,29.813V23.438L24.413,9.375C24.663,9.125 24.95,8.938 25.275,8.813C25.6,8.688 25.925,8.625 26.25,8.625C26.6,8.625 26.925,8.688 27.225,8.813C27.55,8.938 27.85,9.137 28.125,9.413L30.75,12.038C30.975,12.313 31.15,12.613 31.275,12.938C31.425,13.238 31.5,13.55 31.5,13.875C31.5,14.2 31.438,14.525 31.313,14.85C31.188,15.175 31,15.475 30.75,15.75L16.725,29.813H10.35ZM26.55,16.237L28.913,13.875L26.288,11.25L23.925,13.613L26.55,16.237ZM21.75,6.787L19.013,4.05L21.75,1.313L24.487,4.05L21.75,6.787ZM4.238,24.038L1.5,21.3L4.238,18.563L6.975,21.3L4.238,24.038ZM6.6,13.2C6.45,13.2 6.35,13.125 6.3,12.975C5.925,11.475 5.188,10.188 4.088,9.113C3.013,8.012 1.725,7.275 0.225,6.9C0.075,6.85 0,6.75 0,6.6C0,6.425 0.075,6.325 0.225,6.3C1.725,5.925 3.013,5.2 4.088,4.125C5.188,3.025 5.925,1.725 6.3,0.225C6.35,0.075 6.45,-0 6.6,-0C6.775,-0 6.875,0.075 6.9,0.225C7.3,1.725 8.038,3.025 9.113,4.125C10.188,5.2 11.475,5.925 12.975,6.3C13.125,6.325 13.2,6.425 13.2,6.6C13.2,6.75 13.125,6.85 12.975,6.9C11.475,7.275 10.175,8.012 9.075,9.113C8,10.188 7.275,11.475 6.9,12.975C6.875,13.125 6.775,13.2 6.6,13.2Z"
+      android:fillColor="?attr/oemColorOnPrimary"/>
+</vector>

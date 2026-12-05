@@ -17,6 +17,7 @@
 package com.android.car.docklib.events;
 
 import static com.android.car.dockutil.events.DockEventSenderHelper.EXTRA_COMPONENT;
+import static com.android.car.dockutil.events.DockEventSenderHelper.EXTRA_DRAG_SESSION_TOKEN;
 
 import static com.google.common.truth.Truth.assertThat;
 
@@ -104,5 +105,15 @@ public class DockEventsReceiverTest {
         mDockEventsReceiver.onReceive(mContext, mIntent);
 
         verify(mDockInterface).appLaunched(component);
+    }
+
+    @Test
+    public void onReceive_dragStart_setsSessionToken() {
+        when(mIntent.getAction()).thenReturn(DockEvent.DRAG_START.toString());
+        when(mIntent.getStringExtra(eq(EXTRA_DRAG_SESSION_TOKEN))).thenReturn("token-123");
+
+        mDockEventsReceiver.onReceive(mContext, mIntent);
+
+        verify(mDockInterface).setDragSessionToken("token-123");
     }
 }

@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Copyright (C) 2026 The Android Open Source Project
+
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+-->
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- Left Column (Metadata + Playback controls) -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/left_column"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_marginStart="16dp"
+        app:layout_constraintStart_toEndOf="@+id/additional_controls"
+        app:layout_constraintEnd_toStartOf="@id/album_art"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <!-- App Icon (Always Top-Right of Left Column) -->
+        <ImageView
+            android:id="@+id/app_icon"
+            android:importantForAccessibility="no"
+            android:layout_width="@dimen/control_bar_app_icon_size"
+            android:layout_height="@dimen/control_bar_app_icon_size"
+            android:layout_marginTop="@dimen/control_bar_edge_margin"
+            android:layout_marginEnd="@dimen/control_bar_edge_margin"
+            android:scaleType="centerCrop"
+            android:src="@drawable/ic_media"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+        <!-- Core Info, Seekbar & Buttons Bundle -->
+        <include
+            layout="@layout/control_bar_media_core"
+            android:id="@+id/core_controls"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_marginTop="@dimen/control_bar_edge_margin"
+            android:layout_marginEnd="@dimen/control_bar_edge_margin"
+            android:layout_marginBottom="@dimen/control_bar_edge_margin"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- Album Art (Right Panel) -->
+    <ImageView
+        android:id="@+id/album_art"
+        android:importantForAccessibility="no"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_marginTop="@dimen/control_bar_edge_margin"
+        android:layout_marginEnd="@dimen/control_bar_edge_margin"
+        android:layout_marginBottom="@dimen/control_bar_edge_margin"
+        android:background="@drawable/media_card_default_album_art_background"
+        android:src="@drawable/media_card_default_album_art"
+        android:clipToOutline="true"
+        android:scaleType="centerCrop"
+        android:visibility="gone"
+        app:layout_constraintDimensionRatio="1:1"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Encapsulated Additional Controls View -->
+    <com.android.car.carlauncher.homescreen.flexiblecontrolbar.AdditionalControlsView
+        android:id="@+id/additional_controls_view"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:isPortrait="false">
+
+        <include layout="@layout/action_panel_landscape" />
+
+    </com.android.car.carlauncher.homescreen.flexiblecontrolbar.AdditionalControlsView>
+
+    <!-- Additional Controls (Left Panel, drawn on top of drawer) -->
+    <include
+        layout="@layout/control_bar_actions_landscape"
+        android:id="@+id/additional_controls"
+        android:layout_width="@dimen/control_bar_additional_panel_size"
+        android:layout_height="match_parent"
+        android:visibility="gone"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

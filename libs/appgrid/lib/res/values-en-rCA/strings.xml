@@ -27,4 +27,12 @@
     <string name="banner_title_text" msgid="8827498256184464356">"To use user tos disabled apps, agree to User tos"</string>
     <string name="banner_review_button_text" msgid="369410598918950148">"Review"</string>
     <string name="banner_dismiss_button_text" msgid="5389352614429069562">"Not Now"</string>
+    <string name="search_hint" msgid="4751920446006586826">"Search"</string>
+    <string name="category_all" msgid="1135822086581481554">"All"</string>
+    <string name="category_media" msgid="3469976756290834952">"Media &amp; Audio"</string>
+    <string name="category_navigation" msgid="2355628569815818384">"Navigation"</string>
+    <string name="category_communication" msgid="4728997594188486016">"Communication"</string>
+    <string name="category_games" msgid="4469408921693105027">"Games"</string>
+    <string name="category_marketplace" msgid="6132889900158811768">"App Store"</string>
+    <string name="store_button_text" msgid="7479174262874069539">"More Apps"</string>
 </resources>
